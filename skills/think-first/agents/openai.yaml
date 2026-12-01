@@ -1,0 +1,6 @@
+interface:
+  display_name: "Think First"
+  short_description: "Guidelines against overcomplicated, unverified LLM changes"
+  default_prompt: "Use $think-first while making this change."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement"
+  short_description: "Clarify, plan, get approval, do the work, then review it"
+  default_prompt: "Use $implement to do what we just discussed."
