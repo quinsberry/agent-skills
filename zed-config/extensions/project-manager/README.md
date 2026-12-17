@@ -11,6 +11,9 @@ Zed tasks, and `fzf`.
 | `cmd-alt-shift-p` | Project: save current | Save the open project, asks for a name and a tag |
 | `cmd-alt-shift-e` | Project: edit list | Open `projects.json` in the current Zed window |
 
+In the `cmd-alt-p` picker, `ctrl-r` renames the highlighted project and `ctrl-x` removes it
+from the list after a y/N prompt. The folder on disk is never touched.
+
 Every task is also in the command palette: `task: spawn`, then type `Project`.
 
 ## Install
@@ -55,7 +58,7 @@ If a shortcut does nothing, another binding may own it. Check with `dev: open ke
 - Lives in `~/.config/zed/projects.json`, **not in this repo**. It is personal and is
   ignored by `.gitignore`.
 - Same format as VS Code Project Manager (`name`, `rootPath`, `tags`). Open it with
-  `cmd-alt-shift-e` (Project: edit list) to rename or remove projects.
+  `cmd-alt-shift-e` (Project: edit list) to change tags or paths.
 - To share one list with VS Code, point the scripts at the VS Code file. Add to `~/.zshrc`:
 
   ```bash
