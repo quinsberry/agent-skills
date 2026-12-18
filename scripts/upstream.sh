@@ -39,8 +39,9 @@ field() {
 
 # load <skill>: sets repo, path, sha for a skill, or fails.
 load() {
-  local credits="$SKILLS/$1/CREDITS.md"
-  [ -f "$credits" ] || die "$1: no CREDITS.md"
+  local credits
+  credits="$(find "$SKILLS" -mindepth 3 -maxdepth 4 -path "*/$1/CREDITS.md" | head -1)"
+  [ -n "$credits" ] || die "$1: no CREDITS.md"
   repo="$(field "$credits" repo)"
   path="$(field "$credits" path)"
   sha="$(field "$credits" sha)"
@@ -51,7 +52,7 @@ load() {
 # tracked: every skill whose CREDITS.md has an upstream block.
 tracked() {
   local credits
-  for credits in "$SKILLS"/*/CREDITS.md; do
+  find "$SKILLS" -mindepth 3 -maxdepth 4 -name CREDITS.md | sort | while read -r credits; do
     [ -n "$(field "$credits" repo)" ] && basename "$(dirname "$credits")"
   done
   return 0

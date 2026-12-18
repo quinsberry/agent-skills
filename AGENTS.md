@@ -5,17 +5,25 @@ How to work on this repo: agent skills (`skills/`) and a Zed config (`zed-config
 ## Skill layout
 
 ```
-skills/<name>/
+skills/<layer>/<name>/
   SKILL.md            required
   agents/openai.yaml  Codex UI metadata: display_name, short_description, default_prompt
   CREDITS.md          only for skills copied from another repo
   scripts/            helper scripts, only if the skill needs them
 ```
 
+Each skill sits in one layer, by what it uses:
+
+- `shared/`: guidelines other skills read. Uses no other skill.
+- `core/`: does one job. Uses only `shared` skills.
+- `workflows/`: combines `core` skills into a bigger job. Uses `core` and `shared` skills.
+
+A skill never uses one from its own layer or a higher one. A layer can get domain subfolders (`core/<domain>/<name>/`) once it's crowded; the `skills` CLI finds skills at most two folders below `skills/`.
+
 - Name folders in `kebab-case`; `name:` in `SKILL.md` matches the folder.
 - Skills that should run only when started by hand set `disable-model-invocation: true` in `SKILL.md` and `policy: allow_implicit_invocation: false` in `agents/openai.yaml`. Set both, so Claude Code and Codex behave the same.
-- A skill that builds on another skill from this repo reads it by relative path (`../<skill>/SKILL.md`), so it keeps working when installed on its own without the other one registered.
-- Add every new skill to the table in `README.md`.
+- A skill that builds on another skill from this repo reads it by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else the path in this repo's layout (for example `../../shared/<skill>/SKILL.md`). That way it works installed, from the repo, and without the other skill registered.
+- Add every new skill to its layer's table in `README.md`.
 
 ## Copied skills
 
@@ -23,7 +31,7 @@ Some skills are copies of skills from other repos (`grill`, `think-first`). They
 
 **Copying one in:**
 
-1. Copy the upstream folder's files word for word into `skills/<name>/`.
+1. Copy the upstream folder's files word for word into `skills/<layer>/<name>/`.
 2. Only change the frontmatter (the new `name:`, `disable-model-invocation`, and so on). Put any other change in its own section that starts with `_Local addition, not in the upstream skill._`. Never reword upstream text in place: the copy has to stay a clean diff against upstream.
 3. Write `CREDITS.md`, starting with the source the copy is in sync with:
 
