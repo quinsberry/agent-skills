@@ -6,16 +6,22 @@ The agent skills and editor config I use. The skills work in Claude Code and Cod
 
 ### Shared
 
-Guidelines other skills read. They use no other skill.
+Guidelines and building blocks that only other skills read. You never start them yourself, and they use no other skill.
 
 | Skill | What it does |
 |---|---|
+| [`assess-comment`](skills/shared/assess-comment/SKILL.md) | Judge one review comment against the code (agree, partly agree, disagree) with evidence, and propose a change with a plan or a reply only. Changes nothing. Only other skills read it |
+| [`fetch-pr`](skills/shared/fetch-pr/SKILL.md) | Pin a PR at its head commit and get its code, to read (no checkout, temp clone if needed) or to edit (head branch checked out). Returns metadata, a diff file and the intent. Only other skills read it |
+| [`fetch-pr-comments`](skills/shared/fetch-pr-comments/SKILL.md) | Fetch every review thread, review summary and conversation comment on a PR, all pages, as one host-neutral JSON file. Only other skills read it |
+| [`git-commit`](skills/shared/git-commit/SKILL.md) | Commit the staged changes, or the given paths, with a ready message, and push if asked. Never stages everything, amends, force-pushes or skips hooks. Only other skills read it |
 | [`grill`](skills/shared/grill/SKILL.md) | Interview you a round of numbered questions at a time, each with a recommended answer, until a plan has no open decisions. Asks with the harness's option selects when it has them. A copy of Matt Pocock's `grilling`; only other skills read it, it can't be started on its own |
+| [`post-pr-comments`](skills/shared/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
+| [`pr-comment-style`](skills/shared/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
 | [`think-first`](skills/shared/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
 
 ### Core
 
-Each does one job. They use only shared skills.
+Each does one job you may want to start on its own. They use only shared skills.
 
 | Skill | What it does |
 |---|---|
@@ -31,11 +37,11 @@ Combine core skills into a bigger job.
 
 | Skill | What it does |
 |---|---|
-| [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's review comments one at a time, locally, and post replies only after approval |
-| [`commit`](skills/workflows/commit/SKILL.md) | Commit your changes with a message from `generate-commit-text`, staging the task's files by path when nothing is staged |
-| [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a GitHub PR with `review-changes`, draft terse inline comments, skip problems other reviewers already raised, and post only after approval. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
+| [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, and `post-pr-comments` posts the approved replies |
+| [`commit`](skills/workflows/commit/SKILL.md) | Commit your changes with a message from `generate-commit-text` through `git-commit`, picking the task's files by path when nothing is staged |
+| [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR with `fetch-pr` and `review-changes`, draft terse inline comments, skip problems other reviewers already raised (`fetch-pr-comments`), and post through `post-pr-comments` only after approval. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 
-The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in.
+The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
 
 ### Install
 
@@ -46,7 +52,8 @@ The recommended way is the [`skills`](https://github.com/vercel-labs/skills) CLI
 npx skills@latest add quinsberry/qstack
 
 # Or only the ones you want
-npx skills@latest add quinsberry/qstack --skill review-pr --skill review-changes --skill address-pr-comments
+# (a workflow needs every skill it reads; see its "Needs")
+npx skills@latest add quinsberry/qstack --skill commit --skill generate-commit-text --skill git-commit
 ```
 
 This copies the skills, so run it again to get updates.

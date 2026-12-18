@@ -7,68 +7,54 @@ description: Address GitHub PR review comments one by one with an approval workf
 
 Usage: `/address-pr-comments [pr_url]`
 
-Work through every open review comment on a PR locally, one at a time, with the user's approval at each step. Nothing is posted to the PR until all comments are handled and the user approves the replies.
+Work through every open review comment on a PR locally, one at a time, with the user's approval at each step. Nothing reaches the PR until every comment is handled, and the replies go out only after the user approves them.
 
-Use the `gh` CLI for all GitHub access. Never clone, delete, or reset a repo without explicit user approval.
+## Needs
 
-## Step 0: Find the PR and the local repo
+This skill only puts other skills from this same repo in order. It reads:
 
-1. **PR:** if the user passed a PR URL (or number), use it. Otherwise use the PR for the current branch: `gh pr view --json number,url,headRefName,baseRefName`. If there is none, ask the user.
-2. **Local repo:** if the current directory is a clone of the PR's repo, use it. Otherwise ask the user where the local clone is. Do not clone it yourself without approval.
-3. **Branch:** make sure the PR's head branch is checked out and up to date with the remote. If there are uncommitted changes or the branch has diverged, stop and ask.
+- core: `implement`, `generate-commit-text`, at `core/engineering/<skill>/SKILL.md`;
+- shared: `fetch-pr`, `fetch-pr-comments`, `assess-comment`, `git-commit`, `post-pr-comments`, `pr-comment-style`, at `shared/<skill>/SKILL.md`.
 
-## Step 1: Collect the comments
+Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it at the path above. None of them can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 
-Fetch all three kinds of feedback:
+The `fetch-pr`, `fetch-pr-comments`, `git-commit` and `post-pr-comments` skills never ask the user anything. When one stops with a reason, ask the user what to do, then go on.
 
-- **Inline review threads**, with resolution state (GraphQL `reviewThreads` gives `isResolved`, `isOutdated`, and each thread's comments):
-  ```sh
-  gh api graphql -f query='
-    query($owner:String!,$repo:String!,$pr:Int!){
-      repository(owner:$owner,name:$repo){
-        pullRequest(number:$pr){
-          reviewThreads(first:100){
-            nodes{ id isResolved isOutdated path line
-              comments(first:50){ nodes{ databaseId author{login} body } } }
-          }
-        }
-      }
-    }' -F owner=OWNER -F repo=REPO -F pr=NUMBER
-  ```
-- **Review summaries:** `gh api repos/OWNER/REPO/pulls/NUMBER/reviews` (skip empty bodies).
-- **Conversation comments:** `gh api repos/OWNER/REPO/issues/NUMBER/comments`.
+## Process
 
-Skip resolved threads. Include outdated threads, but say they are outdated. Show the user a short numbered list of what will be addressed before starting.
+### 1. Get the PR
 
-## Step 2: Address comments one by one (local only)
+Follow `fetch-pr` with `pr=<the user's PR, if given> mode=edit`. If it stops because there's no local clone, ask the user where it is and pass it as `dir`. Never clone without approval. If it stops on uncommitted changes or a diverged branch, ask.
 
-Do NOT post anything to the PR, commit, or push during this step.
+### 2. Get the comments
 
-For each comment:
-1. Show the comment: author, file and line, and the full thread.
-2. Give your opinion (agree / disagree / partially agree) and why.
-3. Propose how to address it: a code change, or a reply-only answer if no change is needed.
-4. Wait for the user's approval before changing anything.
-5. If approved, make the change locally and move on to the next comment.
-6. If not approved, discuss alternatives and wait for the user's direction.
-7. Do NOT skip ahead. Each comment needs explicit approval.
+Follow `fetch-pr-comments` with `pr=<pr> skip-resolved`.
 
-Keep a running note of what was done for each comment, for use in the replies.
+Show a short numbered list of what will be addressed: author, location (mark outdated threads), and the gist. Review summaries and conversation comments count, one item each.
 
-## Step 3: Draft and post replies
+### 3. Address each comment, in order
 
-Only after ALL comments have been addressed:
-1. Draft a reply for each comment, based on what was done or decided.
-2. Show all drafted replies together for the user to review and edit.
-3. After the user approves, post each reply in the thread of its original comment:
-   - inline thread: `gh api repos/OWNER/REPO/pulls/NUMBER/comments/COMMENT_ID/replies -f body=...`
-   - review summary or conversation comment: `gh pr comment NUMBER --body ...`, quoting the comment being answered.
-4. Do not resolve threads. The reviewer resolves them.
+Don't post, commit or push in this step, and don't skip ahead.
 
-## Step 4: Commit and push
+For each item:
 
-After the replies are posted:
-1. Show the full local diff and stage the changes (`git add` only the files changed while addressing comments).
-2. With the changes staged, write the commit message by following the `generate-commit-text` skill from this same repo. Read it at `../generate-commit-text/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `core/engineering/generate-commit-text/SKILL.md` there. It can only be started by the user, so read its file directly; don't start it through a skill tool. If the file is missing, stop and say to install `generate-commit-text`.
-3. Show the message and commit only after the user approves it.
-4. Ask before pushing, then push to the PR's head branch.
+1. Show the comment and its thread.
+2. Follow `assess-comment` with `comment=<the item> dir=<dir> intent=<intent> notes=<decisions so far>`. Show its output.
+3. If the action is `change`, follow `implement` with `plan=<its plan> allow-dirty`. Its gate is the user's approval for this comment.
+   If the action is `reply-only`, ask the user to approve the reply-only answer.
+   If the user disagrees with the verdict, talk it through and switch the action as they say.
+4. Note what was done and the files changed, for the commit and the reply.
+
+### 4. Commit and push
+
+Show the full local diff. Follow `generate-commit-text` with `paths=<the files changed in step 3>`, and show the message. Ask: commit, or commit and push.
+
+On approval, follow `git-commit` with `message=<the message> paths=<the same files>`, plus `push` if the user chose it.
+
+### 5. Draft and post the replies
+
+Write one reply per item from the notes, following `pr-comment-style`. Name the commit if it was pushed. If it wasn't, say so above the drafts: the replies would describe code the reviewer can't see yet.
+
+Write them to a drafts file in the system temp dir, in the format `post-pr-comments` takes: a thread → `kind: reply`, `reply_to` its first comment's id; a review summary or conversation comment → `kind: comment`, `quote` the text it answers. Every draft starts with `"approved": false`.
+
+Show all the drafts together. The user approves, edits or drops each one; set `approved` to match. Then follow `post-pr-comments` with `drafts=<file>`, and show its report.

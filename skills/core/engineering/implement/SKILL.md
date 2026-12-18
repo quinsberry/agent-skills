@@ -10,6 +10,13 @@ Do the work the user asked for. The **gate** is the spine: nothing is changed un
 
 The task can be anything: code, docs, config, research, a file to write. This skill doesn't review its own code changes; a caller that wants a review runs one after it.
 
+## Inputs
+
+All optional. A person usually passes none; a calling skill can pass these.
+
+- `plan=<text or file>`: a plan already written in the [plan shape](#4-plan-and-wait-for-approval). Start from it: in step 2, ask only about what it leaves unclear. The gate in step 4 still applies.
+- `allow-dirty`: skip step 3. For a caller that runs this skill several times in a row on the same tree, where the earlier runs' changes are expected.
+
 ## Needs
 
 This skill reads two shared skills from this same repo:
@@ -33,7 +40,7 @@ List what is still unclear: missing decisions, several possible readings, assump
 
 ### 3. Check the starting point
 
-If the work will change code in a git repo and `git status --porcelain` shows uncommitted changes, ask the user once: work on top of them (they'll be mixed with your changes), or wait while they commit or stash them. Skip this when the tree is clean or no code will change.
+If the work will change code in a git repo and `git status --porcelain` shows uncommitted changes, ask the user once: work on top of them (they'll be mixed with your changes), or wait while they commit or stash them. Skip this when the tree is clean, no code will change, or `allow-dirty` was passed.
 
 ### 4. Plan and wait for approval
 

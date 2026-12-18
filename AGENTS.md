@@ -10,9 +10,16 @@ skills/<layer>/<name>/
   agents/openai.yaml  Codex UI metadata: display_name, short_description, default_prompt
   CREDITS.md          only for skills copied from another repo
   scripts/            helper scripts, only if the skill needs them
+  references/         extra docs the skill reads only when it needs them, only if it has any
 ```
 
+`references/` holds detail that would bloat `SKILL.md` or that only some runs need: per-host commands (`references/github.md`, `references/gitlab.md`), long schemas, lookup tables. `SKILL.md` says when to read each file, and reads it by a path relative to its own folder. A reference file is part of its skill: other skills never read it directly.
+
+Keep a skill's process and its output contract in `SKILL.md`, and the parts that change per tool or host in `references/`. That way a new host is a new reference file, and no caller changes.
+
 Each skill sits in one of three layers: `shared`, `core` or `workflows`. A skill never uses one from its own layer or a higher one.
+
+To choose between `shared` and `core`, ask: is there a real chance the user starts this skill on its own, instead of the workflow or core skill that uses it? Yes → `core`. No → `shared`. A building block whose output only another skill reads (a JSON file, a fetched checkout) or that a workflow always covers better belongs in `shared`, even when it runs commands.
 
 ### All skills
 
@@ -24,7 +31,7 @@ Each skill sits in one of three layers: `shared`, `core` or `workflows`. A skill
 
 ### `shared`
 
-Guidelines other skills read.
+Guidelines and building blocks that only other skills read: how to write or ask, and small steps such as fetching a PR or making a commit.
 
 - Uses no other skill.
 - Names no other skill from this repo in any of its files, not even the skills that read it, so it stays reusable.
@@ -35,7 +42,7 @@ Guidelines other skills read.
 
 ### `core`
 
-Does one job.
+Does one job that the user may want to start on its own.
 
 - Uses only `shared` skills.
 - Runs only when the user starts it by name (`/<skill>` in Claude Code, `$<skill>` in Codex), never from a plain-text request:
