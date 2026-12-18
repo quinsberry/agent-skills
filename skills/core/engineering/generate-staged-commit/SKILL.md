@@ -7,6 +7,7 @@ description: >
     know what to call their staged changes, or says /generate-staged-commit,
     even if they don't mention Conventional Commits. If they asked to
     commit, commit with that message; otherwise output it without committing.
+disable-model-invocation: true
 ---
 
 Write commit messages terse and exact. Conventional Commits format. No fluff. Why over what.

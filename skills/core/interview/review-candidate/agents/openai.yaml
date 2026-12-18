@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Candidate"
+  short_description: "Turn an interview transcript into a hire/no-hire recommendation"
+  default_prompt: "Use $review-candidate to review this interview transcript."
+policy:
+  allow_implicit_invocation: false

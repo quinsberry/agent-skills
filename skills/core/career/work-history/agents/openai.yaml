@@ -1,0 +1,6 @@
+interface:
+  display_name: "Work History"
+  short_description: "Export your work, sanitize it, and analyze its level and areas"
+  default_prompt: "Use $work-history to update my work history."
+policy:
+  allow_implicit_invocation: false

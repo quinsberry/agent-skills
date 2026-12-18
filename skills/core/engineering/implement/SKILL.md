@@ -1,6 +1,7 @@
 ---
 name: implement
 description: Do a piece of work the user asked for, from the conversation and their input. Fills the gaps with rounds of questions, shows a plan and waits for approval, does the work, and checks it. Works for any task, not only code. Use only when the user asks to get something done, e.g. "/implement", "implement this", "let's do that", "go ahead and build it". Not for questions or explanations.
+disable-model-invocation: true
 ---
 
 ## Overview

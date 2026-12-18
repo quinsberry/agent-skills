@@ -1,6 +1,7 @@
 ---
 name: work-history
 description: Export everything the current user worked on (issue tracker, code host, wiki, ITSM, local git), sanitize it, and write a work inventory plus a seniority/area analysis to ~/Downloads. Use for "/work-history", "update my work history", "what level is my work", "resume evidence". Args - "full" forces a rebuild; default is incremental.
+disable-model-invocation: true
 ---
 
 # Work History Export

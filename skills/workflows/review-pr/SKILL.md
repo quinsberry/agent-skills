@@ -7,7 +7,7 @@ Review a GitHub PR: draft one terse comment per finding, show every draft, and p
 
 The **gate** is the spine: nothing reaches the PR until the user approves the full set. Every step before it produces drafts; only step 7 writes to GitHub.
 
-The code review itself is done by the **`review-changes`** skill, from this same repo. If it isn't installed, stop and say so.
+The code review itself is done by the **`review-changes`** skill, from this same repo. Read it at `../review-changes/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `core/engineering/review-changes/SKILL.md` there. It can only be started by the user, so read its file directly; don't start it through a skill tool. If the file is missing, stop and say to install `review-changes`.
 
 Speed matters: run independent commands in parallel and fetch each thing once. Nothing here depends on a particular agent, model or harness.
 
@@ -43,7 +43,7 @@ Write **Intent** in one or two sentences, from the PR title, the body and any li
 
 ### 3. Review
 
-Run the `review-changes` skill with:
+Follow `review-changes` with these inputs:
 
 ```
 diff=<diff file> dir=<clone> at=<SHA> intent="<Intent>" out=<findings.json in the temp dir>

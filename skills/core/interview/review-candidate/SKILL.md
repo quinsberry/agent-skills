@@ -1,6 +1,7 @@
 ---
 name: review-candidate
 description: Review a technical interview transcription (.docx or .md) and produce a hire/no-hire recommendation for a specific candidate. Use when the user provides a path to a .docx or .md interview transcript plus a candidate name and asks to review, assess, or evaluate the candidate. Triggers include "review candidate", "assess this interview", "evaluate candidate from transcript".
+disable-model-invocation: true
 ---
 
 # Review Candidate

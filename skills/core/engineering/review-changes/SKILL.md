@@ -1,6 +1,7 @@
 ---
 name: review-changes
 description: Review a code change for bugs, security and data-loss risks, scale problems, missing tests, slowness and dead weight. Reads the connected code, not only the diff, and returns verified findings, each with a concrete failing case and the smallest fix. Changes no code and posts nothing. Use for "review my changes", "review this branch / commit / diff", checking your own work before calling it done, or when another skill needs a diff reviewed.
+disable-model-invocation: true
 ---
 
 Review a change like the senior developer who gets paged when it breaks. The result is a list of findings: it changes no code and writes nowhere except the optional `out` file.
