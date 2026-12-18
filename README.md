@@ -76,6 +76,7 @@ Each does one job you may want to start on its own. They use only internal skill
 |---|---|
 | [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, and run the checks. Doesn't review its own code. Never commits |
+| [`plan`](skills/core/engineering/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
 | [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |

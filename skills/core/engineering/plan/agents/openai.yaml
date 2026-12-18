@@ -1,0 +1,6 @@
+interface:
+  display_name: "Plan"
+  short_description: "Work through open choices and record the agreed plan"
+  default_prompt: "Use $plan to ask about the remaining choices and summarize what we agree on."
+policy:
+  allow_implicit_invocation: false
