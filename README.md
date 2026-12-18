@@ -56,6 +56,30 @@ Use `--dot` to print the graph source without Graphviz. The script treats each b
 
 ## Skills
 
+### Workflows
+
+Combine core skills into a bigger job.
+
+| Skill | What it does |
+|---|---|
+| [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
+| [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit your changes with a message from `generate-commit-text` through `git-commit`, picking the task's files by path when nothing is staged |
+| [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-changes` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
+
+The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
+
+### Core
+
+Each does one job you may want to start on its own. They use only internal skills.
+
+| Skill | What it does |
+|---|---|
+| [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
+| [`implement`](skills/core/engineering/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, and run the checks. Doesn't review its own code. Never commits |
+| [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
+| [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
+| [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
+
 ### Internal
 
 Guidelines and building blocks that only other skills read. You never start them yourself, and they use no other skill.
@@ -73,30 +97,6 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`post-pr-comments`](skills/internal/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
-
-### Core
-
-Each does one job you may want to start on its own. They use only internal skills.
-
-| Skill | What it does |
-|---|---|
-| [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
-| [`implement`](skills/core/engineering/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, and run the checks. Doesn't review its own code. Never commits |
-| [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
-| [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
-| [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
-
-### Workflows
-
-Combine core skills into a bigger job.
-
-| Skill | What it does |
-|---|---|
-| [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
-| [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit your changes with a message from `generate-commit-text` through `git-commit`, picking the task's files by path when nothing is staged |
-| [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-changes` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
-
-The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
 
 ## Zed config
 
