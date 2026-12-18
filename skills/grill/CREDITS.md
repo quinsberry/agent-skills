@@ -2,7 +2,7 @@
 upstream:
   repo: mattpocock/skills
   path: skills/productivity/grilling
-  sha: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  sha: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
 ---
 
 # Credits
