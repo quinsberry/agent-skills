@@ -2,6 +2,43 @@
 
 The agent skills and editor config I use. The skills work in Claude Code and Codex.
 
+## Install
+
+The recommended way is the [`skills`](https://github.com/vercel-labs/skills) CLI. It asks which agents to install for:
+
+```bash
+# All skills
+npx skills@latest add quinsberry/qstack
+
+# Or only the ones you want
+# (a workflow needs every skill it reads; see its "Needs")
+npx skills@latest add quinsberry/qstack --skill commit --skill generate-commit-text --skill git-commit
+```
+
+This copies the skills. To update them, and install any skills added to the repo since:
+
+```bash
+npx skills@latest update --discover
+```
+
+A workflow can start reading a new skill in an update, so keep `--discover`: without it, `update` only refreshes the skills you already have. `update` never removes a skill deleted from the repo; remove it with `npx skills@latest remove <name>`.
+
+To stay in sync with the repo instead, symlink the skills into your agent's skills folder:
+
+```bash
+git clone <this-repo> ~/qstack
+```
+
+Then link them, and run the same lines again after each `git pull`: they add links for new skills and remove links to skills that moved or were deleted.
+
+```bash
+for d in ~/.claude/skills ~/.codex/skills; do   # Claude Code, Codex
+  mkdir -p "$d"
+  find "$d" -maxdepth 1 -type l ! -exec test -e {} \; -delete   # drop broken links
+  find ~/qstack/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -sfn {} "$d"/
+done
+```
+
 ## Skills
 
 ### Internal
@@ -45,35 +82,6 @@ Combine core skills into a bigger job.
 | [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-changes` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
-
-### Install
-
-The recommended way is the [`skills`](https://github.com/vercel-labs/skills) CLI. It asks which agents to install for:
-
-```bash
-# All skills
-npx skills@latest add quinsberry/qstack
-
-# Or only the ones you want
-# (a workflow needs every skill it reads; see its "Needs")
-npx skills@latest add quinsberry/qstack --skill commit --skill generate-commit-text --skill git-commit
-```
-
-This copies the skills, so run it again to get updates.
-
-To stay in sync with the repo instead, symlink the skills into your agent's skills folder and update with `git pull`:
-
-```bash
-git clone <this-repo> ~/qstack
-
-# Claude Code
-mkdir -p ~/.claude/skills
-find ~/qstack/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -s {} ~/.claude/skills/
-
-# Codex
-mkdir -p ~/.codex/skills
-find ~/qstack/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -s {} ~/.codex/skills/
-```
 
 ## Zed config
 
