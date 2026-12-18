@@ -22,7 +22,7 @@ A skill never uses one from its own layer or a higher one. A layer can get domai
 
 - Name folders in `kebab-case`; `name:` in `SKILL.md` matches the folder.
 - Skills that should run only when started by hand set `disable-model-invocation: true` in `SKILL.md` and `policy: allow_implicit_invocation: false` in `agents/openai.yaml`. Set both, so Claude Code and Codex behave the same.
-- A skill that builds on another skill from this repo reads it by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else the path in this repo's layout (for example `../../shared/<skill>/SKILL.md`). That way it works installed, from the repo, and without the other skill registered.
+- A skill that builds on another skill from this repo reads it by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `shared/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
 - Add every new skill to its layer's table in `README.md`.
 
 ## Copied skills

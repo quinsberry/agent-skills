@@ -16,7 +16,7 @@ This skill reads two shared skills from this same repo:
 - `think-first`: how to work (think first, keep it simple, change only what's needed, verify).
 - `grill`: how to ask questions.
 
-Read each at `../<skill>/SKILL.md` (installed next to this skill), or else at `../../shared/<skill>/SKILL.md` (this repo's layout). Both run only when started by hand, so read their files directly; don't start them through a skill tool. If either file is missing, stop and say which skill to install.
+Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `shared/<skill>/SKILL.md` there. Both run only when started by hand, so read their files directly; don't start them through a skill tool. If either file is missing, stop and say which skill to install.
 
 ## Process
 

@@ -19,11 +19,11 @@ Each does one job. They use only shared skills.
 
 | Skill | What it does |
 |---|---|
-| [`generate-staged-commit`](skills/core/generate-staged-commit/SKILL.md) | Write a Conventional Commits message for the staged changes, and commit with it when asked to commit |
-| [`implement`](skills/core/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, and run the checks. Doesn't review its own code. Never commits |
-| [`review-candidate`](skills/core/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
-| [`review-changes`](skills/core/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
-| [`work-history`](skills/core/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
+| [`generate-staged-commit`](skills/core/engineering/generate-staged-commit/SKILL.md) | Write a Conventional Commits message for the staged changes, and commit with it when asked to commit |
+| [`implement`](skills/core/engineering/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, and run the checks. Doesn't review its own code. Never commits |
+| [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
+| [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
+| [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
 
 ### Workflows
 
@@ -57,11 +57,11 @@ git clone <this-repo> ~/qstack
 
 # Claude Code
 mkdir -p ~/.claude/skills
-ln -s ~/qstack/skills/*/* ~/.claude/skills/
+find ~/qstack/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -s {} ~/.claude/skills/
 
 # Codex
 mkdir -p ~/.codex/skills
-ln -s ~/qstack/skills/*/* ~/.codex/skills/
+find ~/qstack/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -s {} ~/.codex/skills/
 ```
 
 ## Zed config
