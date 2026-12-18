@@ -12,7 +12,7 @@ npx skills@latest add quinsberry/qstack
 
 # Or only the ones you want
 # (a workflow needs every skill it reads; see its "Needs")
-npx skills@latest add quinsberry/qstack --skill commit --skill generate-commit-text --skill git-commit
+npx skills@latest add quinsberry/qstack --skill commit-changes --skill generate-commit-text --skill git-commit
 ```
 
 This copies the skills. To update them, and install any skills added to the repo since:
@@ -78,7 +78,7 @@ Combine core skills into a bigger job.
 | Skill | What it does |
 |---|---|
 | [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
-| [`commit`](skills/workflows/commit/SKILL.md) | Commit your changes with a message from `generate-commit-text` through `git-commit`, picking the task's files by path when nothing is staged |
+| [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit your changes with a message from `generate-commit-text` through `git-commit`, picking the task's files by path when nothing is staged |
 | [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-changes` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.

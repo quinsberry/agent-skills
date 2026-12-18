@@ -1,10 +1,10 @@
 ---
-name: commit
+name: commit-changes
 description: >
     Commit the current changes with a Conventional Commits message written
     by the generate-commit-text skill. Commits what is staged; when nothing
     is staged, stages the files changed for the current task first. Use
-    whenever the user asks to commit, e.g. /commit, "commit this", "commit
+    whenever the user asks to commit, e.g. /commit-changes, "commit this", "commit
     my changes", "make a commit".
 ---
 
