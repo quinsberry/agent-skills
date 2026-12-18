@@ -17,19 +17,19 @@ skills/<layer>/<name>/
 
 Keep a skill's process and its output contract in `SKILL.md`, and the parts that change per tool or host in `references/`. That way a new host is a new reference file, and no caller changes.
 
-Each skill sits in one of three layers: `shared`, `core` or `workflows`. A skill never uses one from its own layer or a higher one.
+Each skill sits in one of three layers: `internal`, `core` or `workflows`. A skill never uses one from its own layer or a higher one.
 
-To choose between `shared` and `core`, ask: is there a real chance the user starts this skill on its own, instead of the workflow or core skill that uses it? Yes → `core`. No → `shared`. A building block whose output only another skill reads (a JSON file, a fetched checkout) or that a workflow always covers better belongs in `shared`, even when it runs commands.
+To choose between `internal` and `core`, ask: is there a real chance the user starts this skill on its own, instead of the workflow or core skill that uses it? Yes → `core`. No → `internal`. A building block whose output only another skill reads (a JSON file, a fetched checkout) or that a workflow always covers better belongs in `internal`, even when it runs commands.
 
 ### All skills
 
 - Name folders in `kebab-case`; `name:` in `SKILL.md` matches the folder.
 - A layer can get domain subfolders (`core/<domain>/<name>/`) once it's crowded. The `skills` CLI finds skills at most two folders below `skills/`.
-- To use another skill from this repo, read its `SKILL.md` by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `shared/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
+- To use another skill from this repo, read its `SKILL.md` by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `internal/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
 - Every limit on how a skill can be started is set in both files, `SKILL.md` and `agents/openai.yaml`, so Claude Code and Codex behave the same.
 - Add every new skill to its layer's table in `README.md`.
 
-### `shared`
+### `internal`
 
 Guidelines and building blocks that only other skills read: how to write or ask, and small steps such as fetching a PR or making a commit.
 
@@ -44,7 +44,7 @@ Guidelines and building blocks that only other skills read: how to write or ask,
 
 Does one job that the user may want to start on its own.
 
-- Uses only `shared` skills.
+- Uses only `internal` skills.
 - Runs only when the user starts it by name (`/<skill>` in Claude Code, `$<skill>` in Codex), never from a plain-text request:
   - `SKILL.md`: `disable-model-invocation: true`.
   - `agents/openai.yaml`: `policy: allow_implicit_invocation: false`, and keep `default_prompt`.
@@ -54,7 +54,7 @@ Does one job that the user may want to start on its own.
 
 Combines `core` skills into a bigger job.
 
-- Uses `core` and `shared` skills, by reading their `SKILL.md`, never through a skill tool.
+- Uses `core` and `internal` skills, by reading their `SKILL.md`, never through a skill tool.
 - Can be started by name or from a plain-text request. To make one start only by name, set the same two settings as `core`.
 
 ## Copied skills

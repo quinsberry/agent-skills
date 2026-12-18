@@ -14,7 +14,7 @@ Work through every open review comment on a PR locally, one at a time, with the 
 This skill only puts other skills from this same repo in order. It reads:
 
 - core: `implement`, `generate-commit-text`, at `core/engineering/<skill>/SKILL.md`;
-- shared: `fetch-pr`, `fetch-pr-comments`, `assess-comment`, `git-commit`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `shared/<skill>/SKILL.md`.
+- internal: `fetch-pr`, `fetch-pr-comments`, `assess-comment`, `git-commit`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `internal/<skill>/SKILL.md`.
 
 Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it at the path above. None of them can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 

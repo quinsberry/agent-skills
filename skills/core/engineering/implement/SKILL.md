@@ -19,12 +19,12 @@ All optional. A person usually passes none; a calling skill can pass these.
 
 ## Needs
 
-This skill reads two shared skills from this same repo:
+This skill reads two internal skills from this same repo:
 
 - `think-first`: how to work (think first, keep it simple, change only what's needed, verify).
 - `grill`: how to ask questions.
 
-Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `shared/<skill>/SKILL.md` there. Neither can be started as a skill, so read their files directly; don't start them through a skill tool. If either file is missing, stop and say which skill to install.
+Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Neither can be started as a skill, so read their files directly; don't start them through a skill tool. If either file is missing, stop and say which skill to install.
 
 ## Process
 

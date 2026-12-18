@@ -12,7 +12,7 @@ The **gate** is the spine: nothing reaches the PR until the user approves the fu
 This skill only puts other skills from this same repo in order. It reads:
 
 - core: `review-changes`, at `core/engineering/review-changes/SKILL.md`;
-- shared: `fetch-pr`, `draft-pr-comments`, `fetch-pr-comments`, `mark-duplicate-pr-comments`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `shared/<skill>/SKILL.md`.
+- internal: `fetch-pr`, `draft-pr-comments`, `fetch-pr-comments`, `mark-duplicate-pr-comments`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `internal/<skill>/SKILL.md`.
 
 Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it at the path above. None of them can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 

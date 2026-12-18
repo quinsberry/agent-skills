@@ -4,27 +4,27 @@ The agent skills and editor config I use. The skills work in Claude Code and Cod
 
 ## Skills
 
-### Shared
+### Internal
 
 Guidelines and building blocks that only other skills read. You never start them yourself, and they use no other skill.
 
 | Skill | What it does |
 |---|---|
-| [`approve-pr-comments`](skills/shared/approve-pr-comments/SKILL.md) | Show every PR comment draft and record which ones you approve, edit or drop, including bringing back ones marked as duplicates. Waits for your explicit approval and posts nothing. Only other skills read it |
-| [`assess-comment`](skills/shared/assess-comment/SKILL.md) | Judge one review comment against the code (agree, partly agree, disagree) with evidence, and propose a change with a plan or a reply only. Changes nothing. Only other skills read it |
-| [`draft-pr-comments`](skills/shared/draft-pr-comments/SKILL.md) | Turn review findings into PR comment drafts, each placed on a line inside the diff, or made a review-body summary when it can't be. Only other skills read it |
-| [`fetch-pr`](skills/shared/fetch-pr/SKILL.md) | Pin a PR at its head commit and get its code, to read (no checkout, temp clone if needed) or to edit (head branch checked out). Returns metadata, a diff file and the intent. Only other skills read it |
-| [`fetch-pr-comments`](skills/shared/fetch-pr-comments/SKILL.md) | Fetch every review thread, review summary and conversation comment on a PR, all pages, as one host-neutral JSON file. Only other skills read it |
-| [`git-commit`](skills/shared/git-commit/SKILL.md) | Commit the staged changes, or the given paths, with a ready message, and push if asked. Never stages everything, amends, force-pushes or skips hooks. Only other skills read it |
-| [`grill`](skills/shared/grill/SKILL.md) | Interview you a round of numbered questions at a time, each with a recommended answer, until a plan has no open decisions. Asks with the harness's option selects when it has them. A copy of Matt Pocock's `grilling`; only other skills read it, it can't be started on its own |
-| [`mark-duplicate-pr-comments`](skills/shared/mark-duplicate-pr-comments/SKILL.md) | Mark each draft that raises a problem someone already commented on, with a link to that comment. Keeps the drafts so you can bring one back. Only other skills read it |
-| [`post-pr-comments`](skills/shared/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
-| [`pr-comment-style`](skills/shared/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
-| [`think-first`](skills/shared/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
+| [`approve-pr-comments`](skills/internal/approve-pr-comments/SKILL.md) | Show every PR comment draft and record which ones you approve, edit or drop, including bringing back ones marked as duplicates. Waits for your explicit approval and posts nothing. Only other skills read it |
+| [`assess-comment`](skills/internal/assess-comment/SKILL.md) | Judge one review comment against the code (agree, partly agree, disagree) with evidence, and propose a change with a plan or a reply only. Changes nothing. Only other skills read it |
+| [`draft-pr-comments`](skills/internal/draft-pr-comments/SKILL.md) | Turn review findings into PR comment drafts, each placed on a line inside the diff, or made a review-body summary when it can't be. Only other skills read it |
+| [`fetch-pr`](skills/internal/fetch-pr/SKILL.md) | Pin a PR at its head commit and get its code, to read (no checkout, temp clone if needed) or to edit (head branch checked out). Returns metadata, a diff file and the intent. Only other skills read it |
+| [`fetch-pr-comments`](skills/internal/fetch-pr-comments/SKILL.md) | Fetch every review thread, review summary and conversation comment on a PR, all pages, as one host-neutral JSON file. Only other skills read it |
+| [`git-commit`](skills/internal/git-commit/SKILL.md) | Commit the staged changes, or the given paths, with a ready message, and push if asked. Never stages everything, amends, force-pushes or skips hooks. Only other skills read it |
+| [`grill`](skills/internal/grill/SKILL.md) | Interview you a round of numbered questions at a time, each with a recommended answer, until a plan has no open decisions. Asks with the harness's option selects when it has them. A copy of Matt Pocock's `grilling`; only other skills read it, it can't be started on its own |
+| [`mark-duplicate-pr-comments`](skills/internal/mark-duplicate-pr-comments/SKILL.md) | Mark each draft that raises a problem someone already commented on, with a link to that comment. Keeps the drafts so you can bring one back. Only other skills read it |
+| [`post-pr-comments`](skills/internal/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
+| [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
+| [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
 
 ### Core
 
-Each does one job you may want to start on its own. They use only shared skills.
+Each does one job you may want to start on its own. They use only internal skills.
 
 | Skill | What it does |
 |---|---|
