@@ -19,7 +19,7 @@ Each does one job. They use only shared skills.
 
 | Skill | What it does |
 |---|---|
-| [`generate-staged-commit`](skills/core/engineering/generate-staged-commit/SKILL.md) | Write a Conventional Commits message for the staged changes, and commit with it when asked to commit |
+| [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, and run the checks. Doesn't review its own code. Never commits |
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
@@ -32,6 +32,7 @@ Combine core skills into a bigger job.
 | Skill | What it does |
 |---|---|
 | [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's review comments one at a time, locally, and post replies only after approval |
+| [`commit`](skills/workflows/commit/SKILL.md) | Commit your changes with a message from `generate-commit-text`, staging the task's files by path when nothing is staged |
 | [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a GitHub PR with `review-changes`, draft terse inline comments, skip problems other reviewers already raised, and post only after approval. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in.

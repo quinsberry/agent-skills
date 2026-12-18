@@ -69,6 +69,6 @@ Only after ALL comments have been addressed:
 
 After the replies are posted:
 1. Show the full local diff and stage the changes (`git add` only the files changed while addressing comments).
-2. With the changes staged, write the commit message by following the `generate-staged-commit` skill from this same repo. Read it at `../generate-staged-commit/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `core/engineering/generate-staged-commit/SKILL.md` there. It can only be started by the user, so read its file directly; don't start it through a skill tool. If the file is missing, stop and say to install `generate-staged-commit`.
+2. With the changes staged, write the commit message by following the `generate-commit-text` skill from this same repo. Read it at `../generate-commit-text/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `core/engineering/generate-commit-text/SKILL.md` there. It can only be started by the user, so read its file directly; don't start it through a skill tool. If the file is missing, stop and say to install `generate-commit-text`.
 3. Show the message and commit only after the user approves it.
 4. Ask before pushing, then push to the PR's head branch.

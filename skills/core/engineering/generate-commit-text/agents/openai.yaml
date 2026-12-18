@@ -1,0 +1,6 @@
+interface:
+  display_name: "Generate Commit Text"
+  short_description: "Write a terse Conventional Commits message for staged or unstaged changes"
+  default_prompt: "Use $generate-commit-text to write a commit message for my changes."
+policy:
+  allow_implicit_invocation: false
