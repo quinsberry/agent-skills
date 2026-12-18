@@ -43,11 +43,11 @@ done
 
 ### Skill dependencies
 
-Follow arrows from a skill to the skills it reads. Blue marks workflows, green marks core skills, and yellow marks internal skills.
+Read from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
 
 ![Skill dependency graph](skill-graph.svg)
 
-Regenerate the graph with Python 3 and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
+Regenerate the graph with Python 3.9+ and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
 
 ```bash
 scripts/skill-graph.py > skill-graph.svg

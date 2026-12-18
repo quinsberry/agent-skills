@@ -5,6 +5,7 @@ import argparse
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
@@ -38,19 +39,68 @@ def graph(layers, edges, start):
         pending.extend(edges[name] - visible)
 
     yield "digraph skills {"
-    yield 'rankdir=LR; bgcolor="transparent"; ranksep=0.65; nodesep=0.18;'
+    yield 'rankdir=LR; bgcolor="transparent"; ranksep=0.88; nodesep=0.24;'
     yield 'node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=13 fontcolor="#172536" penwidth=0 height=0.39];'
-    yield 'edge [color="#8292a5" arrowsize=0.65];'
+    yield 'edge [arrowsize=0.65 penwidth=1.35];'
+    previous = []
     for layer, color in COLORS.items():
+        members = sorted(name for name in visible if layers[name] == layer)
+        if not members:
+            continue
+        # Keep adjacent layers separate even when every arrow skips a layer.
+        if previous and not any(edges[n].intersection(members) for n in previous):
+            yield f'"{previous[0]}" -> "{members[0]}" [style=invis];'
         yield "{ rank=same;"
-        for name in sorted(visible):
-            if layers[name] == layer:
-                yield f'"{name}" [fillcolor="{color}"];'
+        for name in members:
+            yield f'"{name}" [fillcolor="{color}"];'
         yield "}"
-    for name in sorted(visible):
+        previous = members
+    palette = ["#2563aa", "#803eb1", "#bd521c", "#087864"]
+    callers = sorted(name for name in visible if edges[name])
+    for i, name in enumerate(callers):
+        color = palette[i % len(palette)]
+        yield f'"{name}" [color="{color}" penwidth=1.6];'
         for dependency in sorted(edges[name]):
-            yield f'"{name}" -> "{dependency}";'
+            yield f'"{name}" -> "{dependency}" [color="{color}"];'
     yield "}"
+
+
+def label_columns(svg, layers):
+    """Use dot's node centers to draw full-height lanes behind its layout."""
+    ns = "http://www.w3.org/2000/svg"
+    ET.register_namespace("", ns)
+    root = ET.fromstring(svg)
+    group = root.find(f"{{{ns}}}g")
+    centers = {}
+    for node in group.findall(f"{{{ns}}}g[@class='node']"):
+        name = node.findtext(f"{{{ns}}}title")
+        centers[layers[name]] = float(node.find(f"{{{ns}}}text").get("x"))
+
+    _, _, width, height = map(float, root.get("viewBox").split())
+    header = 46
+    root.set("viewBox", f"-8 {-header} {width + 16} {height + header + 8}")
+    root.set("width", f"{width + 16}pt")
+    root.set("height", f"{height + header + 8}pt")
+    background = ET.Element("g", {"font-family": "Helvetica, sans-serif"})
+    root.insert(0, background)
+    ET.SubElement(background, "rect", x="-8", y="-46", width=str(width + 16),
+                  height=str(height + header + 8), fill="white", rx="10")
+    columns = sorted(centers, key=centers.get)
+    left = -8
+    for i, layer in enumerate(columns):
+        right = width + 8
+        if i + 1 < len(columns):
+            right = (centers[layer] + centers[columns[i + 1]]) / 2 + 4
+        ET.SubElement(background, "rect", x=str(left + 3), y="-44",
+                      width=str(right - left - 6), height=str(height + 50),
+                      rx="10", fill="#f4f7fa")
+        label = ET.SubElement(background, "text", x=str((left + right) / 2), y="-16",
+                              fill="#172536", **{"font-size": "16", "font-weight": "bold",
+                                                "text-anchor": "middle"})
+        label.text = layer.title()
+        left = right
+    ET.indent(root)
+    return ET.tostring(root, encoding="unicode")
 
 
 def main():
@@ -65,7 +115,8 @@ def main():
         print(source)
         return
     try:
-        subprocess.run(["dot", "-Tsvg"], input=source, text=True, check=True)
+        svg = subprocess.check_output(["dot", "-Tsvg"], input=source, text=True)
+        print(label_columns(svg, layers))
     except FileNotFoundError:
         sys.exit("Install Graphviz to generate SVG, or use --dot for the source.")
 
