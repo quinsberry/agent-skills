@@ -1,11 +1,11 @@
 ---
 name: review-changes
-description: Review a code change for bugs, security and data-loss risks, scale problems, missing tests, slowness and dead weight. Reads the connected code, not only the diff, and returns verified findings, each with a concrete failing case and the smallest fix. By default the review runs on Codex (gpt-6.2-sol), handed off from whatever agent calls it; `reviewer-provider=self` reviews in place. Changes no code and posts nothing. Use for "review my changes", "review this branch / commit / diff", checking your own work before calling it done, or when another skill needs a diff reviewed.
+description: Review a code change for bugs, security and data-loss risks, scale problems, missing tests, slowness and dead weight. Reads the connected code, not only the diff, and returns verified findings, each with a concrete failing case and the smallest fix. Changes no code and posts nothing. Use for "review my changes", "review this branch / commit / diff", checking your own work before calling it done, or when another skill needs a diff reviewed.
 ---
 
 Review a change like the senior developer who gets paged when it breaks. The result is a list of findings: it changes no code and writes nowhere except the optional `out` file.
 
-The caller can be a person or another skill (a PR reviewer, an implementer checking its own work). The steps don't depend on a particular agent or harness. Only the default reviewer names one, and it can be changed.
+The caller can be a person or another skill (a PR reviewer, an implementer checking its own work). The steps don't depend on a particular agent, model or harness: the review runs on whatever model runs this skill. A caller that wants a specific model runs this skill on that model.
 
 Speed matters: run independent commands in parallel, read each thing once, and hand big changes to parallel sub-agents.
 
@@ -22,35 +22,9 @@ All arguments are optional.
 - `intent=<text>`: what the change is meant to do. Otherwise, take it from the commit messages, the branch name, or the task the caller is on.
 - `out=<path>`: also write the result as [JSON](#json-result) there.
 
-**Reviewer.** Who does the review. The defaults apply to everyone; edit them here to change them.
-
-- `reviewer-provider=<name>`: default `codex`. `self` means you do the review, whatever the other two say.
-- `reviewer-model=<name>`: default `gpt-6.2-sol`.
-- `reviewer-effort=<level>`: default `high`.
-
-Each value comes from, in order: an argument to this run; the project's `AGENTS.md` or `CLAUDE.md`, if it sets `review-changes.reviewer-provider`, `review-changes.reviewer-model` or `review-changes.reviewer-effort`; the defaults above. If the reviewer isn't you, [hand off](#0-hand-off) the whole run.
-
 **Reading code.** At a ref, read with `git -C <dir> show <ref>:<path>` and `git -C <dir> grep -n -e <pattern> <ref> -- <pathspec>`. Never check anything out. In the working tree, read and grep the files directly.
 
 ## Process
-
-### 0. Hand off
-
-Skip this step if `reviewer-provider` is `self`, or if you already are `reviewer-model`.
-
-Otherwise, the whole review runs on the reviewer: one run of this skill there, with every argument the caller gave plus `reviewer-provider=self`, so it doesn't hand off again. Keep the same `dir`, never a separate worktree or clone, so the reviewer sees the same files, uncommitted edits included. Always give it an `out` (a file in the system temp dir if the caller gave none), and tell it to change no files except `out` and its temp files. Use the first route that works:
-
-1. **A sub-agent on the reviewer.** If your harness can start a sub-agent on `reviewer-provider` / `reviewer-model` with `reviewer-effort`, start one there and wait for it.
-2. **The provider's command-line tool.** For `codex`, if `codex` is on the PATH:
-   ```bash
-   codex exec -m <reviewer-model> -c model_reasoning_effort="<reviewer-effort>" \
-     -s workspace-write -C <dir> --ephemeral \
-     "Use the review-changes skill with <arguments>. Change no files except out and temp files."
-   ```
-   This needs this skill installed for Codex too. `workspace-write`, not `read-only`, because the run writes `out` and, on big changes, group diffs in the temp dir.
-3. **Neither works** (the provider is off, the model doesn't exist, the tool fails, or `out` comes back missing or not valid JSON): stop and say why. Never switch to another model or provider without saying so. If the caller is a person, offer to review in this session instead. If it's another skill, return the failure to it.
-
-Then read `out`, give the [output](#4-output) from it, and skip steps 1–3.
 
 ### 1. Scope
 
@@ -67,7 +41,7 @@ Skip files nobody should hand-review: lockfiles, generated code, vendored code, 
 
 **Small change** (about 400 changed lines or fewer in the reviewable files): review it yourself. A sub-agent's cold start costs more than it saves here.
 
-**Bigger change:** split the reviewable files into groups of related files (same module or feature, around 300–600 changed lines each, at most 5 groups). Write each group's diff to its own file in the system temp dir. Spawn one sub-agent per group, all in the same turn, on your own model and effort (by this step, you are the reviewer). Give each one:
+**Bigger change:** split the reviewable files into groups of related files (same module or feature, around 300–600 changed lines each, at most 5 groups). Write each group's diff to its own file in the system temp dir. Spawn one sub-agent per group, all in the same turn, on your own model and effort. Give each one:
 - `dir`, `at` and the read commands above;
 - Intent, Load and Tests;
 - its diff file and the list of its files (other files are context, not targets);
@@ -88,7 +62,7 @@ Collect all findings. When two groups report the same root cause, keep one findi
 Reply in very simple English: short sentences and everyday words. The reader may never have seen this code.
 
 ```
-reviewed by <reviewer-provider>/<reviewer-model> (<reviewer-effort>)
+reviewed by <provider>/<model> (<effort>)
 What this change does: <two sentences>
 
 1. src/auth.ts:42 bug: user can be null after .find(). Add a guard before .email.
@@ -99,7 +73,7 @@ Verdict: fix 1 and 3 first.        (or: Verdict: Ship.)
 Not checked: <one line, only if something mattered and you couldn't check it>
 ```
 
-The `reviewed by` line is always the first line, with the provider, model and effort that actually did the review (with `self`, your own provider and model, never the word `self`).
+The `reviewed by` line is always the first line, with your own provider and model, and your effort if you know it (drop the brackets if you don't).
 
 With no findings: the `reviewed by` line and `What this change does:`, then `Looks good. Ship.` and one line on what you checked.
 
@@ -150,7 +124,7 @@ If there's nothing to report, return `No findings.` and one line on what you che
 
 ```json
 {
-  "reviewer": "codex/gpt-6.2-sol (high)",
+  "reviewer": "<provider>/<model> (<effort>)",
   "what_this_change_does": "Two sentences.",
   "verdict": "fix 1 first",
   "not_checked": null,

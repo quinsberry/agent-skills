@@ -19,16 +19,6 @@ Read the mode from the arguments:
 - **Drafts only**, `/review-pr <pr> drafts-only [out=<path>]`: steps 1–5, then write the [drafts file](#drafts-file) to `out` (default: a new file in the system temp dir), print the `reviewed by` line and then its path, and stop. Never ask a question and never post. On a problem that would need a question (no PR found, bad ref), stop and say why. This mode is for a caller that runs the review in another agent or model and keeps the gate for itself.
 - **Post**, `/review-pr post <drafts file>`: skip the review and run step 7 for the drafts marked `"approved": true` in the file. The caller owns the approval. If the PR's head has moved past the file's `sha`, say so before posting. The comments still land on the reviewed commit.
 
-## Reviewer
-
-Who does the code review, in any mode. The defaults apply to everyone; edit them here to change them.
-
-- `reviewer-provider=<name>`: default `codex`. `self` means you do the review, whatever the other two say.
-- `reviewer-model=<name>`: default `gpt-6.2-sol`.
-- `reviewer-effort=<level>`: default `high`.
-
-Each value comes from, in order: an argument to this run; the project's `AGENTS.md` or `CLAUDE.md`, if it sets `review-pr.reviewer-provider`, `review-pr.reviewer-model` or `review-pr.reviewer-effort`; the defaults above. Always pass all three to `review-changes`, which runs the review on that reviewer. If it reports that the reviewer couldn't be reached, stop and tell the user. Never fall back to another model without asking.
-
 ## Process
 
 ### 1. Pin the PR
@@ -59,7 +49,7 @@ Run the `review-changes` skill with:
 diff=<diff file> dir=<clone> at=<SHA> intent="<Intent>" out=<findings.json in the temp dir>
 ```
 
-Add the three [reviewer](#reviewer) arguments. Show the `reviewer` from `findings.json` at the top of the gate, and copy it into the drafts file.
+Show the `reviewer` from `findings.json` at the top of the gate, and copy it into the drafts file.
 
 The review is **blind**: don't look at the existing PR comments until step 5, so the findings stay independent.
 
@@ -98,7 +88,7 @@ A partial overlap counts as a match: the same problem with a different fix, a di
 
 In drafts-only mode, write the [drafts file](#drafts-file) instead and stop here.
 
-Open with `reviewed by <reviewer>` as the first line, using the `reviewer` from `findings.json` (for example `reviewed by codex/gpt-6.2-sol (high)`). Then `What this change does:` from the review.
+Open with `reviewed by <reviewer>` as the first line, using the `reviewer` from `findings.json`. Then `What this change does:` from the review.
 
 Then present every `new` draft as a numbered list grouped by file, in the [comment format](#comment-format). List summary drafts last, under **Review body**. Post **nothing** yet.
 
@@ -136,7 +126,7 @@ The hand-off between drafts-only and post mode. It's JSON, so any caller can rea
 {
   "pr": "https://github.com/owner/repo/pull/123",
   "sha": "<SHA>",
-  "reviewer": "codex/gpt-6.2-sol (high)",
+  "reviewer": "<provider>/<model> (<effort>)",
   "what_this_change_does": "Two sentences.",
   "not_checked": "One line, or null.",
   "drafts": [

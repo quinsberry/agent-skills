@@ -9,14 +9,14 @@ The agent skills and editor config I use. The skills work in Claude Code and Cod
 | [`address-pr-comments`](skills/address-pr-comments/SKILL.md) | Work through a PR's review comments one at a time, locally, and post replies only after approval |
 | [`generate-staged-commit`](skills/generate-staged-commit/SKILL.md) | Write a Conventional Commits message for the staged changes, and commit with it when asked to commit |
 | [`grill`](skills/grill/SKILL.md) | Interview you a round of numbered questions at a time, each with a recommended answer, until a plan has no open decisions. Asks with the harness's option selects when it has them. A copy of Matt Pocock's `grilling`; runs only when you start it |
-| [`implement`](skills/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, run the checks, and loop on `review-changes` until the review is clean (code only), with the reviewer set at the top of the skill (Codex `gpt-6.2-sol` by default). Never commits |
+| [`implement`](skills/implement/SKILL.md) | Do what you asked for, code or not: fill the gaps with `grill`-style questions, show a plan and wait for approval, do the work following `think-first`, run the checks, and loop on `review-changes` until the review is clean (code only). Never commits |
 | [`review-candidate`](skills/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
-| [`review-changes`](skills/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Runs the review on a chosen provider and model, Codex `gpt-6.2-sol` by default. Lists findings, changes nothing |
+| [`review-changes`](skills/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
 | [`review-pr`](skills/review-pr/SKILL.md) | Review a GitHub PR with `review-changes`, draft terse inline comments, skip problems other reviewers already raised, and post only after approval. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 | [`think-first`](skills/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; runs only when you start it |
 | [`work-history`](skills/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
 
-The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. With the default reviewer, `review-changes` (and so `review-pr`) also needs Codex: either a harness that can start a Codex sub-agent, or the [`codex`](https://github.com/openai/codex) CLI with the skills installed for it. Pass `reviewer-provider=self` to skip it.
+The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in.
 
 ### Install
 

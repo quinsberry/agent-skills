@@ -3,14 +3,6 @@ name: implement
 description: Do a piece of work the user asked for, from the conversation and their input. Fills the gaps with rounds of questions, shows a plan and waits for approval, does the work, checks it, and for code changes loops on the review-changes skill until the review is clean. Works for any task, not only code. Use only when the user asks to get something done, e.g. "/implement", "implement this", "let's do that", "go ahead and build it". Not for questions or explanations.
 ---
 
-## Reviewer
-
-Who reviews code changes in step 7. Edit these by hand to change them.
-
-- `reviewer-provider`: `codex` (`self` means you review in place)
-- `reviewer-model`: `gpt-6.2-sol`
-- `reviewer-effort`: `high`
-
 ## Overview
 
 Do the work the user asked for. The **gate** is the spine: nothing is changed until the user approves the plan. Every step before it only reads and asks.
@@ -68,7 +60,7 @@ Run every step's `verify` check. For code, also run the project's typecheck and 
 
 ### 7. Review
 
-**If code changed:** use the `review-changes` skill on the uncommitted changes, with `intent=<the plan's goal and steps, in two or three sentences>`. Always pass `reviewer-provider`, `reviewer-model` and `reviewer-effort` from [Reviewer](#reviewer). Never fall back to another reviewer without asking. If it reports that the reviewer couldn't be reached, stop and tell the user.
+**If code changed:** use the `review-changes` skill on the uncommitted changes, with `intent=<the plan's goal and steps, in two or three sentences>`.
 
 Then, for each finding:
 - `bug`, `risk`, `nit` about this change: fix it.
