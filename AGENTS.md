@@ -12,21 +12,43 @@ skills/<layer>/<name>/
   scripts/            helper scripts, only if the skill needs them
 ```
 
-Each skill sits in one layer, by what it uses:
+Each skill sits in one of three layers: `shared`, `core` or `workflows`. A skill never uses one from its own layer or a higher one.
 
-- `shared/`: guidelines other skills read. Uses no other skill.
-- `core/`: does one job. Uses only `shared` skills.
-- `workflows/`: combines `core` skills into a bigger job. Uses `core` and `shared` skills.
-
-A skill never uses one from its own layer or a higher one. A layer can get domain subfolders (`core/<domain>/<name>/`) once it's crowded; the `skills` CLI finds skills at most two folders below `skills/`.
+### All skills
 
 - Name folders in `kebab-case`; `name:` in `SKILL.md` matches the folder.
-- Skills that should run only when started by hand set `disable-model-invocation: true` in `SKILL.md` and `policy: allow_implicit_invocation: false` in `agents/openai.yaml`. Set both, so Claude Code and Codex behave the same.
-- `shared` skills are read only by other skills, never started on their own: set `disable-model-invocation: true` and `user-invocable: false` in `SKILL.md`, and in `agents/openai.yaml` set `policy: allow_implicit_invocation: false`, leave out `default_prompt`, and make `short_description` say "Read by other skills. Don't start it by hand". Codex has no setting that blocks an explicit `$skill`, so it can still be started that way there.
-- `core` skills run only when the user starts one by name (`/<skill>` in Claude Code, `$<skill>` in Codex), never from a plain-text request: set `disable-model-invocation: true` in `SKILL.md` and `policy: allow_implicit_invocation: false` in `agents/openai.yaml`. A `workflows` skill can still use them, but it reads the core skill's `SKILL.md` by path (see below) and follows it, since the model can't start them through a skill tool.
-- `shared` skills are reusable: no file in a `shared` skill names another skill from this repo, including the skills that read it.
-- A skill that builds on another skill from this repo reads it by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `shared/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
+- A layer can get domain subfolders (`core/<domain>/<name>/`) once it's crowded. The `skills` CLI finds skills at most two folders below `skills/`.
+- To use another skill from this repo, read its `SKILL.md` by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `shared/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
+- Every limit on how a skill can be started is set in both files, `SKILL.md` and `agents/openai.yaml`, so Claude Code and Codex behave the same.
 - Add every new skill to its layer's table in `README.md`.
+
+### `shared`
+
+Guidelines other skills read.
+
+- Uses no other skill.
+- Names no other skill from this repo in any of its files, not even the skills that read it, so it stays reusable.
+- Is never started on its own, only read by other skills:
+  - `SKILL.md`: `disable-model-invocation: true` and `user-invocable: false`.
+  - `agents/openai.yaml`: `policy: allow_implicit_invocation: false`, no `default_prompt`, and `short_description: "Read by other skills. Don't start it by hand"`.
+  - Codex has no setting that blocks an explicit `$skill`, so it can still be started that way there.
+
+### `core`
+
+Does one job.
+
+- Uses only `shared` skills.
+- Runs only when the user starts it by name (`/<skill>` in Claude Code, `$<skill>` in Codex), never from a plain-text request:
+  - `SKILL.md`: `disable-model-invocation: true`.
+  - `agents/openai.yaml`: `policy: allow_implicit_invocation: false`, and keep `default_prompt`.
+- `workflows` skills can still use it by reading its `SKILL.md`. The model can't start it through a skill tool.
+
+### `workflows`
+
+Combines `core` skills into a bigger job.
+
+- Uses `core` and `shared` skills, by reading their `SKILL.md`, never through a skill tool.
+- Can be started by name or from a plain-text request. To make one start only by name, set the same two settings as `core`.
 
 ## Copied skills
 
