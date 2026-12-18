@@ -10,6 +10,8 @@ description: >
 
 Commit the user's changes with a message that matches the repo's conventions.
 
+## Needs
+
 The message is written by the **`generate-commit-text`** skill, and the commit is made by the **`git-commit`** skill, both from this same repo. Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it there: `core/engineering/generate-commit-text/SKILL.md` and `internal/git-commit/SKILL.md`. Neither can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 
 ## Process

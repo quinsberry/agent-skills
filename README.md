@@ -41,6 +41,21 @@ done
 
 ## Skills
 
+### Skill dependencies
+
+Follow arrows from a skill to the skills it reads. Blue marks workflows, green marks core skills, and yellow marks internal skills.
+
+![Skill dependency graph](skill-graph.svg)
+
+Regenerate the graph with Python 3 and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
+
+```bash
+scripts/skill-graph.py > skill-graph.svg
+scripts/skill-graph.py address-pr-comments > /tmp/address-pr-comments.svg
+```
+
+Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
+
 ### Internal
 
 Guidelines and building blocks that only other skills read. You never start them yourself, and they use no other skill.
