@@ -69,3 +69,7 @@ Print it, and write it to `out` if given:
 ```
 
 In `read` mode, read the code at SHA (`git -C <dir> show <sha>:<path>`), not from the working tree.
+
+## Cleanup
+
+When the caller is done with the PR (finished, stopped, or aborted by the user), it deletes the `diff` file, and the `dir` too, but only when `temp_clone` is true. Delete nothing else: never a local clone.

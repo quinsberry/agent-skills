@@ -14,7 +14,7 @@ Work through every open review comment on a PR locally, one at a time, with the 
 This skill only puts other skills from this same repo in order. It reads:
 
 - core: `implement`, `generate-commit-text`, at `core/engineering/<skill>/SKILL.md`;
-- shared: `fetch-pr`, `fetch-pr-comments`, `assess-comment`, `git-commit`, `post-pr-comments`, `pr-comment-style`, at `shared/<skill>/SKILL.md`.
+- shared: `fetch-pr`, `fetch-pr-comments`, `assess-comment`, `git-commit`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `shared/<skill>/SKILL.md`.
 
 Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it at the path above. None of them can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 
@@ -53,8 +53,8 @@ On approval, follow `git-commit` with `message=<the message> paths=<the same fil
 
 ### 5. Draft and post the replies
 
-Write one reply per item from the notes, following `pr-comment-style`. Name the commit if it was pushed. If it wasn't, say so above the drafts: the replies would describe code the reviewer can't see yet.
+Write one reply per item from the notes, following `pr-comment-style`. Name the commit if it was pushed.
 
-Write them to a drafts file in the system temp dir, in the format `post-pr-comments` takes: a thread → `kind: reply`, `reply_to` its first comment's id; a review summary or conversation comment → `kind: comment`, `quote` the text it answers. Every draft starts with `"approved": false`.
+Write them to a drafts file in the system temp dir, in the format `post-pr-comments` takes: a thread → `kind: reply`, `reply_to` its first comment's id; a review summary or conversation comment → `kind: comment`, `quote` the text it answers. Give each draft an `about` (author, location and gist of the comment it answers). Every draft starts with `"approved": false`.
 
-Show all the drafts together. The user approves, edits or drops each one; set `approved` to match. Then follow `post-pr-comments` with `drafts=<file>`, and show its report.
+Follow `approve-pr-comments` with `drafts=<file>`, and `header=<a warning that the commit isn't pushed, so the replies describe code the reviewer can't see yet>` if it wasn't pushed. If the user approves nothing, stop. Then follow `post-pr-comments` with `drafts=<file>`, and show its report.
