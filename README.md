@@ -39,9 +39,7 @@ for d in ~/.claude/skills ~/.codex/skills; do   # Claude Code, Codex
 done
 ```
 
-## Skills
-
-### Skill dependencies
+## Dependencies
 
 Read from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
 
@@ -55,6 +53,8 @@ scripts/skill-graph.py address-pr-comments > /tmp/address-pr-comments.svg
 ```
 
 Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
+
+## Skills
 
 ### Internal
 
