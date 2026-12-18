@@ -22,6 +22,8 @@ A skill never uses one from its own layer or a higher one. A layer can get domai
 
 - Name folders in `kebab-case`; `name:` in `SKILL.md` matches the folder.
 - Skills that should run only when started by hand set `disable-model-invocation: true` in `SKILL.md` and `policy: allow_implicit_invocation: false` in `agents/openai.yaml`. Set both, so Claude Code and Codex behave the same.
+- `shared` skills are read only by other skills, never started on their own: set `disable-model-invocation: true` and `user-invocable: false` in `SKILL.md`, and in `agents/openai.yaml` set `policy: allow_implicit_invocation: false`, leave out `default_prompt`, and make `short_description` say "Read by other skills. Don't start it by hand". Codex has no setting that blocks an explicit `$skill`, so it can still be started that way there.
+- `shared` skills are reusable: no file in a `shared` skill names another skill from this repo, including the skills that read it.
 - A skill that builds on another skill from this repo reads it by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `shared/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
 - Add every new skill to its layer's table in `README.md`.
 

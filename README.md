@@ -10,8 +10,8 @@ Guidelines other skills read. They use no other skill.
 
 | Skill | What it does |
 |---|---|
-| [`grill`](skills/shared/grill/SKILL.md) | Interview you a round of numbered questions at a time, each with a recommended answer, until a plan has no open decisions. Asks with the harness's option selects when it has them. A copy of Matt Pocock's `grilling`; runs only when you start it |
-| [`think-first`](skills/shared/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; runs only when you start it |
+| [`grill`](skills/shared/grill/SKILL.md) | Interview you a round of numbered questions at a time, each with a recommended answer, until a plan has no open decisions. Asks with the harness's option selects when it has them. A copy of Matt Pocock's `grilling`; only other skills read it, it can't be started on its own |
+| [`think-first`](skills/shared/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
 
 ### Core
 

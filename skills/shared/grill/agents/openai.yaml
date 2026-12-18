@@ -1,6 +1,5 @@
 interface:
   display_name: "Grill"
-  short_description: "Stress-test a plan a round of questions at a time"
-  default_prompt: "Use $grill to grill me on this plan."
+  short_description: "Read by other skills. Don't start it by hand"
 policy:
   allow_implicit_invocation: false
