@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Do a piece of work the user asked for, from the conversation and their input. Fills the gaps with rounds of questions, shows a plan and waits for approval, does the work, and checks it. Works for any task, not only code. Use only when the user asks to get something done, e.g. "/implement", "implement this", "let's do that", "go ahead and build it". Not for questions or explanations.
+description: Carry out a task from the conversation, agreed decisions or an execution plan. Resolve blockers, get approval for the execution steps, do the work and verify it. Start only by name (/implement or $implement).
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ The task can be anything: code, docs, config, research, a file to write. This sk
 
 All optional. A person usually passes none; a calling skill can pass these.
 
-- `plan=<text or file>`: a plan already written in the [plan shape](#4-plan-and-wait-for-approval). Start from it: in step 2, ask only about what it leaves unclear. The gate in step 4 still applies.
+- `plan=<text or file>`: supply agreed decisions (goal, requirements, constraints and success criteria), execution steps (files and checks), or both. Without it, use the conversation. Step 4 still requires approval to make changes.
 - `allow-dirty`: skip step 3. For a caller that runs this skill several times in a row on the same tree, where the earlier runs' changes are expected.
 
 ## Needs
@@ -32,11 +32,11 @@ Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up
 
 Read `think-first` and `grill` as [Needs](#needs) describes. Follow `think-first` in every step below.
 
-### 2. Understand the task
+### 2. Resolve execution blockers
 
-Gather what the task needs from the conversation and the user's input. Look up facts yourself (files, tools, docs); never ask the user for something you can find.
+Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Check relevant facts yourself in the code, docs or other available sources. Choose routine implementation details using project conventions.
 
-List what is still unclear: missing decisions, several possible readings, assumptions you'd otherwise make silently. If the list is empty, go to step 3. Otherwise ask in rounds, exactly as `grill` describes: numbered questions, a recommended answer for each, the whole frontier per round, until nothing is left unclear.
+Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, suggest `/plan` (Claude Code) or `$plan` (Codex) and wait for direction.
 
 ### 3. Check the starting point
 
@@ -44,7 +44,9 @@ If the work will change code in a git repo and `git status --porcelain` shows un
 
 ### 4. Plan and wait for approval
 
-Show the plan in this shape:
+Reuse any supplied execution steps and checks. Fill in missing details and add only the steps needed to cover the agreed outcome. If there are no steps, derive the smallest execution plan from the request and agreed decisions. Use the success criteria to choose checks.
+
+Show the execution plan in this shape:
 
 ```
 Goal: <one sentence>
@@ -54,7 +56,7 @@ Assumptions: <only the ones that matter, or "none">
 2. <step> (files: <paths>) → verify: <check>
 ```
 
-Every step has a `verify` check that proves it worked. Then ask for approval and **wait**. Always, even for a one-line task.
+Every step has a `verify` check that proves it worked. Confirming the requirements alone does not authorize changes. Then ask for approval and **wait**. Always, even for a one-line task.
 
 If the user asks for changes, revise and show the full plan again. Don't start until they approve.
 

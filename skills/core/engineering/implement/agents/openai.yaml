@@ -1,6 +1,6 @@
 interface:
   display_name: "Implement"
-  short_description: "Clarify, plan, get approval, do the work, then check it"
+  short_description: "Get approval for execution steps, do the work and verify it"
   default_prompt: "Use $implement to do what we just discussed."
 policy:
   allow_implicit_invocation: false
