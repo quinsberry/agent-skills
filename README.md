@@ -41,7 +41,9 @@ done
 
 ## Dependencies
 
-Read from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
+Read the qstack dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
+
+`plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
 
 ![Skill dependency graph](skill-graph.svg)
 
@@ -71,7 +73,7 @@ The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitH
 
 ### Core
 
-Each does one job you may want to start on its own. They use only internal skills.
+Each does one job you may want to start on its own. Their only qstack dependencies are internal skills.
 
 | Skill | What it does |
 |---|---|
@@ -98,6 +100,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`mark-duplicate-pr-comments`](skills/internal/mark-duplicate-pr-comments/SKILL.md) | Mark each draft that raises a problem someone already commented on, with a link to that comment. Keeps the drafts so you can bring one back. Only other skills read it |
 | [`post-pr-comments`](skills/internal/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
+| [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
 
 ## Zed config

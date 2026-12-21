@@ -19,22 +19,21 @@ All optional. A person usually passes none; a calling skill can pass these.
 
 ## Needs
 
-This skill reads two internal skills from this same repo:
-
 - `think-first`: how to work (think first, keep it simple, change only what's needed, verify).
 - `grill`: how to ask questions.
+- `select-relevant-skills`: how to select and reuse relevant user and project skills.
 
-Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Neither can be started as a skill, so read their files directly; don't start them through a skill tool. If either file is missing, stop and say which skill to install.
+Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Process
 
 ### 1. Load the guidelines
 
-Read `think-first` and `grill` as [Needs](#needs) describes. Follow `think-first` in every step below.
+Load the guidelines in [Needs](#needs). Follow `think-first` in every step below.
 
 ### 2. Resolve execution blockers
 
-Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Check relevant facts yourself in the code, docs or other available sources. Choose routine implementation details using project conventions.
+Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. Choose routine implementation details using project conventions.
 
 Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, suggest `/plan` (Claude Code) or `$plan` (Codex) and wait for direction.
 

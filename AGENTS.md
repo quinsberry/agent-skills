@@ -17,7 +17,7 @@ skills/<layer>/<name>/
 
 Keep a skill's process and its output contract in `SKILL.md`, and the parts that change per tool or host in `references/`. That way a new host is a new reference file, and no caller changes.
 
-Each skill sits in one of three layers: `internal`, `core` or `workflows`. A skill never uses one from its own layer or a higher one.
+Each skill sits in one of three layers: `internal`, `core` or `workflows`. A skill never uses one from its own layer or a higher one. These layer rules govern dependencies within qstack. Core skills and workflows may also consult optional user and project skills outside qstack under their invocation rules. Internal skills can describe how to select that guidance but never load it themselves.
 
 To choose between `internal` and `core`, ask: is there a real chance the user starts this skill on its own, instead of the workflow or core skill that uses it? Yes → `core`. No → `internal`. A building block whose output only another skill reads (a JSON file, a fetched checkout) or that a workflow always covers better belongs in `internal`, even when it runs commands.
 

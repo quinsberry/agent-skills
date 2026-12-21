@@ -15,16 +15,15 @@ Use `grill` to settle the choices that shape the outcome. Return a plan someone 
 
 ## Needs
 
-This skill reads one internal skill from this same repo:
-
 - `grill`: how to ask the rounds of questions and when they're done.
+- `select-relevant-skills`: how to select and reuse relevant user and project skills.
 
-Read it at `../grill/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read `internal/grill/SKILL.md` there. It can't be started as a skill, so read its file directly; don't start it through a skill tool. If the file is missing, stop and say which skill to install.
+Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Process
 
-1. Read `grill` as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
-2. Start from the user's latest instructions, earlier decisions and supplied materials. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
+1. Load the guidelines as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
+2. Start from the user's latest instructions, earlier decisions and supplied materials. Follow `select-relevant-skills` before researching trade-offs or asking about constraints. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
 3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome or the user wants to settle them.
 4. Track each accepted choice, its rationale and what depends on it. A recommendation or an unanswered question stays open. When an answer changes, discard superseded conclusions and revisit only affected choices.
 5. Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Resolve corrections through `grill` and confirm the revised summary. If the user already confirmed that summary, go straight to the record.

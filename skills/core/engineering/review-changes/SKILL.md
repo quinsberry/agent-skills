@@ -25,6 +25,12 @@ All arguments are optional.
 
 **Reading code.** At a ref, read with `git -C <dir> show <ref>:<path>` and `git -C <dir> grep -n -e <pattern> <ref> -- <pathspec>`. Never check anything out. In the working tree, read and grep the files directly.
 
+## Needs
+
+- `select-relevant-skills`: how to select and reuse relevant user and project skills.
+
+Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
+
 ## Process
 
 ### 1. Scope
@@ -36,6 +42,8 @@ Then write down three things every reviewer needs:
 - **Load:** the expected load, from the README or deploy config. Is it one person running a script, or many users and processes at once?
 - **Tests:** where they live and what runs them.
 
+Load the guidelines in [Needs](#needs). Follow `select-relevant-skills` for the changed behavior, technologies and risks.
+
 ### 2. Review
 
 Skip files nobody should hand-review: lockfiles, generated code, vendored code, snapshots, and binaries.
@@ -45,6 +53,7 @@ Skip files nobody should hand-review: lockfiles, generated code, vendored code, 
 **Bigger change:** split the reviewable files into groups of related files (same module or feature, around 300–600 changed lines each, at most 5 groups). Write each group's diff to its own file in the system temp dir. Spawn one sub-agent per group, all in the same turn, on your own model and effort. Give each one:
 - `dir`, `at` and the read commands above;
 - Intent, Load and Tests;
+- relevant skill names, locations and invocation limits for its group, with instructions to load applicable guidance;
 - its diff file and the list of its files (other files are context, not targets);
 - what the other groups cover, so nothing falls between them. The group that changes a shared function or component also owns every caller the change didn't touch;
 - the [review guide](#review-guide) and the [finding record](#finding-record), copied in full, since sub-agents can't see this file;
