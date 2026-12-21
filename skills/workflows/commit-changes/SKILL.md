@@ -1,25 +1,18 @@
 ---
 name: commit-changes
-description: >
-    Commit the current changes with a Conventional Commits message written
-    by the generate-commit-text skill. Commits what is staged; when nothing
-    is staged, stages the files changed for the current task first. Use
-    whenever the user asks to commit, e.g. /commit-changes, "commit this", "commit
-    my changes", "make a commit".
+description: Commit staged changes or, if none, the current task's files with a Conventional Commits message. Use for /commit-changes or requests like "commit this".
 ---
-
-Commit the user's changes with a message that matches the repo's conventions.
 
 ## Needs
 
-The message is written by the **`generate-commit-text`** skill, and the commit is made by the **`git-commit`** skill, both from this same repo. Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it there: `core/engineering/generate-commit-text/SKILL.md` and `internal/git-commit/SKILL.md`. Neither can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
+Read `generate-commit-text` and `git-commit` directly at `../<skill>/SKILL.md` or from the repo's `skills/` folder at `core/engineering/generate-commit-text/SKILL.md` and `internal/git-commit/SKILL.md`. If missing, stop and name the skill to install.
 
 ## Process
 
-1. Run `git diff --cached --stat`. If something is staged, that's the commit. If nothing is staged, pick the files changed for the current task as **paths**. If there are no changes at all, say so and stop. If it's unclear which changes belong to the task, list them and ask which to commit.
-2. Follow `generate-commit-text`, with `paths=<paths>` when nothing is staged. If it says the changes are unrelated and should be split, stop and ask how to split them before committing.
-3. Follow `git-commit` with `message=<the message>`, and `paths=<paths>` when nothing is staged.
+1. Use the entire staged diff. If empty, check `git status --short -uall` and stage only task files with `git add -- <files>`. Stop if clean. Ask before staging ambiguous or mixed work.
+2. Record HEAD and `git write-tree`. Verify the staged diff matches the intended changes. Follow `generate-commit-text`. If it suggests splitting, ask how to proceed.
+3. Pass the message, HEAD and tree ID to `git-commit`. On mismatch, stop and ask before changing scope.
 
 ## Boundaries
 
-Never amends, pushes, or skips hooks (`--no-verify`) unless the user asks.
+Pass `push` only if explicitly requested.

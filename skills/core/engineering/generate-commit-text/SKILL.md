@@ -3,9 +3,8 @@ name: generate-commit-text
 description: >
     Write a Conventional Commits message for the staged changes, or for the
     unstaged changes when nothing is staged, matching the repo's conventions
-    from the diff and recent git log. Outputs the message only and never
-    commits. Use for /generate-commit-text, or when another skill needs a
-    commit message written.
+    from the diff and recent git log. Never commits. Use for
+    /generate-commit-text or when a workflow needs a commit message.
 disable-model-invocation: true
 ---
 
@@ -13,11 +12,11 @@ Write commit messages terse and exact. Conventional Commits format. No fluff. Wh
 
 ## Process
 
-1. Run `git diff --cached --stat`. If anything is staged, run `git diff --cached` and describe only what is staged — unstaged work is not part of this commit. If nothing is staged, describe the unstaged changes instead: run `git diff --stat`, `git diff` and `git status --short` (untracked files count; read the ones that matter). If the caller passed `paths=<paths>`, describe only the unstaged changes in those paths (add `-- <paths>` to each command); `paths` never narrows staged changes. If there are no changes at all, say so and stop.
+1. Describe only `git diff --cached`. If empty, read `git diff` and `git status --short -uall`, including untracked file contents. Stop if nothing changed.
 2. Run `git log --oneline -20` to pick up the repo's conventions: scope naming, capitalization after the colon, emoji use. Follow them over the defaults below.
 3. If the changes are unrelated (e.g. a bug fix plus an unrelated refactor), say so and suggest splitting them before writing a single message.
 4. Take the _why_ from the conversation context. The diff shows what changed, not why — if the reason isn't known, omit the body rather than invent one.
-5. Output the message as a code block ready to paste. Say above it whether it describes the staged or the unstaged changes.
+5. Output a paste-ready code block labeled staged or unstaged. Return just the message to a workflow.
 
 ## Rules
 

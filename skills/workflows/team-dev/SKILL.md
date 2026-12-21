@@ -45,7 +45,7 @@ For each agreed outcome, record what you ran, what you expected and what you obs
 
 Proceed only when the reviewed change has all required evidence and no unresolved findings. Confirm HEAD and the staged tree still match the review. If the change moved, repeat affected checks and review before proceeding.
 
-For staged changes, follow `generate-commit-text` and pass its message to `git-commit` without `push`. Both skills use the entire index. If the branch already contains the complete reviewed change, skip the empty commit. Verify `git rev-parse 'HEAD^{tree}'` matches the reviewed tree before pushing. Stop on hook failure or unexpected changes.
+For staged changes, follow `generate-commit-text` and pass its message, reviewed HEAD and tree ID to `git-commit` without `push`. If the branch already contains the complete reviewed change, skip the empty commit. Verify `git rev-parse 'HEAD^{tree}'` matches the reviewed tree before pushing. Stop on hook failure or unexpected changes.
 
 Follow `create-pr` with the approved repository, branch and base, the reviewed diff, source issue, evidence, check results, limitations and any approved existing PR update. If the diff changed, repeat affected verification and review before publishing. If publication stops, relay the status and recovery steps.
 

@@ -46,7 +46,7 @@ Confirm the branch, HEAD, original index and reviewed change still match. If the
 By default, stop with edits unstaged and new files untracked. For an explicitly requested and approved push only:
 
 1. Require a clean starting index and no unrelated staged work. Stage only reviewed paths or hunks. Compare the staged change with the review path by path, including file modes and contents. Stop on any mismatch. Record `git write-tree`. If other edits could affect the checks, verify the staged tree in isolation.
-2. Follow `generate-commit-text` and pass the message to `git-commit` without `push`. Stop on hook failure or a committed tree different from the reviewed tree.
+2. Follow `generate-commit-text` and pass its message, reviewed HEAD and tree ID to `git-commit` without `push`. Stop on hook failure or a committed tree different from the reviewed tree.
 3. Fetch the approved remote's `main`. Confirm you are still on `main` and the new reviewed commit is the only commit above that remote tip, with no divergence. Run `git push <remote> HEAD:refs/heads/main`. Never force-push. On failure report what remains local and how to resume.
 
 Report the change, evidence per outcome, checks, review method, limitations and actual Git state. Never open a PR.

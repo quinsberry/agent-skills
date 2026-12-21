@@ -47,9 +47,9 @@ For each item:
 
 ### 4. Commit and push
 
-Show the full local diff. Follow `generate-commit-text` with `paths=<the files changed in step 3>`, and show the message. Ask: commit, or commit and push.
+Skip to step 5 for replies only. Otherwise record HEAD and check that all changes are unstaged and belong to step 3. Stop on unrelated or staged work. Follow `generate-commit-text`. Show the full diff (including new files) and message. Ask whether to commit or commit and push.
 
-On approval, follow `git-commit` with `message=<the message> paths=<the same files>`, plus `push` if the user chose it.
+On approval, confirm HEAD and changes are unchanged and the index is still clean. Stage only approved files with `git add -- <files>`. Record `git write-tree` and verify the entire staged diff matches approval. Stop on any mismatch. Pass the approved message, HEAD and tree ID to `git-commit`, adding `push` only if chosen.
 
 ### 5. Draft and post the replies
 
