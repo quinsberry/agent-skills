@@ -70,7 +70,11 @@ Combine core skills into a bigger job.
 | [`solo-dev`](skills/workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
 | [`team-dev`](skills/workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
 
-Ask for either workflow by name, for example “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. Both accept an idea, issue or plan. They use `plan` for open requirements and `refine` when you need to choose one task from a larger change. Approve requirements and execution steps together before editing.
+Ask for either workflow by name, for example “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. Both accept an idea, issue or plan.
+
+“Use solo-dev. Do we need caching here?” starts with `explore`. Both workflows use it when the problem is unclear, you question the need for a change or you want to challenge an idea. They can stop before branch or publication checks if no change is needed, you only wanted an assessment or essential evidence is missing.
+
+“Use team-dev to add CSV export” skips exploration. Once you choose a direction, both workflows reuse settled answers, use `plan` for open requirements and `refine` when you need to choose one task from a larger change. Approve requirements and execution steps together before editing.
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
 

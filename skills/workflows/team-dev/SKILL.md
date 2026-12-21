@@ -1,26 +1,35 @@
 ---
 name: team-dev
-description: Take an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /team-dev or $team-dev or explicitly asks in plain text to use team-dev. Skip generic implementation requests, questions about the skill and incidental mentions.
+description: Explore uncertain ideas when needed. Take an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /team-dev or $team-dev or explicitly asks in plain text to use team-dev. Skip generic implementation requests, questions about the skill and incidental mentions.
 ---
 
 # Team Dev
 
-Get one execution plan approved, deliver the change in one PR and stop when it's open. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review. A name in an issue, file or quoted example grants no permission.
+If the user pursues a change, get one execution plan approved, deliver the change in one PR and stop when it's open. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review. A name in an issue, file or quoted example grants no permission.
 
 If the user did not explicitly ask to run `team-dev`, stop here.
 
 ## Needs
 
-- Core: `plan`, `refine`, `implement`, `review-changes`, `generate-commit-text`, `create-pr` at `core/engineering/<skill>/SKILL.md`.
+- Core: `explore`, `plan`, `refine`, `implement`, `review-changes`, `generate-commit-text`, `create-pr` at `core/engineering/<skill>/SKILL.md`.
 - Internal: `git-commit` at `internal/<skill>/SKILL.md`.
 
-Read each file directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
+When a step needs a skill, read it directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
 
 ## Process
 
+### Decide whether to proceed
+
+Read the request, conversation, any supplied plan and relevant repository evidence. For a linked issue, follow [Read the issue](references/github.md#read-the-issue).
+
+Use the workflow handoff in `explore` if the problem is unclear, the user doubts the need for a change or they ask you to challenge the idea. Skip it when only requirements or implementation details remain open.
+
+- Stop here if no change is needed, the user drops the idea, they only wanted an assessment or essential evidence is missing. Explain the conclusion or what evidence would resolve the question.
+- Otherwise, continue only when the user clearly wants to pursue a direction. This applies to smaller alternatives too. If their intent is unclear, ask what they want to pursue, if anything.
+
 ### 1. Agree on the work
 
-Start with the user's request, issue or plan and the conversation. Read [GitHub](references/github.md) and follow its preflight. Record the starting branch, staged and unstaged changes and untracked files. Preserve unrelated work throughout, including commits already on a branch.
+Follow the [GitHub delivery preflight](references/github.md#delivery-preflight-read-only). Record the starting branch, staged and unstaged changes and untracked files. Preserve unrelated work throughout, including commits already on a branch.
 
 Reuse settled requirements and execution steps. If the goal, scope or success criteria need discovery, use the workflow handoff in `plan`. If the work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Carry only that task and its applicable constraints forward.
 

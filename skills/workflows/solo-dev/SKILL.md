@@ -1,6 +1,6 @@
 ---
 name: solo-dev
-description: Plan, implement, verify and review one local change from an idea, issue or plan. Start only when the user runs /solo-dev or $solo-dev or explicitly asks in plain text to use solo-dev. Skip generic requests, questions and incidental mentions.
+description: Explore uncertain ideas when needed. Plan, implement, verify and review one local change from an idea, issue or plan. Start only when the user runs /solo-dev or $solo-dev or explicitly asks in plain text to use solo-dev. Skip generic requests, questions about the skill and incidental mentions.
 ---
 
 # Solo Dev
@@ -9,16 +9,25 @@ Stop unless the user explicitly asked to run `solo-dev`. Work on the current bra
 
 ## Needs
 
-- Core: `plan`, `refine`, `implement`, `review-changes`, `generate-commit-text` at `core/engineering/<skill>/SKILL.md`.
+- Core: `explore`, `plan`, `refine`, `implement`, `review-changes`, `generate-commit-text` at `core/engineering/<skill>/SKILL.md`.
 - Internal: `git-commit` at `internal/<skill>/SKILL.md`.
 
-Read each file directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
+When a step needs a skill, read it directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
 
 ## Process
 
+### Decide whether to proceed
+
+Read the request, conversation, any linked issue or plan and relevant repository evidence.
+
+Use the workflow handoff in `explore` if the problem is unclear, the user doubts the need for a change or they ask you to challenge the idea. Skip it when only requirements or implementation details remain open.
+
+- Stop here if no change is needed, the user drops the idea, they only wanted an assessment or essential evidence is missing. Explain the conclusion or what evidence would resolve the question.
+- Otherwise, continue only when the user clearly wants to pursue a direction. This applies to smaller alternatives too. If their intent is unclear, ask what they want to pursue, if anything.
+
 ### 1. Agree on the work
 
-Read the request and any linked issue or plan. Record HEAD, branch, staged and unstaged changes and untracked files. Preserve the index and unrelated work. For publication, confirm the current branch is `main`, identify the intended remote and check for unrelated staged changes or outgoing commits. Resolve conflicts before proceeding. Never switch branches automatically.
+Record HEAD, branch, staged and unstaged changes and untracked files. Preserve the index and unrelated work. For publication, confirm the current branch is `main`, identify the intended remote and check for unrelated staged changes or outgoing commits. Resolve conflicts before proceeding. Never switch branches automatically.
 
 Reuse settled requirements and execution steps. If the goal, scope or success criteria need discovery, use the workflow handoff in `plan`. If the work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Carry only that task and its applicable constraints forward.
 

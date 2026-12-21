@@ -15,6 +15,10 @@ Help the user understand what, if anything, is worth changing. A clearer questio
 
 Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
+## Workflow handoff
+
+When a workflow asks whether a change is worth pursuing, return what the evidence supports, any essential evidence still missing and what the user wants to pursue, if known. Distinguish your recommendation from the user's choice. Leave the decision to continue to the calling workflow.
+
 ## Explore the question
 
 Start with the user's message, earlier answers and supplied materials. If there's no topic, ask what they want to explore and wait. Follow `select-relevant-skills` before investigating or asking about the problem.

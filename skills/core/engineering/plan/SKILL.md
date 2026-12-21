@@ -22,6 +22,8 @@ Reuse these internal guidelines if already in context. Otherwise read each direc
 
 ## Workflow handoff
 
+For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. Revisit the need for the change only if new evidence calls it into question.
+
 A workflow combining requirements and execution approval can use steps 1–4 only. Return the goal, decisions, constraints and success criteria to the caller for confirmation alongside its execution steps. Skip the separate confirmation and record in this case. If the user cancels or asks for a draft, stop the workflow. Standalone runs always follow the full process.
 
 ## Process
