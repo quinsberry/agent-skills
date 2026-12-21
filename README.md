@@ -66,7 +66,7 @@ Combine core skills into a bigger job.
 |---|---|
 | [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
 | [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit your changes with a message from `generate-commit-text` through `git-commit`, picking the task's files by path when nothing is staged |
-| [`full-implement`](skills/workflows/full-implement/SKILL.md) | Ask for `full-implement` by name with a request, GitHub issue or plan. Approve the execution plan once. It implements, verifies, reviews and fixes the change, then commits, pushes and opens one ready-for-review PR. Stops before CI monitoring or merge |
+| [`full-implement`](skills/workflows/full-implement/SKILL.md) | Ask for `full-implement` by name with a request, GitHub issue or plan. Approve the execution plan once. It implements, verifies, reviews and fixes the change, then commits and uses `create-pr` to publish one ready-for-review PR. Stops before CI monitoring or merge |
 | [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-changes` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
@@ -77,6 +77,7 @@ Each does one job you may want to start on its own. Their only qstack dependenci
 
 | Skill | What it does |
 |---|---|
+| [`create-pr`](skills/core/engineering/create-pr/SKILL.md) | Push the current branch's existing commits and open a ready-for-review GitHub PR. Asks before updating an existing PR and returns the verified link |
 | [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |
 | [`plan`](skills/core/engineering/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |

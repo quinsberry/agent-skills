@@ -1,0 +1,6 @@
+interface:
+  display_name: "Create PR"
+  short_description: "Push existing commits and open a ready-for-review GitHub PR"
+  default_prompt: "Use $create-pr to publish my current branch and return the verified GitHub PR link."
+policy:
+  allow_implicit_invocation: false

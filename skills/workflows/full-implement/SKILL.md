@@ -11,7 +11,7 @@ If the user did not explicitly ask to run `full-implement`, stop here.
 
 ## Needs
 
-- Core: `implement`, `review-changes`, `generate-commit-text` at `core/engineering/<skill>/SKILL.md`.
+- Core: `implement`, `review-changes`, `generate-commit-text`, `create-pr` at `core/engineering/<skill>/SKILL.md`.
 - Internal: `git-commit` at `internal/<skill>/SKILL.md`.
 
 Read each file directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
@@ -45,6 +45,6 @@ Proceed only when the reviewed change has all required evidence and no unresolve
 
 For staged changes, follow `generate-commit-text` and pass its message to `git-commit` without `push`. Both skills use the entire index. If the branch already contains the complete reviewed change, skip the empty commit. Verify `git rev-parse 'HEAD^{tree}'` matches the reviewed tree before pushing. Stop on hook failure or unexpected changes.
 
-Follow [GitHub](references/github.md) to push and open the PR. If a step fails, report what succeeded, what blocked the next step and a proposed recovery. Never force-push or bypass hooks.
+Follow `create-pr` with the approved repository, branch and base, the reviewed diff, source issue, evidence, check results, limitations and any approved existing PR update. If the diff changed, repeat affected verification and review before publishing. If publication stops, relay the status and recovery steps.
 
 Return the PR link, a short summary, evidence per outcome, project check results, review method and any remaining limitations. Distinguish skipped or blocked checks from passes. End when the PR is open. Don't monitor CI, handle external reviews or merge.
