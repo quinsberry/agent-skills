@@ -7,4 +7,9 @@ upstream:
 
 # Credits
 
-This skill is [Matt Pocock](https://github.com/mattpocock)'s [`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) skill from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), copied word for word at the commit pinned above. Only the frontmatter changed: it's renamed to `grill` and set so neither the model nor the user can start it as a skill: other skills read its file directly. The **Asking with selects** section at the end is a local addition that runs rounds through the harness's question-with-options tool when there is one. The content is copied in rather than pointed at, because a dependency on a skill outside this repo would break standalone installs; this file is the attribution a dependency would otherwise have carried.
+This skill is [Matt Pocock](https://github.com/mattpocock)'s [`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) skill from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), copied word for word at the commit pinned above. Copying it here keeps standalone installs complete.
+
+The frontmatter renames the skill to `grill` and restricts invocation to other skills. Two local sections follow the upstream text.
+
+- **Presenting decisions** draws on [Lucas Meijer’s `lplan`](https://github.com/lucasmeijer/lucas-skills/blob/main/skills/lplan/SKILL.md) for proposals, impact ordering and progress summaries. It preserves dependency order, allows open questions and leaves unanswered items undecided.
+- **Asking with selects** adapts the same rounds to native question tools in Claude Code and Codex.
