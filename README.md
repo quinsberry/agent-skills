@@ -101,12 +101,12 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`fetch-pr`](skills/internal/fetch-pr/SKILL.md) | Pin a PR at its head commit and get its code, to read (no checkout, temp clone if needed) or to edit (head branch checked out). Returns metadata, a diff file and the intent. Only other skills read it |
 | [`fetch-pr-comments`](skills/internal/fetch-pr-comments/SKILL.md) | Fetch every review thread, review summary and conversation comment on a PR, all pages, as one host-neutral JSON file. Only other skills read it |
 | [`git-commit`](skills/internal/git-commit/SKILL.md) | Commit the staged changes with a supplied message. Stop if HEAD or the staged tree changed. Push only if asked |
-| [`grill`](skills/internal/grill/SKILL.md) | Uncover blind spots and present independent choices in order of impact. Explain recommendations and alternatives, or ask directly when the answer depends on your preferences. Uses native options or Markdown. Adapted from Matt Pocock’s `grilling` for other skills to read |
+| [`grill`](skills/internal/grill/SKILL.md) | Uncover blind spots and present independent choices in order of impact. Explain recommendations and alternatives, or ask directly when the answer depends on your preferences. Look up facts directly by default and ask in rounds using native options or Markdown |
 | [`mark-duplicate-pr-comments`](skills/internal/mark-duplicate-pr-comments/SKILL.md) | Mark each draft that raises a problem someone already commented on, with a link to that comment. Keeps the drafts so you can bring one back. Only other skills read it |
 | [`post-pr-comments`](skills/internal/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
 | [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
-| [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. A copy of `karpathy-guidelines`; only other skills read it, it can't be started on its own |
+| [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
 
 ## Zed config
 

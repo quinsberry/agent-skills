@@ -8,7 +8,7 @@ How to work on this repo: agent skills (`skills/`) and a Zed config (`zed-config
 skills/<layer>/<name>/
   SKILL.md            required
   agents/openai.yaml  Codex UI metadata: display_name, short_description, default_prompt
-  CREDITS.md          only for skills copied from another repo
+  CREDITS.md          contributors, source links and applicable notices for adapted skills
   scripts/            helper scripts, only if the skill needs them
   references/         extra docs the skill reads only when it needs them, only if it has any
 ```
@@ -57,39 +57,11 @@ Combines `core` skills into a bigger job.
 - Uses `core` and `internal` skills, by reading their `SKILL.md`, never through a skill tool.
 - Can be started by name or from a plain-text request. To make one start only by name, set the same two settings as `core`.
 
-## Copied skills
+## Adapting skills
 
-Some skills are copies of skills from other repos (`grill`, `think-first`). They're copied, not linked, so each install of this repo is complete on its own.
+Write each skill as a standalone set of qstack instructions. Rework the wording and structure freely. When behavior changes, edit the rule where it appears and remove anything it supersedes. Keep everything the skill needs in the install.
 
-**Copying one in:**
-
-1. Copy the upstream folder's files word for word into `skills/<layer>/<name>/`.
-2. Only change the frontmatter (the new `name:`, `disable-model-invocation`, and so on). Put any other change in its own section that starts with `_Local addition, not in the upstream skill._`. Never reword upstream text in place: the copy has to stay a clean diff against upstream.
-3. Write `CREDITS.md`, starting with the source the copy is in sync with:
-
-   ```markdown
-   ---
-   upstream:
-     repo: owner/name
-     path: path/to/skill/folder
-     sha: <full commit sha>
-   ---
-
-   # Credits
-
-   <who wrote it, license, what changed locally, and why it's copied in>
-   ```
-
-   That header is the only place the commit is recorded. Link upstream files by branch, not by commit, so the prose never needs updating.
-
-**Updating one:**
-
-1. `scripts/upstream.sh check` lists the upstream commits since each pinned `sha` (exit 1 when any skill is behind).
-2. `scripts/upstream.sh diff <skill>` shows what upstream changed.
-3. Merge the changes you want into `SKILL.md` by hand, keeping local additions intact. Skipping an upstream change is a local change too: note it in `CREDITS.md`.
-4. Set `sha` to the `latest` commit that `check` printed, then run `check` again to confirm.
-
-The script needs `gh` (signed in) and `jq`. It only reads and never writes.
+For skills adapted from other work, name the contributors and link to their original work in the skill's `CREDITS.md`. Include applicable license and copyright notices in a collapsible section below the credits.
 
 ## Commits
 

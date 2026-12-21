@@ -1,10 +1,29 @@
----
-upstream:
-  repo: multica-ai/andrej-karpathy-skills
-  path: skills/karpathy-guidelines
-  sha: 2c606141936f1eeef17fa3043a72095b4765b9c2
----
-
 # Credits
 
-This skill is the [`karpathy-guidelines`](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md) skill from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), itself derived from [Andrej Karpathy](https://github.com/karpathy)'s [observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls. It's copied word for word at the commit pinned above. Only the frontmatter changed: it's renamed to `think-first` and set so neither the model nor the user can start it as a skill: other skills read its file directly. The content is copied in rather than pointed at, because a dependency on a skill outside this repo would break standalone installs; this file is the attribution a dependency would otherwise have carried.
+- [forrestchang](https://github.com/forrestchang) and [Multica](https://github.com/multica-ai) — [karpathy-guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md)
+- [Andrej Karpathy](https://github.com/karpathy) — [Observations on LLM coding pitfalls](https://x.com/karpathy/status/2015883857489522876)
+
+<details>
+<summary>MIT license for karpathy-guidelines</summary>
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+</details>

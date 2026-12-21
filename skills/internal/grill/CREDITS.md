@@ -1,15 +1,31 @@
----
-upstream:
-  repo: mattpocock/skills
-  path: skills/productivity/grilling
-  sha: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
----
-
 # Credits
 
-This skill is [Matt Pocock](https://github.com/mattpocock)'s [`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) skill from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), copied word for word at the commit pinned above. Copying it here keeps standalone installs complete.
+- [Matt Pocock](https://github.com/mattpocock) — [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)
+- [Lucas Meijer](https://github.com/lucasmeijer) — [lplan](https://github.com/lucasmeijer/lucas-skills/blob/main/skills/lplan/SKILL.md)
 
-The frontmatter renames the skill to `grill` and restricts invocation to other skills. Two local sections follow the upstream text.
+<details>
+<summary>MIT license for grilling</summary>
 
-- **Presenting decisions** draws on [Lucas Meijer’s `lplan`](https://github.com/lucasmeijer/lucas-skills/blob/main/skills/lplan/SKILL.md) for proposals, impact ordering and progress summaries. It preserves dependency order, allows open questions and leaves unanswered items undecided.
-- **Asking with selects** adapts the same rounds to native question tools in Claude Code and Codex.
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+</details>
