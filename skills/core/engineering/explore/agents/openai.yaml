@@ -1,0 +1,6 @@
+interface:
+  display_name: "Explore"
+  short_description: "Clarify a problem or challenge whether an idea is worth pursuing"
+  default_prompt: "Use $explore to help me understand the problem and test the assumptions behind my idea."
+policy:
+  allow_implicit_invocation: false

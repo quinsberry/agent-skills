@@ -1,0 +1,36 @@
+---
+name: explore
+description: Help the user make sense of a vague problem, challenge an idea or decide whether it's worth pursuing. Start only by name (/explore or $explore).
+disable-model-invocation: true
+---
+
+# Explore
+
+Help the user understand what, if anything, is worth changing. A clearer question can be a complete result.
+
+## Needs
+
+- `grill` for checking facts and asking questions in rounds.
+- `select-relevant-skills` for finding and reusing relevant expertise.
+
+Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
+
+## Explore the question
+
+Start with the user's message, earlier answers and supplied materials. If there's no topic, ask what they want to explore and wait. Follow `select-relevant-skills` before investigating or asking about the problem.
+
+Use `grill` only for questions whose answers could change the user's understanding of the problem or whether the idea is worth pursuing. Follow the conversation wherever these questions lead. The user doesn't need to choose a mode.
+
+- **When the problem is vague**, start with a concrete example. Who experienced it, what were they trying to do and what happened? If several explanations fit, describe the plausible ones and look for the observation that would distinguish them.
+- **When the user wants a challenge**, identify what must be true for the idea to work. Test the assumption whose failure would most change the conclusion. Look for counterexamples and explain how they affect the idea.
+- **When the user doubts the need**, compare the consequences of doing nothing with the cost and benefit of a change. Check how people cope today and whether an existing approach or a smaller change would be enough.
+
+Check available evidence yourself. Distinguish what you observed, what the user reported and what you inferred. Agreement in the conversation alone doesn't establish demand. If a similar problem has been solved elsewhere, explain what carries over and where the comparison breaks down.
+
+## When to stop
+
+After each round, check whether the original question has been answered. Stop once the user has the clarity they came for, even if design choices remain open. That may mean understanding the problem, dropping the idea, finding a simpler option or having enough confidence to plan. Leave requirements and implementation details for later unless they change the answer.
+
+If progress depends on evidence you can't obtain, name the unresolved assumption and the smallest observation or test that could change the conclusion. Don't keep asking the user to guess.
+
+Keep the ending conversational. When useful, briefly summarize what became clearer and what remains uncertain. Recommend a direction only when the evidence supports it. Don't require confirmation, create files, produce a plan or start another skill automatically.

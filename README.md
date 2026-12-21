@@ -43,7 +43,7 @@ done
 
 Read the qstack dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
 
-`plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
+`explore`, `plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
 
 ![Skill dependency graph](skill-graph.svg)
 
@@ -81,6 +81,7 @@ Each does one job you may want to start on its own. Their only qstack dependenci
 | Skill | What it does |
 |---|---|
 | [`create-pr`](skills/core/engineering/create-pr/SKILL.md) | Push the current branch's existing commits and open a ready-for-review GitHub PR. Asks before updating an existing PR and returns the verified link |
+| [`explore`](skills/core/engineering/explore/SKILL.md) | Clarify a vague problem, challenge an idea or decide whether it's worth pursuing. Can end with a simpler alternative or a question worth testing. Creates no files |
 | [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |
 | [`plan`](skills/core/engineering/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
