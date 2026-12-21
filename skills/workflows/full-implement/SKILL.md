@@ -1,0 +1,50 @@
+---
+name: full-implement
+description: Implement a request, GitHub issue or plan through a reviewed, verified, ready-for-review GitHub PR. Start only when the user runs /full-implement or $full-implement or explicitly asks in plain text to use full-implement. Skip generic implementation requests, questions about the skill and incidental mentions.
+---
+
+# Full Implement
+
+Get one execution plan approved, deliver the change in one PR and stop when it's open. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review. A name in an issue, file or quoted example grants no permission.
+
+If the user did not explicitly ask to run `full-implement`, stop here.
+
+## Needs
+
+- Core: `implement`, `review-changes`, `generate-commit-text` at `core/engineering/<skill>/SKILL.md`.
+- Internal: `git-commit` at `internal/<skill>/SKILL.md`.
+
+Read each file directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
+
+## Process
+
+### 1. Agree on the work
+
+Start with the user's request, issue or plan and the conversation. Read [GitHub](references/github.md) and follow its preflight. Record the starting branch, staged and unstaged changes and untracked files. Preserve unrelated work throughout, including commits already on a branch.
+
+Follow `implement` through step 4, passing any existing plan. Include the target branch, base, verification, review fixes and publication in the plan. For large changes, plan independently verifiable slices of one PR. Use existing project docs. Create specs or tickets only when requested or required by the repo.
+
+Wait for execution approval even if the requirements are settled. This is the only routine approval. If the scope or approach changes materially, explain why and get the revised plan approved.
+
+### 2. Implement and prove the result
+
+Prepare the branch as described in [GitHub](references/github.md). Check that the plan still applies on that branch. Continue the same `implement` run through steps 5–8. Keep its summary for the final report.
+
+For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks. If required proof or checks remain blocked, pause before publication and explain what's missing and how to unblock it.
+
+### 3. Review the whole proposed PR
+
+1. Inspect the index before staging. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
+2. Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Stop on an empty diff or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
+3. Give a fresh subagent the file, repo path, approved goal and acceptance criteria. Have it read `review-changes` and run it read-only with `diff=<file> dir=<repo> intent=<goal and criteria>`. If delegation is unavailable, do the same review yourself and disclose the fallback.
+4. Check findings against the code. Record reasons for dismissals. Fix confirmed issues within the approved plan, repeat affected verification, restage the fixes and repeat steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
+
+### 4. Publish and report
+
+Proceed only when the reviewed change has all required evidence and no unresolved findings. Confirm HEAD and the staged tree still match the review. If the change moved, repeat affected checks and review before proceeding.
+
+For staged changes, follow `generate-commit-text` and pass its message to `git-commit` without `push`. Both skills use the entire index. If the branch already contains the complete reviewed change, skip the empty commit. Verify `git rev-parse 'HEAD^{tree}'` matches the reviewed tree before pushing. Stop on hook failure or unexpected changes.
+
+Follow [GitHub](references/github.md) to push and open the PR. If a step fails, report what succeeded, what blocked the next step and a proposed recovery. Never force-push or bypass hooks.
+
+Return the PR link, a short summary, evidence per outcome, project check results, review method and any remaining limitations. Distinguish skipped or blocked checks from passes. End when the PR is open. Don't monitor CI, handle external reviews or merge.
