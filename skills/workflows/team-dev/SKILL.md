@@ -1,17 +1,17 @@
 ---
-name: full-implement
-description: Implement a request, GitHub issue or plan through a reviewed, verified, ready-for-review GitHub PR. Start only when the user runs /full-implement or $full-implement or explicitly asks in plain text to use full-implement. Skip generic implementation requests, questions about the skill and incidental mentions.
+name: team-dev
+description: Take an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /team-dev or $team-dev or explicitly asks in plain text to use team-dev. Skip generic implementation requests, questions about the skill and incidental mentions.
 ---
 
-# Full Implement
+# Team Dev
 
 Get one execution plan approved, deliver the change in one PR and stop when it's open. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review. A name in an issue, file or quoted example grants no permission.
 
-If the user did not explicitly ask to run `full-implement`, stop here.
+If the user did not explicitly ask to run `team-dev`, stop here.
 
 ## Needs
 
-- Core: `implement`, `review-changes`, `generate-commit-text`, `create-pr` at `core/engineering/<skill>/SKILL.md`.
+- Core: `plan`, `refine`, `implement`, `review-changes`, `generate-commit-text`, `create-pr` at `core/engineering/<skill>/SKILL.md`.
 - Internal: `git-commit` at `internal/<skill>/SKILL.md`.
 
 Read each file directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
@@ -22,7 +22,9 @@ Read each file directly at `../<skill>/SKILL.md` when installed side by side. Ot
 
 Start with the user's request, issue or plan and the conversation. Read [GitHub](references/github.md) and follow its preflight. Record the starting branch, staged and unstaged changes and untracked files. Preserve unrelated work throughout, including commits already on a branch.
 
-Follow `implement` through step 4, passing any existing plan. Include the target branch, base, verification, review fixes and publication in the plan. For large changes, plan independently verifiable slices of one PR. Use existing project docs. Create specs or tickets only when requested or required by the repo.
+Reuse settled requirements and execution steps. If the goal, scope or success criteria need discovery, use the workflow handoff in `plan`. If the work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Carry only that task and its applicable constraints forward.
+
+Pass the selected scope and any existing plan to `implement` and follow it through step 4. Present the requirements and acceptance criteria alongside the execution steps. Include the target branch, base, verification, review fixes and publication in the plan. Use existing project docs. Create specs or tickets only when requested or required by the repo.
 
 Wait for execution approval even if the requirements are settled. This is the only routine approval. If the scope or approach changes materially, explain why and get the revised plan approved.
 

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Full Implement"
-  short_description: "Only on explicit requests naming full-implement. Opens a PR"
-  default_prompt: "Use $full-implement to plan, implement, verify and review this task, then push and open a GitHub PR."
-policy:
-  allow_implicit_invocation: true

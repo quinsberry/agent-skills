@@ -1,0 +1,6 @@
+interface:
+  display_name: "Refine"
+  short_description: "Break requirements into ordered, testable tasks"
+  default_prompt: "Use $refine to break these requirements into tasks with dependencies and acceptance criteria."
+policy:
+  allow_implicit_invocation: false

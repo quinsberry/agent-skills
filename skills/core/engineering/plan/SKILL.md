@@ -20,6 +20,10 @@ Use `grill` to settle the choices that shape the outcome. Return a plan someone 
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
+## Workflow handoff
+
+A workflow combining requirements and execution approval can use steps 1–4 only. Return the goal, decisions, constraints and success criteria to the caller for confirmation alongside its execution steps. Skip the separate confirmation and record in this case. If the user cancels or asks for a draft, stop the workflow. Standalone runs always follow the full process.
+
 ## Process
 
 1. Load the guidelines as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
