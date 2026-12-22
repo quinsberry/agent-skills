@@ -1,6 +1,6 @@
-# qstack
+# Agent skills
 
-The agent skills and editor config I use. The skills work in Claude Code and Codex.
+The agent skills I use with Claude Code and Codex.
 
 ## Install
 
@@ -8,11 +8,11 @@ The recommended way is the [`skills`](https://github.com/vercel-labs/skills) CLI
 
 ```bash
 # All skills
-npx skills@latest add quinsberry/qstack
+npx skills@latest add quinsberry/agent-skills
 
 # Or only the ones you want
 # (a workflow needs every skill it reads; see its "Needs")
-npx skills@latest add quinsberry/qstack --skill commit-changes --skill generate-commit-text --skill git-commit
+npx skills@latest add quinsberry/agent-skills --skill commit-changes --skill generate-commit-text --skill git-commit
 ```
 
 This copies the skills. To update them, and install any skills added to the repo since:
@@ -26,7 +26,7 @@ A workflow can start reading a new skill in an update, so keep `--discover`: wit
 To stay in sync with the repo instead, symlink the skills into your agent's skills folder:
 
 ```bash
-git clone <this-repo> ~/qstack
+git clone https://github.com/quinsberry/agent-skills.git ~/agent-skills
 ```
 
 Then link them, and run the same lines again after each `git pull`: they add links for new skills and remove links to skills that moved or were deleted.
@@ -35,13 +35,13 @@ Then link them, and run the same lines again after each `git pull`: they add lin
 for d in ~/.claude/skills ~/.codex/skills; do   # Claude Code, Codex
   mkdir -p "$d"
   find "$d" -maxdepth 1 -type l ! -exec test -e {} \; -delete   # drop broken links
-  find ~/qstack/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -sfn {} "$d"/
+  find ~/agent-skills/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -sfn {} "$d"/
 done
 ```
 
 ## Dependencies
 
-Read the qstack dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
+Read the skill dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
 
 `explore`, `plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
 
@@ -80,7 +80,7 @@ The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitH
 
 ### Core
 
-Each does one job you may want to start on its own. Their only qstack dependencies are internal skills.
+Each does one job you may want to start on its own. Within this repository, they depend only on internal skills.
 
 | Skill | What it does |
 |---|---|
@@ -112,10 +112,6 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
 | [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
-
-## Zed config
-
-[`zed-config/`](zed-config/README.md) holds a Zed setup that mirrors VS Code (keymap, Gruvbox Dark Hard theme, fonts) and an optional [project manager](zed-config/extensions/project-manager/README.md) built on shell scripts and `fzf`. Run `zed-config/install.sh` to link it into `~/.config/zed`.
 
 ## License
 
