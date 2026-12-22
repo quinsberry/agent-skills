@@ -29,6 +29,12 @@ To choose between `internal` and `core`, ask: is there a real chance the user st
 - Every limit on how a skill can be started is set in both files, `SKILL.md` and `agents/openai.yaml`, so Claude Code and Codex behave the same.
 - Add every new skill to its layer's table in `README.md`.
 
+### Workflow diagrams
+
+When adding, renaming or removing an engineering skill or workflow, or changing its stage or default coverage, update `scripts/development-workflows.yaml`. Map every skill in `skills/core/engineering/` and `skills/workflows/` to a stage or workflow. Keep internal skills out. Check the workflow's stopping point in its instructions, since `Needs` includes optional steps.
+
+With Bun installed, run `scripts/generate-workflow-diagrams.ts` and `scripts/generate-workflow-diagrams.ts --check`. Remove obsolete SVGs and update the links and captions in `README.md` when needed. Include the generated SVGs in the change.
+
 ### `internal`
 
 Guidelines and building blocks that only other skills read: how to write or ask, and small steps such as fetching a PR or making a commit.

@@ -4,6 +4,18 @@
 
 The agent skills I use with Claude Code and Codex.
 
+## Where skills fit into your workflow
+
+Pick a green skill for one task, or use the workflow above the line to cover the steps under its blue bracket. Both diagrams show the same example path through a pull request. Gray stage names mark gaps in skill coverage. Click either diagram to enlarge it.
+
+[![Solo development. solo-dev covers Idea through Testing on the current branch.](assets/workflows/solo-dev.svg)](assets/workflows/solo-dev.svg)
+
+`solo-dev` leaves edits unstaged after local checks and review. It can also commit and push to `main` if you explicitly request both. It never opens a pull request.
+
+[![Team development. team-dev covers Idea through Pull request on a feature branch.](assets/workflows/team-dev.svg)](assets/workflows/team-dev.svg)
+
+`team-dev` stops when the PR is ready for review. Reviewers can then use `review-pr`, and authors can use `address-pr-comments` to work through feedback.
+
 ## Install
 
 The recommended way is the [`skills`](https://github.com/vercel-labs/skills) CLI. It asks which agents to install for:
@@ -40,23 +52,6 @@ for d in ~/.claude/skills ~/.codex/skills; do   # Claude Code, Codex
   find ~/agent-skills/skills -name SKILL.md -exec dirname {} \; | xargs -I{} ln -sfn {} "$d"/
 done
 ```
-
-## Dependencies
-
-Read the skill dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
-
-`explore`, `plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
-
-![Skill dependency graph](skill-graph.svg)
-
-Regenerate the graph with Python 3.9+ and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
-
-```bash
-scripts/skill-graph.py > skill-graph.svg
-scripts/skill-graph.py address-pr-comments > /tmp/address-pr-comments.svg
-```
-
-Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
 
 ## Skills
 
@@ -114,6 +109,36 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
 | [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
+
+## Dependencies
+
+Read the skill dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
+
+`explore`, `plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
+
+![Skill dependency graph](skill-graph.svg)
+
+Regenerate the graph with Python 3.9+ and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
+
+```bash
+scripts/skill-graph.py > skill-graph.svg
+scripts/skill-graph.py address-pr-comments > /tmp/address-pr-comments.svg
+```
+
+Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
+
+## Regenerate workflow diagrams
+
+Edit [development-workflows.yaml](scripts/development-workflows.yaml) to change stage order, skill placement or workflow coverage. Each workflow uses all stages and produces `assets/workflows/<skill>.svg`. The bracket shows default coverage. The skill's `Needs` list also includes optional steps, so check the workflow instructions when setting its endpoints.
+
+Run these commands from the repo root with [Bun](https://bun.sh/). Bun downloads and caches the dependencies on first use.
+
+```bash
+scripts/generate-workflow-diagrams.ts
+scripts/generate-workflow-diagrams.ts --check
+```
+
+The check runs locally without writing files. It flags unknown, internal or unmapped engineering skills, invalid coverage and missing, outdated or obsolete SVGs.
 
 ## License
 
