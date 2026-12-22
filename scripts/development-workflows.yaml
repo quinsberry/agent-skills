@@ -31,12 +31,14 @@ stages:
 
 workflows:
   - skill: solo-dev
-    title: Solo development
     coverage:
       from: idea
       to: testing
+    approval: planning
+    outcome: [Stops with local, 'edits, unstaged']
   - skill: team-dev
-    title: Team development
     coverage:
       from: idea
       to: pull-request
+    approval: planning
+    outcome: [Stops with, an open PR]

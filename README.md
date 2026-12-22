@@ -6,15 +6,16 @@ The agent skills I use with Claude Code and Codex.
 
 ## Where skills fit into your workflow
 
-Pick a green skill for one task, or use the workflow above the line to cover the steps under its blue bracket. Both diagrams show the same example path through a pull request. Gray stage names mark gaps in skill coverage. Click either diagram to enlarge it.
+Hand the whole job to a workflow, or pick a green skill for one step. Each workflow's track shows the stages it covers and where it stops. A dash means the workflow doesn't reach that stage, and "Not covered" means no skill does. The commands use Claude Code's `/`. In Codex, use `$`, as in `$solo-dev`.
 
-[![Solo development. solo-dev covers Idea through Testing on the current branch.](assets/workflows/solo-dev.svg)](assets/workflows/solo-dev.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflows/development-dark.svg">
+  <img alt="Development stages and the skills for each. solo-dev covers Idea through Testing and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor." src="assets/workflows/development-light.svg">
+</picture>
 
-`solo-dev` leaves edits unstaged after local checks and review. It can also commit and push to `main` if you explicitly request both. It never opens a pull request.
+`solo-dev` works on the current branch and leaves edits unstaged after local checks and review. It can also commit and push to `main` if you explicitly request both. It never opens a pull request.
 
-[![Team development. team-dev covers Idea through Pull request on a feature branch.](assets/workflows/team-dev.svg)](assets/workflows/team-dev.svg)
-
-`team-dev` stops when the PR is ready for review. Reviewers can then use `review-pr`, and authors can use `address-pr-comments` to work through feedback.
+`team-dev` works on a feature branch and stops when the PR is ready for review. Reviewers can then use `review-pr`, and authors can use `address-pr-comments` to work through feedback.
 
 ## Install
 
@@ -129,7 +130,7 @@ Use `--dot` to print the graph source without Graphviz. The script treats each b
 
 ## Regenerate workflow diagrams
 
-Edit [development-workflows.yaml](scripts/development-workflows.yaml) to change stage order, skill placement or workflow coverage. Each workflow uses all stages and produces `assets/workflows/<skill>.svg`. The bracket shows default coverage. The skill's `Needs` list also includes optional steps, so check the workflow instructions when setting its endpoints.
+Edit [development-workflows.yaml](scripts/development-workflows.yaml) to change stage order, skill placement, workflow coverage, approval points or outcomes. All workflows share one diagram, generated in light and dark versions in `assets/workflows/`. Each track shows default coverage. The skill's `Needs` list also includes optional steps, so check the workflow instructions when setting its endpoints.
 
 Run these commands from the repo root with [Bun](https://bun.sh/). Bun downloads and caches the dependencies on first use.
 
@@ -138,8 +139,8 @@ scripts/generate-workflow-diagrams.ts
 scripts/generate-workflow-diagrams.ts --check
 ```
 
-The check runs locally without writing files. It flags unknown, internal or unmapped engineering skills, invalid coverage and missing, outdated or obsolete SVGs.
+The check runs locally without writing files. It flags unknown, internal or unmapped engineering skills, invalid coverage or approval stages and missing, outdated or obsolete SVGs.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The diagram fonts in `scripts/fonts/` have their own licenses: [Excalifont](scripts/fonts/Excalifont-LICENSE.txt) (OFL 1.1) and [Comic Shanns](scripts/fonts/ComicShanns-LICENSE.txt) (MIT).
