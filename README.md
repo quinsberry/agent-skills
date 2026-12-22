@@ -6,13 +6,14 @@ The agent skills I use with Claude Code and Codex.
 
 ## Where skills fit into your workflow
 
-Hand the whole job to a workflow, or pick a green skill for one step. Each workflow's track shows the stages it covers and where it stops. A dash means the workflow doesn't reach that stage, and "Not covered" means no skill does. The commands use Claude Code's `/`. In Codex, use `$`, as in `$solo-dev`.
+Use a workflow for the whole job, or a single skill for one step.
 
 ![Development stages and the skills for each. solo-dev covers Idea through Testing and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor.](assets/workflows/development.svg)
 
-`solo-dev` works on the current branch and leaves edits unstaged after local checks and review. It can also commit and push to `main` if you explicitly request both. It never opens a pull request.
+- **`solo-dev`** works on your current branch and leaves the edits unstaged for you to check.
+- **`team-dev`** works on a feature branch and opens a PR that's ready for review.
 
-`team-dev` works on a feature branch and stops when the PR is ready for review. Reviewers can then use `review-pr`, and authors can use `address-pr-comments` to work through feedback.
+Start a workflow in plain text ("Use solo-dev to add dark mode") or by name (`/solo-dev` in Claude Code, `$solo-dev` in Codex). It runs the skills it needs for you. To run one of those yourself, such as `plan` or `implement`, call it by name: plain text won't start it.
 
 ## Install
 
