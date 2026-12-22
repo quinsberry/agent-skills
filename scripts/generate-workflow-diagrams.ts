@@ -76,18 +76,8 @@ function validate() {
   if (missing.length) throw Error(`Unmapped skills: ${missing.join(', ')}`);
 }
 
-type Theme = Record<'background' | 'ink' | 'muted' | 'rule' | 'skill' | 'approval', string> & { tracks: string[] };
-
-const themes: Record<string, Theme> = {
-  light: {
-    background: '#ffffff', ink: '#1e1e1e', muted: '#5f6978', rule: '#e3e7ed',
-    skill: '#1f7a35', approval: '#b34700', tracks: ['#1864ab', '#6741d9'],
-  },
-  dark: {
-    background: '#0d1117', ink: '#e6edf3', muted: '#9aa4b2', rule: '#262d36',
-    skill: '#69db7c', approval: '#ffb066', tracks: ['#79b8ff', '#c0a5ff'],
-  },
-};
+const background = '#0d1117', ink = '#e6edf3', muted = '#9aa4b2', rule = '#262d36';
+const green = '#69db7c', orange = '#ffb066', trackColors = ['#79b8ff', '#c0a5ff'];
 
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
@@ -96,8 +86,7 @@ async function loadFont(name: string): Promise<Font> {
   return opentype.parse(new Uint8Array(data).buffer);
 }
 
-function render(theme: Theme, hand: Font, mono: Font) {
-  const { background, ink, muted, rule, skill: green, approval: orange } = theme;
+function render(hand: Font, mono: Font) {
   const margin = 30, skillGap = 18, approvalText = 'You approve the plan here';
   const ids = stages.map(stage => stage.id);
   const tracks = workflows.map((workflow, i) => ({
@@ -105,7 +94,7 @@ function render(theme: Theme, hand: Font, mono: Font) {
     start: ids.indexOf(workflow.coverage.from),
     end: ids.indexOf(workflow.coverage.to),
     gate: ids.indexOf(workflow.approval),
-    color: theme.tracks[i % theme.tracks.length],
+    color: trackColors[i % trackColors.length],
   }));
 
   // Size columns to their text so new stages, skills and workflows still fit.
@@ -239,19 +228,15 @@ async function main() {
   const hand = await loadFont('Excalifont-Regular.woff2');
   const mono = await loadFont('ComicShanns-Regular.woff2');
   if (!check) fs.mkdirSync(output, { recursive: true });
-  const expected = new Set<string>();
-  for (const [name, theme] of Object.entries(themes)) {
-    const file = `development-${name}.svg`;
-    expected.add(file);
-    const target = path.join(output, file);
-    const svg = render(theme, hand, mono);
-    if (!check) fs.writeFileSync(target, svg);
-    else if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== svg) {
-      throw Error(`Missing or outdated ${file}. Run scripts/generate-workflow-diagrams.ts.`);
-    }
+  const file = 'development.svg';
+  const target = path.join(output, file);
+  const svg = render(hand, mono);
+  if (!check) fs.writeFileSync(target, svg);
+  else if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== svg) {
+    throw Error(`Missing or outdated ${file}. Run scripts/generate-workflow-diagrams.ts.`);
   }
-  for (const file of fs.readdirSync(output)) {
-    if (file.endsWith('.svg') && !expected.has(file)) throw Error(`Remove obsolete diagram: ${file}`);
+  for (const name of fs.readdirSync(output)) {
+    if (name.endsWith('.svg') && name !== file) throw Error(`Remove obsolete diagram: ${name}`);
   }
 }
 

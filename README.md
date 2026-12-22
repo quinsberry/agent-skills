@@ -8,10 +8,7 @@ The agent skills I use with Claude Code and Codex.
 
 Hand the whole job to a workflow, or pick a green skill for one step. Each workflow's track shows the stages it covers and where it stops. A dash means the workflow doesn't reach that stage, and "Not covered" means no skill does. The commands use Claude Code's `/`. In Codex, use `$`, as in `$solo-dev`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/workflows/development-dark.svg">
-  <img alt="Development stages and the skills for each. solo-dev covers Idea through Testing and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor." src="assets/workflows/development-light.svg">
-</picture>
+![Development stages and the skills for each. solo-dev covers Idea through Testing and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor.](assets/workflows/development.svg)
 
 `solo-dev` works on the current branch and leaves edits unstaged after local checks and review. It can also commit and push to `main` if you explicitly request both. It never opens a pull request.
 
@@ -130,7 +127,7 @@ Use `--dot` to print the graph source without Graphviz. The script treats each b
 
 ## Regenerate workflow diagrams
 
-Edit [development-workflows.yaml](scripts/development-workflows.yaml) to change stage order, skill placement, workflow coverage, approval points or outcomes. All workflows share one diagram, generated in light and dark versions in `assets/workflows/`. Each track shows default coverage. The skill's `Needs` list also includes optional steps, so check the workflow instructions when setting its endpoints.
+Edit [development-workflows.yaml](scripts/development-workflows.yaml) to change stage order, skill placement, workflow coverage, approval points or outcomes. All workflows share one diagram, `assets/workflows/development.svg`. Each track shows default coverage. The skill's `Needs` list also includes optional steps, so check the workflow instructions when setting its endpoints.
 
 Run these commands from the repo root with [Bun](https://bun.sh/). Bun downloads and caches the dependencies on first use.
 
