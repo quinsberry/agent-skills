@@ -1,9 +1,5 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/agent-skills-lockup-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/agent-skills-lockup-light.svg">
-    <img alt="Agent skills" src="assets/agent-skills-lockup-light.svg" width="320">
-  </picture>
+  <img alt="Agent skills" src="assets/agent-skills-logo-any.svg" width="320">
 </h1>
 
 The agent skills I use with Claude Code and Codex.
