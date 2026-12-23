@@ -19,9 +19,7 @@ Start a workflow in plain text ("Use solo-dev to add dark mode") or by name (`/s
 
 ### Install packs
 
-The pack installer requires Node.js 26 or later and includes the official [skills CLI](https://github.com/vercel-labs/skills). Until the first npm release, [run the installer locally](packages/installer/README.md#run-locally) or [install directly with the official CLI](#install-directly-with-the-official-cli).
-
-After publication, use these commands:
+The pack installer requires Node.js 26 or later and includes the official [skills CLI](https://github.com/vercel-labs/skills).
 
 ```bash
 npx @quinsberry/agent-skills              # Install or manage packs
