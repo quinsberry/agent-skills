@@ -19,6 +19,16 @@ When a step needs a skill, read it directly at `../<skill>/SKILL.md` when instal
 Exploration, planning, refinement and implementation each settle one thing. The skill for each stage keeps the conversation there. This workflow decides when to move.
 
 - **Entering a stage**, show its line before doing any of its work, in bold on its own line and exactly in this format: `solo-dev - <stage name> <number>/5`. For example, **solo-dev - Planning 2/5**. Show it once per entry, including when you move back, followed by the reason for going back.
+- **Leaving a stage**, show a short summary before the next stage's line, one line per field and exactly in this format:
+
+  ```
+  **<stage name> <number>/5 - <done | moved back | stopped>**
+  - **Did:** <the main work in this stage>
+  - **Result:** <what the stage settled or produced>
+  - **Open:** <saved ideas, limitations or unresolved questions, or "none">
+  ```
+
+  Render it as Markdown, not in a code block. Under **Result**, give the conclusion and chosen direction for Exploration; the approved goal, scope and delivery for Planning; what changed and each check's outcome for Implementation; findings fixed and dismissed, fix rounds and the verdict for Review. When moving back or stopping, give the reason there instead. Planning is done only when the user approves the execution plan. Waiting for an answer doesn't end a stage. Show no summary for a skipped stage or for Summary 5/5, whose report already covers it.
 - **Stage names and numbers** are fixed: Exploration 1/5, Planning 2/5, Implementation 3/5, Review 4/5, Summary 5/5. Exploration starts only when you use `explore`; the quick check before it needs no line. Planning includes task breakdown and the execution plan up to its approval. Implementation starts once the plan is approved and includes verification. Fixes made during review, and their checks, stay in Review. Repeating verification and review from a later stage re-enters Review. A follow-up edit after Summary re-enters Implementation, or Planning if the scope or approach changes materially.
 - **Skipping a stage**, never renumber the others. Skip stages whose decisions are already settled and say why in a short note after the next stage's line. Never skip Planning, since the execution plan always needs approval.
 - **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it.
@@ -49,7 +59,7 @@ Wait for execution approval even if the requirements are settled. This is the on
 
 ### 3. Implementation: make the change and prove the result
 
-Before editing, capture the starting contents of any already modified task files so you can distinguish your edits. Continue the same `implement` run through steps 5–8. Keep its summary for the final report.
+Before editing, capture the starting contents of any already modified task files so you can distinguish your edits. Continue the same `implement` run through steps 5–8. Give its step 8 report as the stage summary, not separately, and reuse it in the final report.
 
 For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks. If required proof or checks remain blocked, stop before claiming success and explain what's missing and how to unblock it.
 
@@ -72,4 +82,4 @@ By default, stop with edits unstaged and new files untracked. For an explicitly 
 
 Report the change, evidence per outcome, checks, review method, limitations and actual Git state. Never open a PR.
 
-If the user asks for more changes to this work, their request approves that edit. Get a revised plan approved only if the scope or approach changes materially. Verify each edit. Before calling the work done again or publishing it, repeat stage 4 for everything changed since the last review. Several follow-ups can share one review.
+If the user asks for more changes to this work, their request approves that edit. Get a revised plan approved only if the scope or approach changes materially. Verify each edit. Before calling the work done again or publishing it, repeat stage 4 for everything changed since the last review. Several follow-ups can share one review. Implementation then stays open until that review starts.

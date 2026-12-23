@@ -21,6 +21,16 @@ When a step needs a skill, read it directly at `../<skill>/SKILL.md` when instal
 Exploration, planning, refinement and implementation each settle one thing. The skill for each stage keeps the conversation there. This workflow decides when to move.
 
 - **Entering a stage**, show its line before doing any of its work, in bold on its own line and exactly in this format: `team-dev - <stage name> <number>/7`. For example, **team-dev - Planning 2/7**. Show it once per entry, including when you move back, followed by the reason for going back.
+- **Leaving a stage**, show a short summary before the next stage's line, one line per field and exactly in this format:
+
+  ```
+  **<stage name> <number>/7 - <done | moved back | stopped>**
+  - **Did:** <the main work in this stage>
+  - **Result:** <what the stage settled or produced>
+  - **Open:** <saved ideas, limitations or unresolved questions, or "none">
+  ```
+
+  Render it as Markdown, not in a code block. Under **Result**, give the conclusion and chosen direction for Exploration; the approved goal, scope and delivery for Planning; what changed and each check's outcome for Implementation; findings fixed and dismissed, fix rounds and the verdict for Review; the commit hash and message for Commit; the PR link and whether it was created or updated for Pull request. When moving back or stopping, give the reason there instead. Planning is done only when the user approves the execution plan. Waiting for an answer doesn't end a stage. Show no summary for a skipped stage or for Summary 7/7, whose report already covers it.
 - **Stage names and numbers** are fixed: Exploration 1/7, Planning 2/7, Implementation 3/7, Review 4/7, Commit 5/7, Pull request 6/7, Summary 7/7. Exploration starts only when you use `explore`; the quick check before it needs no line. Planning includes task breakdown and the execution plan up to its approval. Implementation starts once the plan is approved and includes verification. Fixes made during review, and their checks, stay in Review. Repeating verification and review from a later stage re-enters Review.
 - **Skipping a stage**, never renumber the others. Skip stages whose decisions are already settled and say why in a short note after the next stage's line. Never skip Planning, since the execution plan always needs approval.
 - **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it.
@@ -51,7 +61,7 @@ Wait for execution approval even if the requirements are settled. This is the on
 
 ### 3. Implementation: make the change and prove the result
 
-Prepare the branch as described in [GitHub](references/github.md). Check that the plan still applies on that branch. Continue the same `implement` run through steps 5–8. Keep its summary for the final report.
+Prepare the branch as described in [GitHub](references/github.md). Check that the plan still applies on that branch. Continue the same `implement` run through steps 5–8. Give its step 8 report as the stage summary, not separately, and reuse it in the final report.
 
 For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks. If required proof or checks remain blocked, pause before publication and explain what's missing and how to unblock it.
 
