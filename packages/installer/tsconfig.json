@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "target": "ES2023",
+    "module": "Preserve",
+    "skipLibCheck": true,
+    "types": ["bun"]
+  }
+}

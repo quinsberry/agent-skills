@@ -1,0 +1,9 @@
+packs:
+  - id: solo
+    name: Solo development
+    description: Develop locally and commit changes.
+    skills: [solo-dev, commit-changes]
+  - id: team
+    name: Team development
+    description: Develop on a branch, open pull requests and handle reviews.
+    skills: [team-dev, commit-changes, review-pr, address-pr-comments]

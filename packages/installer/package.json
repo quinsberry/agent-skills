@@ -1,0 +1,37 @@
+{
+  "name": "@quinsberry/agent-skills",
+  "version": "0.1.0",
+  "description": "Install and manage packs of agent skills for Claude Code and Codex.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quinsberry/agent-skills.git",
+    "directory": "packages/installer"
+  },
+  "type": "module",
+  "bin": {
+    "agent-skills": "dist/cli.mjs"
+  },
+  "files": ["dist/cli.mjs", "dist/THIRD-PARTY-NOTICES.txt"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "prepack": "bun run build",
+    "check": "bun run --check verify",
+    "verify": "bun lint --max-warnings=0 scripts src tests && bun fmt --check --single-quote --print-width=105 scripts src tests && bun test"
+  },
+  "dependencies": {
+    "skills": "1.12.2"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.0.0",
+    "@types/bun": "^1",
+    "fflate": "^0.8.4",
+    "yaml": "^2.8.1"
+  }
+}

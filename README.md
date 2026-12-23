@@ -17,7 +17,32 @@ Start a workflow in plain text ("Use solo-dev to add dark mode") or by name (`/s
 
 ## Install
 
-The recommended way is the [`skills`](https://github.com/vercel-labs/skills) CLI. It asks which agents to install for:
+### Install packs
+
+The pack installer requires Node.js 26 or later and includes the official [skills CLI](https://github.com/vercel-labs/skills). Until the first npm release, [run the installer locally](packages/installer/README.md#run-locally) or [install directly with the official CLI](#install-directly-with-the-official-cli).
+
+After publication, use these commands:
+
+```bash
+npx @quinsberry/agent-skills              # Install or manage packs
+npx @quinsberry/agent-skills add          # Pick one or more packs
+npx @quinsberry/agent-skills add solo     # Local development and commits
+npx @quinsberry/agent-skills add team     # Branches, pull requests and reviews
+npx @quinsberry/agent-skills add all      # All packs currently offered
+npx @quinsberry/agent-skills list
+npx @quinsberry/agent-skills update
+npx @quinsberry/agent-skills remove       # Pick packs or individual skills
+npx @quinsberry/agent-skills remove solo
+npx @quinsberry/agent-skills remove all   # Every tracked installation from this repo
+```
+
+Choose the current project (`-p`) or global installation (`-g`). Each scope is managed across agents. Adding a pack skips skills already present in that scope. To install existing skills for another agent, use the official CLI directly.
+
+The first skill in each pack identifies it. The installer reads the official CLI's inventory each time and keeps no separate history. Updates refresh installed skills and ask before adding missing skills. Choosing All never subscribes you to future packs. Career and interview skills are outside the current packs.
+
+Review the names before confirming removal. Removing a pack preserves skills shared with remaining packs but can include skills you installed separately. Removing individual skills can break workflows. **Remove all** includes standalone skills from this repository, even those outside the packs. Untracked files and other sources are excluded.
+
+### Install directly with the official CLI
 
 ```bash
 # All skills
@@ -34,7 +59,7 @@ This copies the skills. To update them, and install any skills added to the repo
 npx skills@latest update --discover
 ```
 
-A workflow can start reading a new skill in an update, so keep `--discover`: without it, `update` only refreshes the skills you already have. `update` never removes a skill deleted from the repo; remove it with `npx skills@latest remove <name>`.
+**Use `--discover` only if you want repository-wide discovery.** It can install skills outside your chosen packs. Plain `update` refreshes existing skills and can leave new dependencies missing. `update` never removes a skill deleted from the repo; remove it with `npx skills@latest remove <name>`.
 
 To stay in sync with the repo instead, symlink the skills into your agent's skills folder:
 
@@ -125,6 +150,8 @@ scripts/skill-graph.py address-pr-comments > /tmp/address-pr-comments.svg
 ```
 
 Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
+
+[`packs.yaml`](packs.yaml) lists each pack’s entry skills. The installer follows their `## Needs` sections to include dependencies. See the [installer README](packages/installer/README.md#maintain-packs) for adding packs, validating skill changes and releasing the installer.
 
 ## Regenerate workflow diagrams
 
