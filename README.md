@@ -8,7 +8,7 @@ The agent skills I use with Claude Code and Codex.
 
 Use a workflow for the whole job, or a single skill for one step.
 
-![Development stages and the skills for each. solo-dev covers Idea through Testing and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor.](assets/workflows/development.svg)
+![Development stages and the skills for each. solo-dev covers Idea through Pre-commit review and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor.](assets/workflows/development.svg)
 
 - **`solo-dev`** works on your current branch and leaves the edits unstaged for you to check.
 - **`team-dev`** works on a feature branch and opens a PR that's ready for review.

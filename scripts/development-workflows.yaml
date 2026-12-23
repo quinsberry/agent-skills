@@ -7,21 +7,24 @@ stages:
     skills: [plan, refine]
   - id: development
     label: Development
-    skills: [implement, review-changes]
+    skills: [implement]
   - id: testing
     label: Testing
     skills: [implement]
+  - id: pre-commit-review
+    label: Pre-commit review
+    skills: [review-changes]
   - id: commit
     label: Commit
     skills: [commit-changes, generate-commit-text]
   - id: pull-request
     label: Pull request
     skills: [create-pr]
+  - id: ci
+    label: CI
   - id: code-review
     label: Code review
     skills: [review-pr, address-pr-comments]
-  - id: ci
-    label: CI
   - id: merge
     label: Merge
   - id: release
@@ -33,7 +36,7 @@ workflows:
   - skill: solo-dev
     coverage:
       from: idea
-      to: testing
+      to: pre-commit-review
     approval: planning
     outcome: [Stops with local, 'edits, unstaged']
   - skill: team-dev
