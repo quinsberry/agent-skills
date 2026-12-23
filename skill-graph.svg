@@ -1,359 +1,374 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="623.0pt" height="1060.0pt" viewBox="-8 -46 623.0 1060.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="623.0pt" height="892.0pt" viewBox="-8 -46 623.0 892.0">
   <g font-family="Helvetica, sans-serif">
-    <rect x="-8" y="-46" width="623.0" height="1060.0" fill="white" rx="10" />
-    <rect x="-5" y="-44" width="182.315" height="1056.0" rx="10" fill="#f4f7fa" />
+    <rect x="-8" y="-46" width="623.0" height="892.0" fill="white" rx="10" />
+    <rect x="-5" y="-44" width="182.315" height="888.0" rx="10" fill="#f4f7fa" />
     <text x="86.1575" y="-16" fill="#172536" font-size="16" font-weight="bold" text-anchor="middle">Workflows</text>
-    <rect x="183.315" y="-44" width="210.81" height="1056.0" rx="10" fill="#f4f7fa" />
+    <rect x="183.315" y="-44" width="210.81" height="888.0" rx="10" fill="#f4f7fa" />
     <text x="288.72" y="-16" fill="#172536" font-size="16" font-weight="bold" text-anchor="middle">Core</text>
-    <rect x="400.125" y="-44" width="211.875" height="1056.0" rx="10" fill="#f4f7fa" />
+    <rect x="400.125" y="-44" width="211.875" height="888.0" rx="10" fill="#f4f7fa" />
     <text x="506.0625" y="-16" fill="#172536" font-size="16" font-weight="bold" text-anchor="middle">Internal</text>
   </g>
-  <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1002.08)">
+  <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 834.08)">
     <title>skills</title>
     <g id="node1" class="node">
       <title>address-pr-comments</title>
-      <path fill="#cce4ff" stroke="#2563aa" stroke-width="1.6" d="M136.39,-423.08C136.39,-423.08 9.36,-423.08 9.36,-423.08 4.68,-423.08 0,-418.4 0,-413.72 0,-413.72 0,-404.36 0,-404.36 0,-399.68 4.68,-395 9.36,-395 9.36,-395 136.39,-395 136.39,-395 141.07,-395 145.75,-399.68 145.75,-404.36 145.75,-404.36 145.75,-413.72 145.75,-413.72 145.75,-418.4 141.07,-423.08 136.39,-423.08" />
-      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-403.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">address-pr-comments</text>
+      <path fill="#cce4ff" stroke="#2563aa" stroke-width="1.6" d="M136.39,-208.08C136.39,-208.08 9.36,-208.08 9.36,-208.08 4.68,-208.08 0,-203.4 0,-198.72 0,-198.72 0,-189.36 0,-189.36 0,-184.68 4.68,-180 9.36,-180 9.36,-180 136.39,-180 136.39,-180 141.07,-180 145.75,-184.68 145.75,-189.36 145.75,-189.36 145.75,-198.72 145.75,-198.72 145.75,-203.4 141.07,-208.08 136.39,-208.08" />
+      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-188.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">address-pr-comments</text>
     </g>
-    <g id="node8" class="node">
+    <g id="node7" class="node">
       <title>generate-commit-text</title>
-      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M341.39,-793.08C341.39,-793.08 218.11,-793.08 218.11,-793.08 213.43,-793.08 208.75,-788.4 208.75,-783.72 208.75,-783.72 208.75,-774.36 208.75,-774.36 208.75,-769.68 213.43,-765 218.11,-765 218.11,-765 341.39,-765 341.39,-765 346.07,-765 350.75,-769.68 350.75,-774.36 350.75,-774.36 350.75,-783.72 350.75,-783.72 350.75,-788.4 346.07,-793.08 341.39,-793.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-773.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">generate-commit-text</text>
+      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M341.39,-670.08C341.39,-670.08 218.11,-670.08 218.11,-670.08 213.43,-670.08 208.75,-665.4 208.75,-660.72 208.75,-660.72 208.75,-651.36 208.75,-651.36 208.75,-646.68 213.43,-642 218.11,-642 218.11,-642 341.39,-642 341.39,-642 346.07,-642 350.75,-646.68 350.75,-651.36 350.75,-651.36 350.75,-660.72 350.75,-660.72 350.75,-665.4 346.07,-670.08 341.39,-670.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-650.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">generate-commit-text</text>
     </g>
     <g id="edge5" class="edge">
       <title>address-pr-comments-&gt;generate-commit-text</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M77.5,-423.72C89.65,-470.87 132.59,-621.25 208.75,-722.04 220.04,-736.98 236.03,-750.38 249.88,-760.44" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="248.19,-762.03 254.81,-763.92 250.81,-758.31 248.19,-762.03" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M77.57,-208.67C94,-273.04 161.69,-530.9 208.75,-599.04 219.31,-614.33 235.11,-627.69 249.03,-637.62" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="247.36,-639.23 254,-641.05 249.94,-635.49 247.36,-639.23" />
     </g>
-    <g id="node9" class="node">
+    <g id="node8" class="node">
       <title>implement</title>
-      <path fill="#c6f2de" stroke="#087864" stroke-width="1.6" d="M308.77,-543.08C308.77,-543.08 250.73,-543.08 250.73,-543.08 246.05,-543.08 241.38,-538.4 241.38,-533.72 241.38,-533.72 241.38,-524.36 241.38,-524.36 241.38,-519.68 246.05,-515 250.73,-515 250.73,-515 308.77,-515 308.77,-515 313.44,-515 318.12,-519.68 318.12,-524.36 318.12,-524.36 318.12,-533.72 318.12,-533.72 318.12,-538.4 313.44,-543.08 308.77,-543.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-523.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">implement</text>
+      <path fill="#c6f2de" stroke="#087864" stroke-width="1.6" d="M308.76,-420.08C308.76,-420.08 250.74,-420.08 250.74,-420.08 246.06,-420.08 241.38,-415.4 241.38,-410.72 241.38,-410.72 241.38,-401.36 241.38,-401.36 241.38,-396.68 246.06,-392 250.74,-392 250.74,-392 308.76,-392 308.76,-392 313.44,-392 318.12,-396.68 318.12,-401.36 318.12,-401.36 318.12,-410.72 318.12,-410.72 318.12,-415.4 313.44,-420.08 308.76,-420.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-400.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">implement</text>
     </g>
     <g id="edge7" class="edge">
       <title>address-pr-comments-&gt;implement</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M90.17,-423.63C114.44,-444.68 162.22,-483.61 208.75,-507.04 216.26,-510.82 224.55,-514.11 232.72,-516.92" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="231.99,-519.08 238.87,-518.93 233.4,-514.75 231.99,-519.08" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M80.17,-208.62C96.22,-244.11 142.18,-335.61 208.75,-384.04 215.85,-389.21 224.21,-393.19 232.63,-396.25" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="231.85,-398.39 238.74,-398.26 233.28,-394.07 231.85,-398.39" />
     </g>
     <g id="node15" class="node">
       <title>approve-pr-comments</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M570.39,-264.08C570.39,-264.08 442.61,-264.08 442.61,-264.08 437.93,-264.08 433.25,-259.4 433.25,-254.72 433.25,-254.72 433.25,-245.36 433.25,-245.36 433.25,-240.68 437.93,-236 442.61,-236 442.61,-236 570.39,-236 570.39,-236 575.07,-236 579.75,-240.68 579.75,-245.36 579.75,-245.36 579.75,-254.72 579.75,-254.72 579.75,-259.4 575.07,-264.08 570.39,-264.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-244.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">approve-pr-comments</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M570.39,-343.08C570.39,-343.08 442.61,-343.08 442.61,-343.08 437.93,-343.08 433.25,-338.4 433.25,-333.72 433.25,-333.72 433.25,-324.36 433.25,-324.36 433.25,-319.68 437.93,-315 442.61,-315 442.61,-315 570.39,-315 570.39,-315 575.07,-315 579.75,-319.68 579.75,-324.36 579.75,-324.36 579.75,-333.72 579.75,-333.72 579.75,-338.4 575.07,-343.08 570.39,-343.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-323.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">approve-pr-comments</text>
     </g>
     <g id="edge1" class="edge">
       <title>address-pr-comments-&gt;approve-pr-comments</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M103.45,-394.25C130.49,-381.01 171.8,-361.52 208.75,-347.04 290.98,-314.82 388.74,-284.32 448.96,-266.4" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="449.3,-268.68 454.88,-264.65 448,-264.32 449.3,-268.68" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M100.01,-208.75C126.66,-223.24 169.55,-245.16 208.75,-259.04 214.22,-260.98 351.41,-293.1 437.32,-313.15" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="436.63,-315.32 443.48,-314.59 437.66,-310.89 436.63,-315.32" />
     </g>
     <g id="node16" class="node">
       <title>assess-comment</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M555.39,-458.08C555.39,-458.08 457.61,-458.08 457.61,-458.08 452.93,-458.08 448.25,-453.4 448.25,-448.72 448.25,-448.72 448.25,-439.36 448.25,-439.36 448.25,-434.68 452.93,-430 457.61,-430 457.61,-430 555.39,-430 555.39,-430 560.07,-430 564.75,-434.68 564.75,-439.36 564.75,-439.36 564.75,-448.72 564.75,-448.72 564.75,-453.4 560.07,-458.08 555.39,-458.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-438.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">assess-comment</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M555.39,-28.08C555.39,-28.08 457.61,-28.08 457.61,-28.08 452.93,-28.08 448.25,-23.4 448.25,-18.72 448.25,-18.72 448.25,-9.36 448.25,-9.36 448.25,-4.68 452.93,0 457.61,0 457.61,0 555.39,0 555.39,0 560.07,0 564.75,-4.68 564.75,-9.36 564.75,-9.36 564.75,-18.72 564.75,-18.72 564.75,-23.4 560.07,-28.08 555.39,-28.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-8.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">assess-comment</text>
     </g>
     <g id="edge2" class="edge">
       <title>address-pr-comments-&gt;assess-comment</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M146.12,-414.9C228.2,-421.55 361,-432.32 440.12,-438.74" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="439.85,-441 446.51,-439.26 440.22,-436.46 439.85,-441" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M87.79,-179.55C110.79,-156.46 159.13,-111.45 208.75,-87.04 283.47,-50.28 378.11,-31.15 440.16,-21.86" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="440.2,-24.15 446.3,-20.96 439.54,-19.65 440.2,-24.15" />
     </g>
     <g id="node18" class="node">
       <title>fetch-pr</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M528.01,-126.08C528.01,-126.08 484.99,-126.08 484.99,-126.08 480.31,-126.08 475.62,-121.4 475.62,-116.72 475.62,-116.72 475.62,-107.36 475.62,-107.36 475.62,-102.68 480.31,-98 484.99,-98 484.99,-98 528.01,-98 528.01,-98 532.7,-98 537.38,-102.68 537.38,-107.36 537.38,-107.36 537.38,-116.72 537.38,-116.72 537.38,-121.4 532.7,-126.08 528.01,-126.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-106.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">fetch-pr</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M528.01,-208.08C528.01,-208.08 484.99,-208.08 484.99,-208.08 480.31,-208.08 475.62,-203.4 475.62,-198.72 475.62,-198.72 475.62,-189.36 475.62,-189.36 475.62,-184.68 480.31,-180 484.99,-180 484.99,-180 528.01,-180 528.01,-180 532.7,-180 537.38,-184.68 537.38,-189.36 537.38,-189.36 537.38,-198.72 537.38,-198.72 537.38,-203.4 532.7,-208.08 528.01,-208.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-188.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">fetch-pr</text>
     </g>
     <g id="edge3" class="edge">
       <title>address-pr-comments-&gt;fetch-pr</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M80.6,-394.29C97.3,-359.26 144.01,-270.28 208.75,-221.04 289.27,-159.79 407.69,-130.24 467.68,-118.49" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="467.78,-120.78 473.74,-117.33 466.93,-116.31 467.78,-120.78" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M146.12,-194.04C238.59,-194.04 395.44,-194.04 467.38,-194.04" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="467.18,-196.32 473.68,-194.04 467.18,-191.77 467.18,-196.32" />
     </g>
     <g id="node19" class="node">
       <title>fetch-pr-comments</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M560.64,-187.08C560.64,-187.08 452.36,-187.08 452.36,-187.08 447.68,-187.08 443,-182.4 443,-177.72 443,-177.72 443,-168.36 443,-168.36 443,-163.68 447.68,-159 452.36,-159 452.36,-159 560.64,-159 560.64,-159 565.32,-159 570,-163.68 570,-168.36 570,-168.36 570,-177.72 570,-177.72 570,-182.4 565.32,-187.08 560.64,-187.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-167.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">fetch-pr-comments</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M560.64,-163.08C560.64,-163.08 452.36,-163.08 452.36,-163.08 447.68,-163.08 443,-158.4 443,-153.72 443,-153.72 443,-144.36 443,-144.36 443,-139.68 447.68,-135 452.36,-135 452.36,-135 560.64,-135 560.64,-135 565.32,-135 570,-139.68 570,-144.36 570,-144.36 570,-153.72 570,-153.72 570,-158.4 565.32,-163.08 560.64,-163.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-143.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">fetch-pr-comments</text>
     </g>
     <g id="edge4" class="edge">
       <title>address-pr-comments-&gt;fetch-pr-comments</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M88.02,-394.24C111.34,-370.51 160.12,-323.63 208.75,-294.04 287.67,-246.02 389.06,-209.39 450.56,-189.57" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="451.15,-191.77 456.65,-187.63 449.77,-187.44 451.15,-191.77" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M146.12,-186.51C226.51,-178.13 355.55,-164.67 435.17,-156.37" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="434.93,-158.68 441.16,-155.75 434.46,-154.16 434.93,-158.68" />
     </g>
     <g id="node20" class="node">
       <title>git-commit</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M535.51,-765.08C535.51,-765.08 477.48,-765.08 477.48,-765.08 472.81,-765.08 468.12,-760.4 468.12,-755.72 468.12,-755.72 468.12,-746.36 468.12,-746.36 468.12,-741.68 472.81,-737 477.48,-737 477.48,-737 535.51,-737 535.51,-737 540.2,-737 544.88,-741.68 544.88,-746.36 544.88,-746.36 544.88,-755.72 544.88,-755.72 544.88,-760.4 540.2,-765.08 535.51,-765.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-745.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">git-commit</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M535.51,-670.08C535.51,-670.08 477.48,-670.08 477.48,-670.08 472.81,-670.08 468.12,-665.4 468.12,-660.72 468.12,-660.72 468.12,-651.36 468.12,-651.36 468.12,-646.68 472.81,-642 477.48,-642 477.48,-642 535.51,-642 535.51,-642 540.2,-642 544.88,-646.68 544.88,-651.36 544.88,-651.36 544.88,-660.72 544.88,-660.72 544.88,-665.4 540.2,-670.08 535.51,-670.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-650.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">git-commit</text>
     </g>
     <g id="edge6" class="edge">
       <title>address-pr-comments-&gt;git-commit</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M83.39,-423.85C103.05,-453.18 151.16,-518.7 208.75,-552.04 264.91,-584.56 299.8,-545.85 350.75,-586.04 399.28,-624.32 368.96,-667.43 413.75,-710.04 426.79,-722.44 444.21,-731.5 460.37,-737.91" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="459.37,-739.96 466.26,-740.12 460.97,-735.71 459.37,-739.96" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M77.8,-208.64C89.76,-250.21 129.84,-370 208.75,-429.04 260.71,-467.92 296.09,-428.06 350.75,-463.04 388.87,-487.44 385.49,-507.69 413.75,-543.04 439.78,-575.59 470.35,-613.11 488.81,-635.67" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="486.96,-637.01 492.84,-640.6 490.48,-634.12 486.96,-637.01" />
     </g>
     <g id="node23" class="node">
       <title>post-pr-comments</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M558.76,-330.08C558.76,-330.08 454.24,-330.08 454.24,-330.08 449.56,-330.08 444.88,-325.4 444.88,-320.72 444.88,-320.72 444.88,-311.36 444.88,-311.36 444.88,-306.68 449.56,-302 454.24,-302 454.24,-302 558.76,-302 558.76,-302 563.44,-302 568.12,-306.68 568.12,-311.36 568.12,-311.36 568.12,-320.72 568.12,-320.72 568.12,-325.4 563.44,-330.08 558.76,-330.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-310.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">post-pr-comments</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M558.76,-118.08C558.76,-118.08 454.24,-118.08 454.24,-118.08 449.56,-118.08 444.88,-113.4 444.88,-108.72 444.88,-108.72 444.88,-99.36 444.88,-99.36 444.88,-94.68 449.56,-90 454.24,-90 454.24,-90 558.76,-90 558.76,-90 563.45,-90 568.12,-94.68 568.12,-99.36 568.12,-99.36 568.12,-108.72 568.12,-108.72 568.12,-113.4 563.45,-118.08 558.76,-118.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-98.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">post-pr-comments</text>
     </g>
     <g id="edge8" class="edge">
       <title>address-pr-comments-&gt;post-pr-comments</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M142.74,-394.2C223.4,-376.82 356.19,-348.21 436.78,-330.85" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="437.02,-333.12 442.89,-329.53 436.06,-328.67 437.02,-333.12" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M133.85,-179.27C157.18,-173.66 184.17,-167.36 208.75,-162.04 286.66,-145.19 376.56,-127.92 436.81,-116.66" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="437.13,-118.92 443.1,-115.49 436.29,-114.44 437.13,-118.92" />
     </g>
     <g id="node24" class="node">
       <title>pr-comment-style</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M556.51,-400.08C556.51,-400.08 456.49,-400.08 456.49,-400.08 451.81,-400.08 447.12,-395.4 447.12,-390.72 447.12,-390.72 447.12,-381.36 447.12,-381.36 447.12,-376.68 451.81,-372 456.49,-372 456.49,-372 556.51,-372 556.51,-372 561.19,-372 565.88,-376.68 565.88,-381.36 565.88,-381.36 565.88,-390.72 565.88,-390.72 565.88,-395.4 561.2,-400.08 556.51,-400.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-380.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">pr-comment-style</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M556.51,-73.08C556.51,-73.08 456.49,-73.08 456.49,-73.08 451.81,-73.08 447.12,-68.4 447.12,-63.72 447.12,-63.72 447.12,-54.36 447.12,-54.36 447.12,-49.68 451.81,-45 456.49,-45 456.49,-45 556.51,-45 556.51,-45 561.2,-45 565.88,-49.68 565.88,-54.36 565.88,-54.36 565.88,-63.72 565.88,-63.72 565.88,-68.4 561.2,-73.08 556.51,-73.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-53.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">pr-comment-style</text>
     </g>
     <g id="edge9" class="edge">
       <title>address-pr-comments-&gt;pr-comment-style</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M146.12,-405.19C227.74,-400.84 359.5,-393.82 438.78,-389.6" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="438.82,-391.87 445.19,-389.25 438.58,-387.33 438.82,-391.87" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M100.81,-179.2C127.54,-164.98 170.01,-143.7 208.75,-130.04 285.93,-102.83 378.02,-82.61 438.93,-70.84" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="439.34,-73.08 445.3,-69.62 438.49,-68.61 439.34,-73.08" />
     </g>
     <g id="node2" class="node">
       <title>commit-changes</title>
-      <path fill="#cce4ff" stroke="#803eb1" stroke-width="1.6" d="M120.27,-853.08C120.27,-853.08 25.48,-853.08 25.48,-853.08 20.8,-853.08 16.12,-848.4 16.12,-843.72 16.12,-843.72 16.12,-834.36 16.12,-834.36 16.12,-829.68 20.8,-825 25.48,-825 25.48,-825 120.27,-825 120.27,-825 124.95,-825 129.62,-829.68 129.62,-834.36 129.62,-834.36 129.62,-843.72 129.62,-843.72 129.62,-848.4 124.95,-853.08 120.27,-853.08" />
-      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-833.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">commit-changes</text>
+      <path fill="#cce4ff" stroke="#803eb1" stroke-width="1.6" d="M120.27,-707.08C120.27,-707.08 25.48,-707.08 25.48,-707.08 20.8,-707.08 16.12,-702.4 16.12,-697.72 16.12,-697.72 16.12,-688.36 16.12,-688.36 16.12,-683.68 20.8,-679 25.48,-679 25.48,-679 120.27,-679 120.27,-679 124.95,-679 129.62,-683.68 129.62,-688.36 129.62,-688.36 129.62,-697.72 129.62,-697.72 129.62,-702.4 124.95,-707.08 120.27,-707.08" />
+      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-687.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">commit-changes</text>
     </g>
     <g id="edge10" class="edge">
       <title>commit-changes-&gt;generate-commit-text</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M124.52,-824.21C154.43,-815.45 192.34,-804.35 223.09,-795.34" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="223.59,-797.56 229.19,-793.55 222.31,-793.2 223.59,-797.56" />
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M130.4,-682.83C152.12,-678.91 177.31,-674.36 200.7,-670.14" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="200.89,-672.41 206.88,-669.02 200.08,-667.94 200.89,-672.41" />
     </g>
     <g id="edge11" class="edge">
       <title>commit-changes-&gt;git-commit</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M114.93,-853.84C170.05,-871.38 270.33,-895.02 350.75,-868.04 408.05,-848.82 461.05,-799.06 487.63,-771.02" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="489.03,-772.85 491.8,-766.55 485.7,-769.75 489.03,-772.85" />
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M130.21,-703.56C186.44,-712.37 275.11,-721.63 350.75,-709.04 391.68,-702.23 436.3,-685.92 467.07,-673.18" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="467.58,-675.44 472.69,-670.82 465.82,-671.24 467.58,-675.44" />
     </g>
     <g id="node3" class="node">
-      <title>review-pr</title>
-      <path fill="#cce4ff" stroke="#087864" stroke-width="1.6" d="M99.27,-161.08C99.27,-161.08 46.48,-161.08 46.48,-161.08 41.8,-161.08 37.12,-156.4 37.12,-151.72 37.12,-151.72 37.12,-142.36 37.12,-142.36 37.12,-137.68 41.8,-133 46.48,-133 46.48,-133 99.27,-133 99.27,-133 103.95,-133 108.62,-137.68 108.62,-142.36 108.62,-142.36 108.62,-151.72 108.62,-151.72 108.62,-156.4 103.95,-161.08 99.27,-161.08" />
-      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-141.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-pr</text>
-    </g>
-    <g id="node13" class="node">
-      <title>review-changes</title>
-      <path fill="#c6f2de" stroke="#bd521c" stroke-width="1.6" d="M325.64,-498.08C325.64,-498.08 233.86,-498.08 233.86,-498.08 229.18,-498.08 224.5,-493.4 224.5,-488.72 224.5,-488.72 224.5,-479.36 224.5,-479.36 224.5,-474.68 229.18,-470 233.86,-470 233.86,-470 325.64,-470 325.64,-470 330.32,-470 335,-474.68 335,-479.36 335,-479.36 335,-488.72 335,-488.72 335,-493.4 330.32,-498.08 325.64,-498.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-478.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-changes</text>
-    </g>
-    <g id="edge28" class="edge">
-      <title>review-pr-&gt;review-changes</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M82.68,-161.52C114.91,-214.55 226.65,-398.34 265.4,-462.07" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="263.37,-463.12 268.69,-467.49 267.25,-460.75 263.37,-463.12" />
-    </g>
-    <g id="edge21" class="edge">
-      <title>review-pr-&gt;approve-pr-comments</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M109.2,-155.47C181.12,-172.63 345.59,-211.88 438.46,-234.04" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="437.83,-236.23 444.68,-235.53 438.89,-231.81 437.83,-236.23" />
-    </g>
-    <g id="node17" class="node">
-      <title>draft-pr-comments</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M559.51,-28.08C559.51,-28.08 453.49,-28.08 453.49,-28.08 448.81,-28.08 444.12,-23.4 444.12,-18.72 444.12,-18.72 444.12,-9.36 444.12,-9.36 444.12,-4.68 448.81,0 453.49,0 453.49,0 559.51,0 559.51,0 564.2,0 568.88,-4.68 568.88,-9.36 568.88,-9.36 568.88,-18.72 568.88,-18.72 568.88,-23.4 564.2,-28.08 559.51,-28.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-8.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">draft-pr-comments</text>
-    </g>
-    <g id="edge22" class="edge">
-      <title>review-pr-&gt;draft-pr-comments</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M104.42,-132.31C131.42,-119.67 172.09,-101.58 208.75,-89.04 297.79,-58.58 322.43,-58.79 413.75,-36.04 421.74,-34.05 430.12,-31.99 438.45,-29.97" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="438.96,-32.19 444.74,-28.45 437.89,-27.77 438.96,-32.19" />
-    </g>
-    <g id="edge23" class="edge">
-      <title>review-pr-&gt;fetch-pr</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M109.2,-144.18C189.41,-137.67 384.75,-121.83 467.48,-115.12" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="467.49,-117.4 473.79,-114.61 467.13,-112.87 467.49,-117.4" />
-    </g>
-    <g id="edge24" class="edge">
-      <title>review-pr-&gt;fetch-pr-comments</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M109.34,-146.12C162.08,-145.07 264.24,-144.29 350.75,-151.04 378.34,-153.19 408.5,-157.12 434.81,-161.07" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="434.41,-163.31 441.18,-162.04 435.1,-158.81 434.41,-163.31" />
-    </g>
-    <g id="node22" class="node">
-      <title>mark-duplicate-pr-comments</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M589.89,-73.08C589.89,-73.08 423.11,-73.08 423.11,-73.08 418.43,-73.08 413.75,-68.4 413.75,-63.72 413.75,-63.72 413.75,-54.36 413.75,-54.36 413.75,-49.68 418.43,-45 423.11,-45 423.11,-45 589.89,-45 589.89,-45 594.57,-45 599.25,-49.68 599.25,-54.36 599.25,-54.36 599.25,-63.72 599.25,-63.72 599.25,-68.4 594.57,-73.08 589.89,-73.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-53.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">mark-duplicate-pr-comments</text>
-    </g>
-    <g id="edge25" class="edge">
-      <title>review-pr-&gt;mark-duplicate-pr-comments</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M109.2,-139.84C178.58,-125.69 334.09,-93.99 428.36,-74.77" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="428.81,-77 434.72,-73.47 427.9,-72.54 428.81,-77" />
-    </g>
-    <g id="edge26" class="edge">
-      <title>review-pr-&gt;post-pr-comments</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M104.08,-161.82C131.21,-174.88 172.26,-194.1 208.75,-209.04 294.37,-244.08 396.19,-279.46 455.57,-299.48" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="454.48,-301.52 461.37,-301.43 455.93,-297.2 454.48,-301.52" />
-    </g>
-    <g id="edge27" class="edge">
-      <title>review-pr-&gt;pr-comment-style</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M90.94,-161.66C115.78,-182.49 163.81,-221.16 208.75,-248.04 294.62,-299.4 402.76,-345.4 461.91,-369.11" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="460.8,-371.11 467.68,-371.41 462.48,-366.89 460.8,-371.11" />
-    </g>
-    <g id="node4" class="node">
       <title>solo-dev</title>
-      <path fill="#cce4ff" stroke="#2563aa" stroke-width="1.6" d="M97.02,-713.08C97.02,-713.08 48.73,-713.08 48.73,-713.08 44.05,-713.08 39.38,-708.4 39.38,-703.72 39.38,-703.72 39.38,-694.36 39.38,-694.36 39.38,-689.68 44.05,-685 48.73,-685 48.73,-685 97.02,-685 97.02,-685 101.7,-685 106.38,-689.68 106.38,-694.36 106.38,-694.36 106.38,-703.72 106.38,-703.72 106.38,-708.4 101.7,-713.08 97.02,-713.08" />
-      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-693.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">solo-dev</text>
-    </g>
-    <g id="node7" class="node">
-      <title>explore</title>
-      <path fill="#c6f2de" stroke="#bd521c" stroke-width="1.6" d="M300.52,-668.08C300.52,-668.08 258.98,-668.08 258.98,-668.08 254.3,-668.08 249.62,-663.4 249.62,-658.72 249.62,-658.72 249.62,-649.36 249.62,-649.36 249.62,-644.68 254.3,-640 258.98,-640 258.98,-640 300.52,-640 300.52,-640 305.19,-640 309.88,-644.68 309.88,-649.36 309.88,-649.36 309.88,-658.72 309.88,-658.72 309.88,-663.4 305.19,-668.08 300.52,-668.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-648.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">explore</text>
-    </g>
-    <g id="edge29" class="edge">
-      <title>solo-dev-&gt;explore</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M106.79,-691.81C143.44,-683.76 202.55,-670.78 241.03,-662.32" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="241.06,-664.65 246.92,-661.03 240.08,-660.2 241.06,-664.65" />
-    </g>
-    <g id="edge30" class="edge">
-      <title>solo-dev-&gt;generate-commit-text</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M107.11,-712.17C134.39,-722.93 174.05,-738.53 208.75,-752.04 217.11,-755.3 226.05,-758.76 234.64,-762.07" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="233.61,-764.12 240.5,-764.33 235.25,-759.87 233.61,-764.12" />
-    </g>
-    <g id="edge32" class="edge">
-      <title>solo-dev-&gt;implement</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M107.12,-693.73C120.07,-690.47 134.48,-685.28 145.75,-677.04 185.46,-648.01 175.35,-622.15 208.75,-586.04 221.35,-572.42 237.26,-559.21 250.73,-548.94" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="252.05,-550.8 255.89,-545.08 249.32,-547.16 252.05,-550.8" />
-    </g>
-    <g id="node10" class="node">
-      <title>plan</title>
-      <path fill="#c6f2de" stroke="#2563aa" stroke-width="1.6" d="M297.39,-713.08C297.39,-713.08 262.11,-713.08 262.11,-713.08 257.43,-713.08 252.75,-708.4 252.75,-703.72 252.75,-703.72 252.75,-694.36 252.75,-694.36 252.75,-689.68 257.43,-685 262.11,-685 262.11,-685 297.39,-685 297.39,-685 302.07,-685 306.75,-689.68 306.75,-694.36 306.75,-694.36 306.75,-703.72 306.75,-703.72 306.75,-708.4 302.07,-713.08 297.39,-713.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-693.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">plan</text>
-    </g>
-    <g id="edge33" class="edge">
-      <title>solo-dev-&gt;plan</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M106.79,-699.04C144.33,-699.04 205.46,-699.04 243.82,-699.04" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="243.57,-701.32 250.07,-699.04 243.57,-696.77 243.57,-701.32" />
-    </g>
-    <g id="node11" class="node">
-      <title>refine</title>
-      <path fill="#c6f2de" stroke="#803eb1" stroke-width="1.6" d="M297.39,-838.08C297.39,-838.08 262.11,-838.08 262.11,-838.08 257.43,-838.08 252.75,-833.4 252.75,-828.72 252.75,-828.72 252.75,-819.36 252.75,-819.36 252.75,-814.68 257.43,-810 262.11,-810 262.11,-810 297.39,-810 297.39,-810 302.07,-810 306.75,-814.68 306.75,-819.36 306.75,-819.36 306.75,-828.72 306.75,-828.72 306.75,-833.4 302.07,-838.08 297.39,-838.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-818.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">refine</text>
-    </g>
-    <g id="edge34" class="edge">
-      <title>solo-dev-&gt;refine</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M89.24,-713.7C113.06,-735.71 161.15,-777.36 208.75,-802.04 219.67,-807.7 232.31,-812.22 243.82,-815.66" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="243.12,-817.82 250,-817.41 244.37,-813.45 243.12,-817.82" />
-    </g>
-    <g id="edge35" class="edge">
-      <title>solo-dev-&gt;review-changes</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M107.17,-695.36C120.58,-692.35 135.32,-686.9 145.75,-677.04 204.6,-621.39 150.11,-561.91 208.75,-506.04 211.24,-503.67 213.98,-501.55 216.9,-499.66" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="217.66,-501.84 222.2,-496.66 215.42,-497.88 217.66,-501.84" />
-    </g>
-    <g id="edge31" class="edge">
-      <title>solo-dev-&gt;git-commit</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M81.55,-713.63C99.07,-745.16 145.47,-819.09 208.75,-847.04 266.48,-872.54 290.06,-864.34 350.75,-847.04 403.11,-832.12 455.04,-793.84 483.44,-770.37" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="484.72,-772.27 488.24,-766.35 481.79,-768.78 484.72,-772.27" />
-    </g>
-    <g id="node5" class="node">
-      <title>team-dev</title>
-      <path fill="#cce4ff" stroke="#803eb1" stroke-width="1.6" d="M99.27,-668.08C99.27,-668.08 46.48,-668.08 46.48,-668.08 41.8,-668.08 37.12,-663.4 37.12,-658.72 37.12,-658.72 37.12,-649.36 37.12,-649.36 37.12,-644.68 41.8,-640 46.48,-640 46.48,-640 99.27,-640 99.27,-640 103.95,-640 108.62,-644.68 108.62,-649.36 108.62,-649.36 108.62,-658.72 108.62,-658.72 108.62,-663.4 103.95,-668.08 99.27,-668.08" />
-      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-648.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">team-dev</text>
+      <path fill="#cce4ff" stroke="#2563aa" stroke-width="1.6" d="M97.02,-545.08C97.02,-545.08 48.73,-545.08 48.73,-545.08 44.05,-545.08 39.38,-540.4 39.38,-535.72 39.38,-535.72 39.38,-526.36 39.38,-526.36 39.38,-521.68 44.05,-517 48.73,-517 48.73,-517 97.02,-517 97.02,-517 101.7,-517 106.38,-521.68 106.38,-526.36 106.38,-526.36 106.38,-535.72 106.38,-535.72 106.38,-540.4 101.7,-545.08 97.02,-545.08" />
+      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-525.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">solo-dev</text>
     </g>
     <g id="node6" class="node">
-      <title>create-pr</title>
-      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M305.39,-623.08C305.39,-623.08 254.11,-623.08 254.11,-623.08 249.43,-623.08 244.75,-618.4 244.75,-613.72 244.75,-613.72 244.75,-604.36 244.75,-604.36 244.75,-599.68 249.43,-595 254.11,-595 254.11,-595 305.39,-595 305.39,-595 310.07,-595 314.75,-599.68 314.75,-604.36 314.75,-604.36 314.75,-613.72 314.75,-613.72 314.75,-618.4 310.07,-623.08 305.39,-623.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-603.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">create-pr</text>
+      <title>explore</title>
+      <path fill="#c6f2de" stroke="#bd521c" stroke-width="1.6" d="M300.51,-500.08C300.51,-500.08 258.99,-500.08 258.99,-500.08 254.31,-500.08 249.62,-495.4 249.62,-490.72 249.62,-490.72 249.62,-481.36 249.62,-481.36 249.62,-476.68 254.31,-472 258.99,-472 258.99,-472 300.51,-472 300.51,-472 305.19,-472 309.88,-476.68 309.88,-481.36 309.88,-481.36 309.88,-490.72 309.88,-490.72 309.88,-495.4 305.19,-500.08 300.51,-500.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-480.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">explore</text>
+    </g>
+    <g id="edge31" class="edge">
+      <title>solo-dev-&gt;explore</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M106.79,-523.81C143.44,-515.76 202.55,-502.78 241.03,-494.32" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="241.06,-496.65 246.92,-493.03 240.08,-492.2 241.06,-496.65" />
+    </g>
+    <g id="edge32" class="edge">
+      <title>solo-dev-&gt;generate-commit-text</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M90.79,-545.58C115.43,-566.23 163.24,-604.28 208.75,-629.04 215.3,-632.61 222.43,-635.93 229.54,-638.94" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="228.46,-640.95 235.34,-641.3 230.18,-636.74 228.46,-640.95" />
+    </g>
+    <g id="edge34" class="edge">
+      <title>solo-dev-&gt;implement</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M107.06,-523.59C119.58,-520.08 133.7,-515.28 145.75,-509.04 157.45,-502.98 218.75,-454.28 253.9,-426.06" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="255.33,-427.84 258.97,-421.99 252.48,-424.29 255.33,-427.84" />
+    </g>
+    <g id="node9" class="node">
+      <title>plan</title>
+      <path fill="#c6f2de" stroke="#2563aa" stroke-width="1.6" d="M297.39,-545.08C297.39,-545.08 262.11,-545.08 262.11,-545.08 257.43,-545.08 252.75,-540.4 252.75,-535.72 252.75,-535.72 252.75,-526.36 252.75,-526.36 252.75,-521.68 257.43,-517 262.11,-517 262.11,-517 297.39,-517 297.39,-517 302.07,-517 306.75,-521.68 306.75,-526.36 306.75,-526.36 306.75,-535.72 306.75,-535.72 306.75,-540.4 302.07,-545.08 297.39,-545.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-525.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">plan</text>
+    </g>
+    <g id="edge35" class="edge">
+      <title>solo-dev-&gt;plan</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M106.79,-531.04C144.33,-531.04 205.46,-531.04 243.82,-531.04" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="243.57,-533.32 250.07,-531.04 243.57,-528.77 243.57,-533.32" />
+    </g>
+    <g id="node10" class="node">
+      <title>refine</title>
+      <path fill="#c6f2de" stroke="#803eb1" stroke-width="1.6" d="M297.39,-590.08C297.39,-590.08 262.11,-590.08 262.11,-590.08 257.43,-590.08 252.75,-585.4 252.75,-580.72 252.75,-580.72 252.75,-571.36 252.75,-571.36 252.75,-566.68 257.43,-562 262.11,-562 262.11,-562 297.39,-562 297.39,-562 302.07,-562 306.75,-566.68 306.75,-571.36 306.75,-571.36 306.75,-580.72 306.75,-580.72 306.75,-585.4 302.07,-590.08 297.39,-590.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-570.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">refine</text>
     </g>
     <g id="edge36" class="edge">
-      <title>team-dev-&gt;create-pr</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.09,-646.3C144.51,-638.52 199.13,-626.53 236.77,-618.26" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="237.15,-620.51 243.01,-616.89 236.18,-616.06 237.15,-620.51" />
+      <title>solo-dev-&gt;refine</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M106.79,-538.27C144.33,-546.52 205.46,-559.94 243.82,-568.37" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="243.28,-570.58 250.12,-569.75 244.26,-566.13 243.28,-570.58" />
+    </g>
+    <g id="node12" class="node">
+      <title>review-changes</title>
+      <path fill="#c6f2de" stroke="#bd521c" stroke-width="1.6" d="M325.64,-375.08C325.64,-375.08 233.86,-375.08 233.86,-375.08 229.18,-375.08 224.5,-370.4 224.5,-365.72 224.5,-365.72 224.5,-356.36 224.5,-356.36 224.5,-351.68 229.18,-347 233.86,-347 233.86,-347 325.64,-347 325.64,-347 330.32,-347 335,-351.68 335,-356.36 335,-356.36 335,-365.72 335,-365.72 335,-370.4 330.32,-375.08 325.64,-375.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-355.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-changes</text>
     </g>
     <g id="edge37" class="edge">
-      <title>team-dev-&gt;explore</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.09,-654.04C145.79,-654.04 203.09,-654.04 240.78,-654.04" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="240.43,-656.32 246.93,-654.04 240.43,-651.77 240.43,-656.32" />
+      <title>solo-dev-&gt;review-changes</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M107.01,-526.7C120.25,-523.58 134.89,-518.23 145.75,-509.04 193.55,-468.61 161.1,-423.65 208.75,-383.04 211.12,-381.02 213.67,-379.19 216.36,-377.52" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="217.32,-379.59 221.93,-374.47 215.13,-375.6 217.32,-379.59" />
+    </g>
+    <g id="edge33" class="edge">
+      <title>solo-dev-&gt;git-commit</title>
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M81.55,-545.63C99.07,-577.16 145.47,-651.09 208.75,-679.04 291.76,-715.7 400.53,-691.24 460.65,-672.26" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="461.02,-674.54 466.51,-670.37 459.62,-670.21 461.02,-674.54" />
+    </g>
+    <g id="node4" class="node">
+      <title>team-dev</title>
+      <path fill="#cce4ff" stroke="#803eb1" stroke-width="1.6" d="M99.26,-500.08C99.26,-500.08 46.49,-500.08 46.49,-500.08 41.81,-500.08 37.12,-495.4 37.12,-490.72 37.12,-490.72 37.12,-481.36 37.12,-481.36 37.12,-476.68 41.81,-472 46.49,-472 46.49,-472 99.26,-472 99.26,-472 103.94,-472 108.62,-476.68 108.62,-481.36 108.62,-481.36 108.62,-490.72 108.62,-490.72 108.62,-495.4 103.94,-500.08 99.26,-500.08" />
+      <text xml:space="preserve" text-anchor="middle" x="72.88" y="-480.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">team-dev</text>
+    </g>
+    <g id="node5" class="node">
+      <title>create-pr</title>
+      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M305.39,-330.08C305.39,-330.08 254.11,-330.08 254.11,-330.08 249.43,-330.08 244.75,-325.4 244.75,-320.72 244.75,-320.72 244.75,-311.36 244.75,-311.36 244.75,-306.68 249.43,-302 254.11,-302 254.11,-302 305.39,-302 305.39,-302 310.07,-302 314.75,-306.68 314.75,-311.36 314.75,-311.36 314.75,-320.72 314.75,-320.72 314.75,-325.4 310.07,-330.08 305.39,-330.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-310.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">create-pr</text>
     </g>
     <g id="edge38" class="edge">
-      <title>team-dev-&gt;generate-commit-text</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.32,-660.53C121.55,-663.86 134.89,-668.8 145.75,-676.04 182.26,-700.37 173.13,-726.43 208.75,-752.04 213.81,-755.68 219.42,-758.9 225.2,-761.73" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="223.86,-763.62 230.72,-764.26 225.76,-759.48 223.86,-763.62" />
-    </g>
-    <g id="edge40" class="edge">
-      <title>team-dev-&gt;implement</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M98.18,-639.21C135.38,-616.52 206.41,-573.17 247.43,-548.15" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="248.37,-550.24 252.73,-544.91 246,-546.36 248.37,-550.24" />
-    </g>
-    <g id="edge41" class="edge">
-      <title>team-dev-&gt;plan</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.09,-661.78C146.85,-670.07 206.43,-683.15 244,-691.41" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="243.3,-693.58 250.14,-692.76 244.28,-689.14 243.3,-693.58" />
-    </g>
-    <g id="edge42" class="edge">
-      <title>team-dev-&gt;refine</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.21,-658.92C121.85,-662.1 135.49,-667.36 145.75,-676.04 193.55,-716.47 161.1,-761.43 208.75,-802.04 218.6,-810.43 231.65,-815.63 243.81,-818.84" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="243.2,-821.04 250.05,-820.3 244.24,-816.61 243.2,-821.04" />
-    </g>
-    <g id="edge43" class="edge">
-      <title>team-dev-&gt;review-changes</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M83.16,-639.5C102.77,-609.98 151.32,-542.7 208.75,-506.04 211.26,-504.44 213.9,-502.94 216.61,-501.55" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="217.19,-503.79 222.11,-498.98 215.26,-499.67 217.19,-503.79" />
+      <title>team-dev-&gt;create-pr</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M83.16,-471.5C102.77,-441.98 151.32,-374.7 208.75,-338.04 217.22,-332.63 227.12,-328.47 236.77,-325.29" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="237.26,-327.52 242.81,-323.45 235.93,-323.17 237.26,-327.52" />
     </g>
     <g id="edge39" class="edge">
+      <title>team-dev-&gt;explore</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.09,-486.04C145.79,-486.04 203.09,-486.04 240.78,-486.04" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="240.43,-488.32 246.93,-486.04 240.43,-483.77 240.43,-488.32" />
+    </g>
+    <g id="edge40" class="edge">
+      <title>team-dev-&gt;generate-commit-text</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.13,-491.01C121.76,-494.2 135.42,-499.44 145.75,-508.04 192.36,-546.82 163.55,-588.63 208.75,-629.04 212.64,-632.52 217.02,-635.56 221.65,-638.23" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="220.47,-640.18 227.28,-641.18 222.57,-636.15 220.47,-640.18" />
+    </g>
+    <g id="edge42" class="edge">
+      <title>team-dev-&gt;implement</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.09,-472.29C143.38,-458.9 195.65,-438.49 233.11,-423.86" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="233.74,-426.06 238.96,-421.58 232.08,-421.82 233.74,-426.06" />
+    </g>
+    <g id="edge43" class="edge">
+      <title>team-dev-&gt;plan</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.09,-493.78C146.85,-502.07 206.43,-515.15 244,-523.41" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="243.3,-525.58 250.14,-524.76 244.28,-521.14 243.3,-525.58" />
+    </g>
+    <g id="edge44" class="edge">
+      <title>team-dev-&gt;refine</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.15,-494.3C121.1,-497.75 134.31,-502.32 145.75,-508.04 176.76,-523.55 177.8,-538.41 208.75,-554.04 219.73,-559.58 232.39,-564.08 243.89,-567.52" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="243.19,-569.69 250.06,-569.28 244.44,-565.31 243.19,-569.69" />
+    </g>
+    <g id="edge45" class="edge">
+      <title>team-dev-&gt;review-changes</title>
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M89.24,-471.38C113.06,-449.37 161.15,-407.72 208.75,-383.04 211.45,-381.64 214.26,-380.31 217.13,-379.04" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="217.82,-381.22 222.96,-376.64 216.08,-377.02 217.82,-381.22" />
+    </g>
+    <g id="edge41" class="edge">
       <title>team-dev-&gt;git-commit</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.15,-662.3C121.1,-665.75 134.31,-670.32 145.75,-676.04 176.76,-691.55 176.35,-709.7 208.75,-722.04 293.12,-754.19 400.28,-755.99 460.01,-753.88" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="460.02,-756.15 466.42,-753.62 459.84,-751.61 460.02,-756.15" />
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M109.31,-491.92C121.68,-495.2 135.11,-500.26 145.75,-508.04 185.46,-537.07 167.54,-572.18 208.75,-599.04 229.58,-612.62 382.32,-637.35 460.16,-649.26" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="459.57,-651.48 466.34,-650.21 460.26,-646.98 459.57,-651.48" />
     </g>
     <g id="node21" class="node">
       <title>grill</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M524.14,-701.08C524.14,-701.08 488.86,-701.08 488.86,-701.08 484.18,-701.08 479.5,-696.4 479.5,-691.72 479.5,-691.72 479.5,-682.36 479.5,-682.36 479.5,-677.68 484.18,-673 488.86,-673 488.86,-673 524.14,-673 524.14,-673 528.82,-673 533.5,-677.68 533.5,-682.36 533.5,-682.36 533.5,-691.72 533.5,-691.72 533.5,-696.4 528.82,-701.08 524.14,-701.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-681.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">grill</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M524.14,-534.08C524.14,-534.08 488.86,-534.08 488.86,-534.08 484.18,-534.08 479.5,-529.4 479.5,-524.72 479.5,-524.72 479.5,-515.36 479.5,-515.36 479.5,-510.68 484.18,-506 488.86,-506 488.86,-506 524.14,-506 524.14,-506 528.82,-506 533.5,-510.68 533.5,-515.36 533.5,-515.36 533.5,-524.72 533.5,-524.72 533.5,-529.4 528.82,-534.08 524.14,-534.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-514.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">grill</text>
     </g>
     <g id="edge12" class="edge">
       <title>explore-&gt;grill</title>
-      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M310.6,-658.42C352.24,-664.54 427.58,-675.6 471.39,-682.03" />
-      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="470.93,-684.26 477.69,-682.96 471.59,-679.76 470.93,-684.26" />
+      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M310.6,-490.55C352.24,-496.85 427.58,-508.25 471.39,-514.88" />
+      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="470.93,-517.11 477.69,-515.83 471.61,-512.61 470.93,-517.11" />
     </g>
-    <g id="node25" class="node">
+    <g id="node26" class="node">
       <title>select-relevant-skills</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M565.89,-619.08C565.89,-619.08 447.11,-619.08 447.11,-619.08 442.43,-619.08 437.75,-614.4 437.75,-609.72 437.75,-609.72 437.75,-600.36 437.75,-600.36 437.75,-595.68 442.43,-591 447.11,-591 447.11,-591 565.89,-591 565.89,-591 570.57,-591 575.25,-595.68 575.25,-600.36 575.25,-600.36 575.25,-609.72 575.25,-609.72 575.25,-614.4 570.57,-619.08 565.89,-619.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-599.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">select-relevant-skills</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M565.89,-478.08C565.89,-478.08 447.11,-478.08 447.11,-478.08 442.43,-478.08 437.75,-473.4 437.75,-468.72 437.75,-468.72 437.75,-459.36 437.75,-459.36 437.75,-454.68 442.43,-450 447.11,-450 447.11,-450 565.89,-450 565.89,-450 570.57,-450 575.25,-454.68 575.25,-459.36 575.25,-459.36 575.25,-468.72 575.25,-468.72 575.25,-473.4 570.57,-478.08 565.89,-478.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-458.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">select-relevant-skills</text>
     </g>
     <g id="edge13" class="edge">
       <title>explore-&gt;select-relevant-skills</title>
-      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M310.6,-647.53C341.72,-640.75 391.66,-629.86 433.19,-620.8" />
-      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="433.52,-623.06 439.38,-619.45 432.55,-618.62 433.52,-623.06" />
+      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M310.6,-483.12C340.87,-480.16 388.95,-475.45 429.78,-471.45" />
+      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="429.83,-473.73 436.08,-470.84 429.39,-469.2 429.83,-473.73" />
     </g>
     <g id="edge14" class="edge">
       <title>implement-&gt;grill</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M318.76,-539.9C329.64,-543.99 341.14,-549.32 350.75,-556.04 385.6,-580.4 381.55,-600.27 413.75,-628.04 431.85,-643.66 454.41,-658.22 472.63,-668.97" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="471.11,-670.71 477.87,-672.01 473.4,-666.78 471.11,-670.71" />
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M318.91,-418.07C329.56,-422.14 340.91,-427.16 350.75,-433.04 382.41,-451.95 381.87,-468.49 413.75,-487.04 431.89,-497.6 453.99,-505.67 471.95,-511.19" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="471.04,-513.29 477.92,-512.96 472.34,-508.93 471.04,-513.29" />
     </g>
     <g id="edge15" class="edge">
       <title>implement-&gt;select-relevant-skills</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M318.88,-541.93C356.68,-554.72 414.78,-574.36 456.1,-588.34" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="455.31,-590.47 462.2,-590.4 456.77,-586.16 455.31,-590.47" />
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M318.8,-416.65C345.35,-423.98 381.65,-433.85 413.75,-442.04 421.61,-444.04 429.86,-446.1 438.05,-448.1" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="437.37,-450.28 444.23,-449.61 438.45,-445.86 437.37,-450.28" />
     </g>
-    <g id="node26" class="node">
+    <g id="node27" class="node">
       <title>think-first</title>
-      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M532.51,-543.08C532.51,-543.08 480.48,-543.08 480.48,-543.08 475.81,-543.08 471.12,-538.4 471.12,-533.72 471.12,-533.72 471.12,-524.36 471.12,-524.36 471.12,-519.68 475.81,-515 480.48,-515 480.48,-515 532.51,-515 532.51,-515 537.2,-515 541.88,-519.68 541.88,-524.36 541.88,-524.36 541.88,-533.72 541.88,-533.72 541.88,-538.4 537.2,-543.08 532.51,-543.08" />
-      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-523.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">think-first</text>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M532.51,-433.08C532.51,-433.08 480.49,-433.08 480.49,-433.08 475.81,-433.08 471.12,-428.4 471.12,-423.72 471.12,-423.72 471.12,-414.36 471.12,-414.36 471.12,-409.68 475.81,-405 480.49,-405 480.49,-405 532.51,-405 532.51,-405 537.19,-405 541.88,-409.68 541.88,-414.36 541.88,-414.36 541.88,-423.72 541.88,-423.72 541.88,-428.4 537.2,-433.08 532.51,-433.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-413.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">think-first</text>
     </g>
     <g id="edge16" class="edge">
       <title>implement-&gt;think-first</title>
-      <path fill="none" stroke="#087864" stroke-width="1.35" d="M318.88,-529.04C358.75,-529.04 421.19,-529.04 462.72,-529.04" />
-      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="462.7,-531.32 469.2,-529.04 462.7,-526.77 462.7,-531.32" />
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M318.88,-408.25C358.75,-410.55 421.19,-414.16 462.72,-416.57" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="462.58,-418.84 469.21,-416.94 462.85,-414.29 462.58,-418.84" />
     </g>
     <g id="edge17" class="edge">
       <title>plan-&gt;grill</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M307.41,-697.62C348.27,-695.43 426.34,-691.27 471.3,-688.87" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="471.15,-691.15 477.52,-688.53 470.91,-686.61 471.15,-691.15" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M307.41,-529.73C348.27,-527.74 426.34,-523.91 471.3,-521.71" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="471.14,-524 477.52,-521.41 470.92,-519.45 471.14,-524" />
     </g>
     <g id="edge18" class="edge">
       <title>plan-&gt;select-relevant-skills</title>
-      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M307.29,-691.59C320.5,-687.66 336.62,-682.52 350.75,-677.04 392.9,-660.69 439.77,-638.26 470.77,-622.8" />
-      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="471.68,-624.89 476.47,-619.94 469.64,-620.82 471.68,-624.89" />
+      <path fill="none" stroke="#2563aa" stroke-width="1.35" d="M307.41,-523.09C342.52,-512.63 405.09,-493.97 450.53,-480.43" />
+      <polygon fill="#2563aa" stroke="#2563aa" stroke-width="1.35" points="450.98,-482.67 456.56,-478.63 449.68,-478.31 450.98,-482.67" />
     </g>
     <g id="edge19" class="edge">
       <title>refine-&gt;grill</title>
-      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M307.22,-819.4C321.02,-816.11 337.69,-810.69 350.75,-802.04 386.76,-778.19 379.18,-753.93 413.75,-728.04 431.34,-714.86 453.85,-704.72 472.16,-697.82" />
-      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="472.48,-700.13 477.81,-695.77 470.92,-695.86 472.48,-700.13" />
+      <path fill="none" stroke="#803eb1" stroke-width="1.35" d="M307.41,-569.4C348.27,-559.22 426.34,-539.77 471.3,-528.56" />
+      <polygon fill="#803eb1" stroke="#803eb1" stroke-width="1.35" points="471.82,-530.78 477.58,-527 470.72,-526.36 471.82,-530.78" />
     </g>
-    <g id="node12" class="node">
+    <g id="node11" class="node">
       <title>review-candidate</title>
-      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M329.39,-953.08C329.39,-953.08 230.11,-953.08 230.11,-953.08 225.43,-953.08 220.75,-948.4 220.75,-943.72 220.75,-943.72 220.75,-934.36 220.75,-934.36 220.75,-929.68 225.43,-925 230.11,-925 230.11,-925 329.39,-925 329.39,-925 334.07,-925 338.75,-929.68 338.75,-934.36 338.75,-934.36 338.75,-943.72 338.75,-943.72 338.75,-948.4 334.07,-953.08 329.39,-953.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-933.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-candidate</text>
+      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M329.39,-785.08C329.39,-785.08 230.11,-785.08 230.11,-785.08 225.43,-785.08 220.75,-780.4 220.75,-775.72 220.75,-775.72 220.75,-766.36 220.75,-766.36 220.75,-761.68 225.43,-757 230.11,-757 230.11,-757 329.39,-757 329.39,-757 334.07,-757 338.75,-761.68 338.75,-766.36 338.75,-766.36 338.75,-775.72 338.75,-775.72 338.75,-780.4 334.07,-785.08 329.39,-785.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-765.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-candidate</text>
+    </g>
+    <g id="node25" class="node">
+      <title>review-diff</title>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M535.89,-388.08C535.89,-388.08 477.11,-388.08 477.11,-388.08 472.43,-388.08 467.75,-383.4 467.75,-378.72 467.75,-378.72 467.75,-369.36 467.75,-369.36 467.75,-364.68 472.43,-360 477.11,-360 477.11,-360 535.89,-360 535.89,-360 540.57,-360 545.25,-364.68 545.25,-369.36 545.25,-369.36 545.25,-378.72 545.25,-378.72 545.25,-383.4 540.57,-388.08 535.89,-388.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-368.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-diff</text>
     </g>
     <g id="edge20" class="edge">
+      <title>review-changes-&gt;review-diff</title>
+      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M335.73,-364.22C373.75,-366.42 423.75,-369.31 459.62,-371.39" />
+      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="459.3,-373.65 465.93,-371.75 459.57,-369.1 459.3,-373.65" />
+    </g>
+    <g id="edge21" class="edge">
       <title>review-changes-&gt;select-relevant-skills</title>
-      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M334.22,-498.83C339.91,-501 345.52,-503.4 350.75,-506.04 381.7,-521.67 384.7,-533.12 413.75,-552.04 432.77,-564.43 454.76,-577.18 472.45,-587.08" />
-      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="471.18,-588.97 477.96,-590.14 473.39,-584.99 471.18,-588.97" />
+      <path fill="none" stroke="#bd521c" stroke-width="1.35" d="M335.66,-375.65C340.9,-377.82 346.02,-380.28 350.75,-383.04 383.88,-402.39 379.97,-423.85 413.75,-442.04 418.91,-444.82 424.41,-447.25 430.07,-449.37" />
+      <polygon fill="#bd521c" stroke="#bd521c" stroke-width="1.35" points="429.04,-451.42 435.93,-451.42 430.54,-447.13 429.04,-451.42" />
+    </g>
+    <g id="node13" class="node">
+      <title>review-pr</title>
+      <path fill="#c6f2de" stroke="#087864" stroke-width="1.6" d="M306.14,-250.08C306.14,-250.08 253.36,-250.08 253.36,-250.08 248.68,-250.08 244,-245.4 244,-240.72 244,-240.72 244,-231.36 244,-231.36 244,-226.68 248.68,-222 253.36,-222 253.36,-222 306.14,-222 306.14,-222 310.82,-222 315.5,-226.68 315.5,-231.36 315.5,-231.36 315.5,-240.72 315.5,-240.72 315.5,-245.4 310.82,-250.08 306.14,-250.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-230.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">review-pr</text>
+    </g>
+    <g id="edge22" class="edge">
+      <title>review-pr-&gt;approve-pr-comments</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M316.02,-247.75C327.37,-252.01 339.83,-257.23 350.75,-263.04 380.9,-279.08 382.6,-293.04 413.75,-307.04 418.06,-308.98 422.56,-310.76 427.15,-312.39" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="426.14,-314.45 433.02,-314.35 427.58,-310.13 426.14,-314.45" />
+    </g>
+    <g id="node17" class="node">
+      <title>draft-pr-comments</title>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M559.51,-298.08C559.51,-298.08 453.49,-298.08 453.49,-298.08 448.81,-298.08 444.12,-293.4 444.12,-288.72 444.12,-288.72 444.12,-279.36 444.12,-279.36 444.12,-274.68 448.81,-270 453.49,-270 453.49,-270 559.51,-270 559.51,-270 564.2,-270 568.88,-274.68 568.88,-279.36 568.88,-279.36 568.88,-288.72 568.88,-288.72 568.88,-293.4 564.19,-298.08 559.51,-298.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-278.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">draft-pr-comments</text>
+    </g>
+    <g id="edge23" class="edge">
+      <title>review-pr-&gt;draft-pr-comments</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M315.87,-243.54C347.98,-250.4 396.4,-260.74 436.27,-269.25" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="435.55,-271.43 442.38,-270.56 436.5,-266.98 435.55,-271.43" />
+    </g>
+    <g id="edge24" class="edge">
+      <title>review-pr-&gt;fetch-pr</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M315.87,-229.48C356.99,-221.79 424.85,-209.11 467.27,-201.18" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="467.67,-203.42 473.65,-199.99 466.84,-198.95 467.67,-203.42" />
+    </g>
+    <g id="edge25" class="edge">
+      <title>review-pr-&gt;fetch-pr-comments</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M306.51,-221.34C332.77,-206.86 375.05,-184.95 413.75,-171.04 420.66,-168.56 427.95,-166.27 435.3,-164.19" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="435.62,-166.46 441.29,-162.55 434.42,-162.07 435.62,-166.46" />
+    </g>
+    <g id="node22" class="node">
+      <title>mark-duplicate-pr-comments</title>
+      <path fill="#ffe5ba" stroke="black" stroke-width="0" d="M589.89,-253.08C589.89,-253.08 423.11,-253.08 423.11,-253.08 418.43,-253.08 413.75,-248.4 413.75,-243.72 413.75,-243.72 413.75,-234.36 413.75,-234.36 413.75,-229.68 418.43,-225 423.11,-225 423.11,-225 589.89,-225 589.89,-225 594.57,-225 599.25,-229.68 599.25,-234.36 599.25,-234.36 599.25,-243.72 599.25,-243.72 599.25,-248.4 594.57,-253.08 589.89,-253.08" />
+      <text xml:space="preserve" text-anchor="middle" x="506.5" y="-233.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">mark-duplicate-pr-comments</text>
+    </g>
+    <g id="edge26" class="edge">
+      <title>review-pr-&gt;mark-duplicate-pr-comments</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M315.87,-236.51C340.11,-236.83 373.65,-237.28 405.79,-237.71" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="405.35,-239.98 411.88,-237.79 405.41,-235.43 405.35,-239.98" />
+    </g>
+    <g id="edge27" class="edge">
+      <title>review-pr-&gt;post-pr-comments</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M293.96,-221.45C316.27,-197.73 363.89,-150.94 413.75,-126.04 421,-122.42 428.88,-119.37 436.87,-116.82" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="437.35,-119.05 442.93,-115.01 436.05,-114.69 437.35,-119.05" />
+    </g>
+    <g id="edge28" class="edge">
+      <title>review-pr-&gt;pr-comment-style</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M288.91,-221.41C307.04,-190.35 353.84,-117.65 413.75,-81.04 421.64,-76.22 430.52,-72.45 439.55,-69.51" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="439.98,-71.76 445.56,-67.72 438.68,-67.4 439.98,-71.76" />
+    </g>
+    <g id="edge29" class="edge">
+      <title>review-pr-&gt;review-diff</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M299.46,-250.7C313.73,-262.01 333.75,-278.19 350.75,-293.04 379.64,-318.28 379.97,-333.85 413.75,-352.04 427.74,-359.58 444.31,-364.56 459.49,-367.84" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="458.93,-370.05 465.75,-369.1 459.82,-365.59 458.93,-370.05" />
+    </g>
+    <g id="edge30" class="edge">
+      <title>review-pr-&gt;select-relevant-skills</title>
+      <path fill="none" stroke="#087864" stroke-width="1.35" d="M304.37,-250.86C319.28,-261.19 338.05,-276.12 350.75,-293.04 393.9,-350.55 358.9,-395.55 413.75,-442.04 418.67,-446.21 424.25,-449.62 430.16,-452.4" />
+      <polygon fill="#087864" stroke="#087864" stroke-width="1.35" points="429.05,-454.4 435.93,-454.81 430.81,-450.2 429.05,-454.4" />
     </g>
     <g id="node14" class="node">
       <title>work-history</title>
-      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M314.77,-998.08C314.77,-998.08 244.73,-998.08 244.73,-998.08 240.05,-998.08 235.38,-993.4 235.38,-988.72 235.38,-988.72 235.38,-979.36 235.38,-979.36 235.38,-974.68 240.05,-970 244.73,-970 244.73,-970 314.77,-970 314.77,-970 319.44,-970 324.12,-974.68 324.12,-979.36 324.12,-979.36 324.12,-988.72 324.12,-988.72 324.12,-993.4 319.44,-998.08 314.77,-998.08" />
-      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-978.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">work-history</text>
+      <path fill="#c6f2de" stroke="black" stroke-width="0" d="M314.77,-830.08C314.77,-830.08 244.73,-830.08 244.73,-830.08 240.05,-830.08 235.38,-825.4 235.38,-820.72 235.38,-820.72 235.38,-811.36 235.38,-811.36 235.38,-806.68 240.05,-802 244.73,-802 244.73,-802 314.77,-802 314.77,-802 319.44,-802 324.12,-806.68 324.12,-811.36 324.12,-811.36 324.12,-820.72 324.12,-820.72 324.12,-825.4 319.44,-830.08 314.77,-830.08" />
+      <text xml:space="preserve" text-anchor="middle" x="279.75" y="-810.44" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#172536">work-history</text>
     </g>
   </g>
 </svg>

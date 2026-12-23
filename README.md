@@ -87,7 +87,6 @@ Combine core skills into a bigger job.
 |---|---|
 | [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
 | [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit staged changes or stage only the current task's files first. Write the message from the staged diff |
-| [`review-pr`](skills/workflows/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-changes` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 | [`solo-dev`](skills/workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
 | [`team-dev`](skills/workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
 
@@ -113,6 +112,7 @@ Each does one job you may want to start on its own. Within this repository, they
 | [`refine`](skills/core/engineering/refine/SKILL.md) | Break requirements into ordered tasks with scope, dependencies and acceptance criteria in chat. Creates no tickets |
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
+| [`review-pr`](skills/core/engineering/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-diff` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
 | [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
 
 ### Internal
@@ -131,6 +131,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`mark-duplicate-pr-comments`](skills/internal/mark-duplicate-pr-comments/SKILL.md) | Mark each draft that raises a problem someone already commented on, with a link to that comment. Keeps the drafts so you can bring one back. Only other skills read it |
 | [`post-pr-comments`](skills/internal/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads. Only other skills read it |
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
+| [`review-diff`](skills/internal/review-diff/SKILL.md) | Review a ready-made diff against the connected code (parallel sub-agents on big changes) and return verified findings, optionally as JSON. Uses the guidance its caller selected. Only other skills read it |
 | [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
 
@@ -138,7 +139,7 @@ Guidelines and building blocks that only other skills read. You never start them
 
 Read the skill dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
 
-`explore`, `plan`, `implement` and `review-changes` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
+`explore`, `plan`, `implement`, `review-changes` and `review-pr` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
 
 ![Skill dependency graph](skill-graph.svg)
 

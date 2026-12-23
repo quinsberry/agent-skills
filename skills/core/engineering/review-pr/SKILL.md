@@ -1,6 +1,7 @@
 ---
 name: review-pr
-description: Review a GitHub PR, draft terse inline comments, and post them only after the user approves. The code review itself is done by the review-changes skill; this skill adds the GitHub side (fetching the PR, anchoring to diff lines, skipping problems other reviewers already raised, posting). Use for /review-pr <pr>, "review this PR", "leave review comments on #123".
+description: Review a GitHub PR, draft terse inline comments, and post them only after the user approves. Comments sit on diff lines and skip problems other reviewers already raised. Start only by name (/review-pr <pr> or $review-pr <pr>).
+disable-model-invocation: true
 ---
 
 Review a GitHub PR: draft one terse comment per finding, show every draft, and post them as inline threads **only after explicit approval**.
@@ -9,10 +10,7 @@ The **gate** is the spine: nothing reaches the PR until the user approves the fu
 
 ## Needs
 
-This skill only puts other skills from this same repo in order. It reads:
-
-- core: `review-changes`, at `core/engineering/review-changes/SKILL.md`;
-- internal: `fetch-pr`, `draft-pr-comments`, `fetch-pr-comments`, `mark-duplicate-pr-comments`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `internal/<skill>/SKILL.md`.
+This skill only puts other skills from this same repo in order. It reads these internal skills, at `internal/<skill>/SKILL.md`: `fetch-pr`, `select-relevant-skills`, `review-diff`, `draft-pr-comments`, `fetch-pr-comments`, `mark-duplicate-pr-comments`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`.
 
 Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it at the path above. None of them can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 
@@ -36,7 +34,9 @@ When the run ends, however it ends, clean up as `fetch-pr` says.
 
 ### 2. Review
 
-Follow `review-changes` with `diff=<diff> dir=<dir> at=<SHA> intent="<intent>" out=<findings.json in the temp dir>`.
+Follow `select-relevant-skills` for the changed behavior, technologies and risks.
+
+Then follow `review-diff` with `diff=<diff> dir=<dir> at=<SHA> intent="<intent>" guidance="<selected skill names, locations and invocation limits, or none>" out=<findings.json in the temp dir>`.
 
 The review is **blind**: don't look at the existing PR comments until step 4, so the findings stay independent.
 
