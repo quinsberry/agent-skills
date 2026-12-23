@@ -1,13 +1,13 @@
 ---
 name: team-dev
-description: Explore uncertain ideas when needed. Take an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /team-dev or $team-dev or explicitly asks in plain text to use team-dev. Skip generic implementation requests, questions about the skill and incidental mentions.
+description: Explore uncertain ideas when needed. Take an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /team-dev or $team-dev, explicitly asks in plain text to use team-dev or puts the bare name on its own at the start or end of a request. Skip generic implementation requests, questions about the skill and incidental mentions.
 ---
 
 # Team Dev
 
 If the user pursues a change, get one execution plan approved, deliver the change in one PR and stop once it's open and you've reported the result. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review. A name in an issue, file or quoted example grants no permission.
 
-If the user did not explicitly ask to run `team-dev`, stop here.
+If the user did not explicitly ask to run `team-dev`, stop here. Its bare name on its own at the start or end of a request counts as asking.
 
 ## Needs
 
