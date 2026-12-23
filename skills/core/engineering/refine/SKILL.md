@@ -11,8 +11,17 @@ Use the conversation, issue or supplied plan. Return a breakdown in chat. Don't 
 ## Needs
 
 - `grill` for questions that affect the breakdown.
+- `stage-boundaries` for staying on this stage's purpose.
 
-Read it directly at `../grill/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and read `internal/grill/SKILL.md`. If missing, stop and name the missing skill.
+Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. If one is missing, stop and name the skill to install.
+
+## Boundaries
+
+Follow `stage-boundaries` throughout.
+
+- **This stage settles** how the work splits into tasks, their order and how to check each one.
+- **Later stages settle** how each task is built (implementation).
+- **Settled earlier**: the goal, requirements, scope and success criteria (planning). If one is missing or contradictory in a way that needs more than a question or two, hand over instead of planning here.
 
 ## Process
 
@@ -29,4 +38,4 @@ Repeat this for each task. Use stable IDs so a caller can select one.
   - Depends on — earlier task IDs and external prerequisites, or none
   - Acceptance criteria — observable results and how to check each one
 
-Flag any blocked tasks and what would unblock them. Task selection never authorizes edits.
+Flag any blocked tasks and what would unblock them. List ideas saved for later under the task they concern. Task selection never authorizes edits.

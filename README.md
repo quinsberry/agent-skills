@@ -133,6 +133,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`pr-comment-style`](skills/internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done. Only other skills read it |
 | [`review-diff`](skills/internal/review-diff/SKILL.md) | Review a ready-made diff against the connected code (parallel sub-agents on big changes) and return verified findings, optionally as JSON. Uses the guidance its caller selected. Only other skills read it |
 | [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
+| [`stage-boundaries`](skills/internal/stage-boundaries/SKILL.md) | Keep a conversation on its current stage: save ideas that belong later, reopen earlier decisions only for a reason and hand over when it's time to move. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
 
 ## Dependencies

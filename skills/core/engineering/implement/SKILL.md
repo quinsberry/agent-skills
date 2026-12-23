@@ -22,8 +22,16 @@ All optional. A person usually passes none; a calling skill can pass these.
 - `think-first`: how to work (think first, keep it simple, change only what's needed, verify).
 - `grill`: how to ask questions.
 - `select-relevant-skills`: how to select and reuse relevant user and project skills.
+- `stage-boundaries`: how to stay on this stage's purpose.
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
+
+## Boundaries
+
+Follow `stage-boundaries` throughout.
+
+- **This stage settles** the technical approach, execution steps and checks.
+- **Settled earlier**: the goal, requirements, scope and success criteria (planning) and task boundaries (refinement).
 
 ## Process
 
@@ -33,9 +41,9 @@ Load the guidelines in [Needs](#needs). Follow `think-first` in every step below
 
 ### 2. Resolve execution blockers
 
-Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. For routine details, open the closest existing example in the project and follow its language, layout and tooling. Check what the installed tool versions already provide instead of relying on memory.
+Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Consider ideas saved from earlier stages as suggestions. Say which ones the execution plan uses. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. For routine details, open the closest existing example in the project and follow its language, layout and tooling. Check what the installed tool versions already provide instead of relying on memory.
 
-Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, suggest `/plan` (Claude Code) or `$plan` (Codex) and wait for direction.
+Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, hand over as `stage-boundaries` describes. On its own, suggest `/plan` (Claude Code) or `$plan` (Codex) and wait for direction.
 
 ### 3. Check the starting point
 
@@ -65,6 +73,8 @@ If the user asks for changes, revise and show the full plan again. Don't start u
 ### 5. Do the work
 
 Follow the approved plan and `think-first`. If you find that the plan has to change in a real way (a new step, a different approach, a file outside the plan, something new that belongs under `Adds`), stop, say why, and get approval for the change. Small details inside a step don't need it.
+
+If an agreed requirement, the scope, a success criterion or a task boundary no longer holds, a new execution step can't fix that. Stop editing and hand over as `stage-boundaries` describes. Say which finished work stays valid. When the revised decisions come back, return to step 4: keep that work, revise only the affected steps and get approval before resuming.
 
 ### 6. Verify
 

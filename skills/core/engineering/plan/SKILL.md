@@ -17,20 +17,33 @@ Use `grill` to settle the choices that shape the outcome. Return a plan someone 
 
 - `grill`: how to ask the rounds of questions and when they're done.
 - `select-relevant-skills`: how to select and reuse relevant user and project skills.
+- `stage-boundaries`: how to stay on this stage's purpose.
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
+## Boundaries
+
+Follow `stage-boundaries` throughout.
+
+- **This stage settles** what the change should do, its scope, its constraints and how to judge success.
+- **Later stages settle** task breakdown (refinement), and files, libraries, code structure and execution steps (implementation). A technical choice belongs here when it changes what the user gets, such as whether data stays on the device or syncs.
+- **Settled earlier**: whether the change is worth making.
+
+If the topic is itself a technical decision, that decision belongs here.
+
 ## Workflow handoff
 
-For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. A choice is settled only if the user made it or accepted it knowing what it involves. Treat parts of the design that an agent introduced and the user never weighed as open, and check them like any other proposal. Revisit the need for the change only if new evidence calls it into question.
+For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. A choice is settled only if the user made it or accepted it knowing what it involves. Treat parts of the design that an agent introduced and the user never weighed as open, and check them like any other proposal.
 
-A workflow combining requirements and execution approval can use steps 1–4 only. Return the goal, decisions, constraints and success criteria to the caller for confirmation alongside its execution steps. Skip the separate confirmation and record in this case. If the user cancels or asks for a draft, stop the workflow. Standalone runs always follow the full process.
+A workflow combining requirements and execution approval can use steps 1–4 only. Return the goal, decisions, constraints, success criteria and ideas saved for later to the caller for confirmation alongside its execution steps. Skip the separate confirmation and record in this case. If the user cancels or asks for a draft, stop the workflow. Standalone runs always follow the full process.
+
+When a workflow returns here because a decision no longer holds, reopen only that decision and the ones that depend on it. Return the revised plan with what changed, why and what it affects.
 
 ## Process
 
 1. Load the guidelines as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
 2. Start from the user's latest instructions, earlier decisions and supplied materials. Follow `select-relevant-skills` before researching trade-offs or asking about constraints. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
-3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. For something people install, store or upgrade, also cover how it's updated and removed, what happens to existing copies and what happens when someone bypasses it. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome or the user wants to settle them.
+3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. For something people install, store or upgrade, also cover how it's updated and removed, what happens to existing copies and what happens when someone bypasses it. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome.
 4. Track each accepted choice, its rationale and what depends on it. A recommendation or an unanswered question stays open. When an answer changes, discard superseded conclusions and revisit only affected choices.
 5. Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Resolve corrections through `grill` and confirm the revised summary. If the user already confirmed that summary, go straight to the record.
 
@@ -67,9 +80,13 @@ Show the record in chat. Keep **Goal** and **Decisions** even in a draft with no
 
 - <unsettled choice or missing fact, what it blocks and how to resolve it if known>
 
+## Ideas for later
+
+- <suggestion saved for a later stage, not agreed>
+
 ## Next steps
 
 1. <agreed action, in dependency order>
 ```
 
-Put each decision after the choices it depends on. Use the project's terms and preserve exact names that matter to the agreement. Leave out the interview transcript, incidental research and options that were merely discussed. Never invent reasons, success criteria, owners or follow-up work to fill the template.
+Put each decision after the choices it depends on. Use the project's terms and preserve exact names that matter to the agreement. Leave out the interview transcript, incidental research and options that were merely discussed, except ideas saved for a later stage. Never invent reasons, success criteria, owners or follow-up work to fill the template.

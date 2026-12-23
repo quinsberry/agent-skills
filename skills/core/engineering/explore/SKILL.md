@@ -12,12 +12,20 @@ Help the user understand what, if anything, is worth changing. A clearer questio
 
 - `grill` for checking facts and asking questions in rounds.
 - `select-relevant-skills` for finding and reusing relevant expertise.
+- `stage-boundaries` for staying on this stage's purpose.
 
 Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
+## Boundaries
+
+Follow `stage-boundaries` throughout.
+
+- **This stage settles** what the problem is and whether it's worth solving.
+- **Later stages settle** requirements and scope (planning), task breakdown (refinement) and technical approach (implementation).
+
 ## Workflow handoff
 
-When a workflow asks whether a change is worth pursuing, return what the evidence supports, any essential evidence still missing and what the user wants to pursue, if known. Distinguish your recommendation from the user's choice. Leave the decision to continue to the calling workflow.
+When a workflow asks whether a change is worth pursuing, return what the evidence supports, any essential evidence still missing and what the user wants to pursue, if known. Include any ideas saved for later stages. Distinguish your recommendation from the user's choice. Leave the decision to continue to the calling workflow.
 
 ## Explore the question
 
@@ -33,8 +41,8 @@ Check available evidence yourself. Distinguish what you observed, what the user 
 
 ## When to stop
 
-After each round, check whether the original question has been answered. Stop once the user has the clarity they came for, even if design choices remain open. That may mean understanding the problem, dropping the idea, finding a simpler option or having enough confidence to plan. Leave requirements and implementation details for later unless they change the answer.
+After each round, check whether the original question has been answered. Stop once the user has the clarity they came for, even if design choices remain open. That may mean understanding the problem, dropping the idea, finding a simpler option or having enough confidence to plan.
 
 If progress depends on evidence you can't obtain, name the unresolved assumption and the smallest observation or test that could change the conclusion. Don't keep asking the user to guess.
 
-Keep the ending conversational. When useful, briefly summarize what became clearer and what remains uncertain. Recommend a direction only when the evidence supports it. Don't require confirmation, create files, produce a plan or start another skill automatically.
+Keep the ending conversational. When useful, briefly summarize what became clearer and what remains uncertain. List any ideas saved for later. Recommend a direction only when the evidence supports it. Don't require confirmation, create files, produce a plan or start another skill automatically.

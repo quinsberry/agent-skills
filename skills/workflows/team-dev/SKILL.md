@@ -16,6 +16,16 @@ If the user did not explicitly ask to run `team-dev`, stop here.
 
 When a step needs a skill, read it directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
 
+## Stages
+
+Exploration, planning, refinement and implementation each settle one thing. The skill for each stage keeps the conversation there. This workflow decides when to move.
+
+- **Entering a stage**, say in one line which stage this is and what it settles. Skip stages whose decisions are already settled.
+- **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it.
+- **Moving back**, go to the earliest stage whose decision no longer holds, whichever step found the problem. Say why. Revisit only the affected decisions and keep finished work that remains valid. Show the revised plan and what changed, and refine again only if task boundaries changed. Then resume `implement` at step 4 with the revised execution steps and wait for approval. Repeat verification and review for whatever the change affects.
+
+If going back shows the change is no longer worth making, stop. Report the edits already made and ask what to do with them. Never discard them yourself.
+
 ## Process
 
 ### Decide whether to proceed
@@ -35,7 +45,7 @@ Reuse settled requirements and execution steps. If the goal, scope or success cr
 
 Pass the selected scope and any existing plan to `implement` and follow it through step 4. Present the requirements and acceptance criteria alongside the execution steps. Include the target branch, base, verification, review fixes and publication in the plan. Use existing project docs. Create specs or tickets only when requested or required by the repo.
 
-Wait for execution approval even if the requirements are settled. This is the only routine approval. If the scope or approach changes materially, explain why and get the revised plan approved.
+Wait for execution approval even if the requirements are settled. This is the only routine approval. If the approach changes materially, explain why and get the revised execution plan approved. If a requirement, the scope or a success criterion changes, move back as described in [Stages](#stages).
 
 ### 2. Implement and prove the result
 
@@ -48,7 +58,7 @@ For each agreed outcome, record what you ran, what you expected and what you obs
 1. Inspect the index before staging. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
 2. Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Stop on an empty diff or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
 3. Give a fresh subagent the file, repo path, approved goal and acceptance criteria. Pass along relevant user and project skill names, locations and invocation limits from implementation. Have it read `review-changes` and run it read-only with `diff=<file> dir=<repo> intent=<goal and criteria>`. If delegation is unavailable, do the same review yourself and disclose the fallback.
-4. Check findings against the code. Record reasons for dismissals. For each confirmed issue, look for the same root cause elsewhere in the change and fix every instance together. Stay within the approved plan. Repeat affected verification, restage the fixes and repeat steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
+4. Check findings against the code. Record reasons for dismissals. For each confirmed issue, look for the same root cause elsewhere in the change and fix every instance together. Stay within the approved plan. If a finding shows the plan itself is wrong, move back as described in [Stages](#stages). Repeat affected verification, restage the fixes and repeat steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
 
 ### 4. Publish and report
 
