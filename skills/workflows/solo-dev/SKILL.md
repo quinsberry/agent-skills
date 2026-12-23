@@ -46,7 +46,7 @@ For each agreed outcome, record what you ran, what you expected and what you obs
 1. Compare the working tree with its starting state. For initially clean tracked paths use `git diff --binary HEAD -- <paths>`. Include new files with `git diff --binary --no-index -- /dev/null <path>` (exit 1 means different). Include deletions. For pre-existing edits compare against the captured contents with repo-relative paths. Stop if task edits cannot be separated safely.
 2. Save the complete task diff outside the repo. Stop on an empty diff. Keep HEAD and the diff for comparison after review. Never stage files for review.
 3. Give a fresh subagent the file, repo path, approved goal and acceptance criteria. Pass along relevant user and project skill names, locations and invocation limits from implementation. Have it read `review-changes` and run it read-only with `diff=<file> dir=<repo> intent=<goal and criteria>`. If delegation is unavailable, do the same review yourself and disclose the fallback.
-4. Check findings against the code. Record reasons for dismissals. Fix confirmed issues within the approved plan, repeat affected verification, and repeat steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
+4. Check findings against the code. Record reasons for dismissals. For each confirmed issue, look for the same root cause elsewhere in the change and fix every instance together. Stay within the approved plan. Repeat affected verification, then steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
 
 ### 4. Finish
 
@@ -59,3 +59,5 @@ By default, stop with edits unstaged and new files untracked. For an explicitly 
 3. Fetch the approved remote's `main`. Confirm you are still on `main` and the new reviewed commit is the only commit above that remote tip, with no divergence. Run `git push <remote> HEAD:refs/heads/main`. Never force-push. On failure report what remains local and how to resume.
 
 Report the change, evidence per outcome, checks, review method, limitations and actual Git state. Never open a PR.
+
+If the user asks for more changes to this work, their request approves that edit. Get a revised plan approved only if the scope or approach changes materially. Verify each edit. Before calling the work done again or publishing it, repeat step 3 for everything changed since the last review. Several follow-ups can share one review.

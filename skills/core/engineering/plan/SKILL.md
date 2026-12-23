@@ -22,7 +22,7 @@ Reuse these internal guidelines if already in context. Otherwise read each direc
 
 ## Workflow handoff
 
-For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. Revisit the need for the change only if new evidence calls it into question.
+For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. A choice is settled only if the user made it or accepted it knowing what it involves. Treat parts of the design that an agent introduced and the user never weighed as open, and check them like any other proposal. Revisit the need for the change only if new evidence calls it into question.
 
 A workflow combining requirements and execution approval can use steps 1–4 only. Return the goal, decisions, constraints and success criteria to the caller for confirmation alongside its execution steps. Skip the separate confirmation and record in this case. If the user cancels or asks for a draft, stop the workflow. Standalone runs always follow the full process.
 
@@ -30,7 +30,7 @@ A workflow combining requirements and execution approval can use steps 1–4 onl
 
 1. Load the guidelines as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
 2. Start from the user's latest instructions, earlier decisions and supplied materials. Follow `select-relevant-skills` before researching trade-offs or asking about constraints. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
-3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome or the user wants to settle them.
+3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. For something people install, store or upgrade, also cover how it's updated and removed, what happens to existing copies and what happens when someone bypasses it. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome or the user wants to settle them.
 4. Track each accepted choice, its rationale and what depends on it. A recommendation or an unanswered question stays open. When an answer changes, discard superseded conclusions and revisit only affected choices.
 5. Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Resolve corrections through `grill` and confirm the revised summary. If the user already confirmed that summary, go straight to the record.
 

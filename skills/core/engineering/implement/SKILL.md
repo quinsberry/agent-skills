@@ -33,7 +33,7 @@ Load the guidelines in [Needs](#needs). Follow `think-first` in every step below
 
 ### 2. Resolve execution blockers
 
-Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. Choose routine implementation details using project conventions.
+Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. For routine details, open the closest existing example in the project and follow its language, layout and tooling. Check what the installed tool versions already provide instead of relying on memory.
 
 Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, suggest `/plan` (Claude Code) or `$plan` (Codex) and wait for direction.
 
@@ -50,10 +50,13 @@ Show the execution plan in this shape:
 ```
 Goal: <one sentence>
 Assumptions: <only the ones that matter, or "none">
+Adds: <each new dependency, config file, stored state or hand-maintained file> instead of <what you checked>, because <what fails without it>, or "none"
 
 1. <step> (files: <paths>) → verify: <check>
 2. <step> (files: <paths>) → verify: <check>
 ```
+
+Before listing anything under `Adds`, check whether the project, its tools or its data already cover the need, or whether it can be derived or generated. Judge this for the environment where the code runs. If you could do without it at some cost, name the cost so the user can choose. For new code or packages, name the existing file whose language and layout you follow.
 
 Every step has a `verify` check that proves it worked. Confirming the requirements alone does not authorize changes. Then ask for approval and **wait**. Always, even for a one-line task.
 
@@ -61,7 +64,7 @@ If the user asks for changes, revise and show the full plan again. Don't start u
 
 ### 5. Do the work
 
-Follow the approved plan and `think-first`. If you find that the plan has to change in a real way (a new step, a different approach, a file outside the plan), stop, say why, and get approval for the change. Small details inside a step don't need it.
+Follow the approved plan and `think-first`. If you find that the plan has to change in a real way (a new step, a different approach, a file outside the plan, something new that belongs under `Adds`), stop, say why, and get approval for the change. Small details inside a step don't need it.
 
 ### 6. Verify
 
