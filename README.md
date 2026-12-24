@@ -1,4 +1,4 @@
-<h1>
+<h1 align="center">
   <img alt="Agent skills" src="assets/agent-skills-logo-any.svg" width="320">
 </h1>
 
