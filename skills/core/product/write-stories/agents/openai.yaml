@@ -1,0 +1,6 @@
+interface:
+  display_name: "Write Stories"
+  short_description: "Split a goal into user stories and draft the tickets"
+  default_prompt: "Use $write-stories to split this goal into user stories and write a draft ticket for each one."
+policy:
+  allow_implicit_invocation: false

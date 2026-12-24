@@ -30,7 +30,7 @@ type DiagramConfig = { stages: Stage[]; workflows: Workflow[] };
 const root = path.resolve(import.meta.dir, '../../..');
 const output = path.join(root, 'assets/workflows');
 const { stages, workflows } = YAML.parse(
-  fs.readFileSync(path.join(import.meta.dir, 'development-workflows.yaml'), 'utf8'),
+  fs.readFileSync(path.join(import.meta.dir, 'workflows.yaml'), 'utf8'),
 ) as DiagramConfig;
 
 const stageById = new Map(stages.map((stage) => [stage.id, stage] as [string, Stage]));

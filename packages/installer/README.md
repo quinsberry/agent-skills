@@ -8,6 +8,7 @@ Install and manage packs from [quinsberry/agent-skills](https://github.com/quins
 npx @quinsberry/agent-skills              # Open the menu
 npx @quinsberry/agent-skills add solo     # Solo development
 npx @quinsberry/agent-skills add team     # Team development
+npx @quinsberry/agent-skills add product  # Product Owner
 npx @quinsberry/agent-skills add all      # All currently offered packs
 npx @quinsberry/agent-skills list
 npx @quinsberry/agent-skills update

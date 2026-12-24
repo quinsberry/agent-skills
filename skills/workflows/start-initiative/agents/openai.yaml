@@ -1,0 +1,6 @@
+interface:
+  display_name: "Start Initiative"
+  short_description: "Only on explicit requests naming start-initiative"
+  default_prompt: "Use $start-initiative. Help me decide whether this idea or request is worth pursuing. If it is, agree on the goal, write the epic and stories and publish them once I approve."
+policy:
+  allow_implicit_invocation: true

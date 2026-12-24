@@ -43,7 +43,7 @@ Scripts and utilities for developing this repo go in `packages/utils/src/`, a pr
 
 ### Workflow diagrams
 
-Each workflow in `packages/utils/src/development-workflows.yaml` gets its own diagram. Update that file when a diagrammed workflow's stages, skills, approval point or outcome change. Stage names and order must match the workflow's `SKILL.md`. Show every skill under its `## Needs`, including internal ones, but not the skills those use in turn. Put skills that run only when needed under `optional`. The diagram shows the default run, so list skills used only on request under `omitted`.
+Each workflow in `packages/utils/src/workflows.yaml` gets its own diagram. Update that file when a diagrammed workflow's stages, skills, approval point or outcome change. Stage names and order must match the workflow's `SKILL.md`. Show every skill under its `## Needs`, including internal ones, but not the skills those use in turn. Put skills that run only when needed under `optional`. The diagram shows the default run, so list skills used only on request under `omitted`.
 
 After installing the `packages/utils` dependencies, run `packages/utils/src/generate-workflow-diagrams.ts` and `packages/utils/src/generate-workflow-diagrams.ts --check` from the repo root. Remove obsolete SVGs and update the diagrams' alt text and captions in `README.md` when needed. Include the generated SVGs in the change.
 

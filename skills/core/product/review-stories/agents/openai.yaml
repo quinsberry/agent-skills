@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Stories"
+  short_description: "Check that stories are clear, testable and ready to start"
+  default_prompt: "Use $review-stories to check whether these tickets are ready for a team to start on."
+policy:
+  allow_implicit_invocation: false

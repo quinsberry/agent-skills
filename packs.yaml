@@ -7,3 +7,7 @@ packs:
     name: Team development
     description: Develop on a branch, open pull requests and handle reviews.
     skills: [team-dev, commit-changes, review-pr, address-pr-comments]
+  - id: product
+    name: Product Owner
+    description: Turn ideas and stakeholder requests into epics and stories.
+    skills: [start-initiative]

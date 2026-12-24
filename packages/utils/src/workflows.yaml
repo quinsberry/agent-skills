@@ -28,6 +28,29 @@ stages:
     label: Pull request
     note: Push the branch and open a PR
     skills: [create-pr]
+  - id: discovery
+    label: Discovery
+    note: Find the real problem
+    skills: [ticket-tracker]
+    optional: [explore]
+  - id: definition
+    label: Definition
+    note: Agree on goal and scope
+    approval: Definition
+    skills: [plan]
+  - id: stories
+    label: Stories
+    note: Split the goal and draft tickets
+    skills: [write-stories]
+  - id: ticket-review
+    label: Review
+    note: Fresh review, then fixes
+    approval: Tickets
+    skills: [review-stories, approve-tickets]
+  - id: publish
+    label: Publish
+    note: Create the approved tickets
+    skills: [ticket-tracker]
   - id: summary
     label: Summary
 
@@ -41,3 +64,7 @@ workflows:
     summary: One change on a new branch, delivered as a PR
     stages: [exploration, planning, implementation, review, commit, pull-request, summary]
     outcome: PR open and ready for review
+  - skill: start-initiative
+    summary: From an idea or a request to approved tickets
+    stages: [discovery, definition, stories, ticket-review, publish, summary]
+    outcome: Epic and stories ready for the team
