@@ -149,11 +149,11 @@ Read the skill dependencies from left to right. Workflows can use both core and 
 
 ![Skill dependency graph](skill-graph.svg)
 
-Regenerate the graph with Python 3.9+ and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
+Regenerate the graph with [Bun](https://bun.sh/) and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
 
 ```bash
-scripts/skill-graph.py > skill-graph.svg
-scripts/skill-graph.py address-pr-comments > /tmp/address-pr-comments.svg
+scripts/skill-graph.ts > skill-graph.svg
+scripts/skill-graph.ts address-pr-comments > /tmp/address-pr-comments.svg
 ```
 
 Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
