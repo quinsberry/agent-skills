@@ -45,9 +45,18 @@ When a workflow returns here because a decision no longer holds, reopen only tha
 2. Start from the user's latest instructions, earlier decisions and supplied materials. Follow `select-relevant-skills` before researching trade-offs or asking about constraints. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
 3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. For something people install, store or upgrade, also cover how it's updated and removed, what happens to existing copies and what happens when someone bypasses it. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome.
 4. Track each accepted choice, its rationale and what depends on it. A recommendation or an unanswered question stays open. When an answer changes, discard superseded conclusions and revisit only affected choices.
-5. Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Resolve corrections through `grill` and confirm the revised summary. If the user already confirmed that summary, go straight to the record.
+5. Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Handle any other reply as described in [Changes to the plan](#changes-to-the-plan). If the user already confirmed that summary, go straight to the record.
 
 If the user asks to wrap up early, skip further questions and return a **Draft**. List unresolved choices and missing evidence under **Open questions**, including what each blocks. If confirmation is pending, say so. If the user cancels, stop.
+
+### Changes to the plan
+
+Apply this while the summary awaits confirmation, and again if the user returns to the plan after the record:
+
+- **Question**: answer it. A question changes no decision and never counts as confirmation. If confirmation is still pending, ask for it again.
+- **Correction, addition or new idea that belongs in this stage**: add it to `grill`'s design tree and run its rounds on that part and the decisions it affects. Check for blind spots and conflicts with settled choices, even if the user has already decided to include it. Leave everything else settled. Skip the questions if no open choice could change the outcome. Then show the revised summary, say what changed and wait for confirmation. If the record was already returned, return an updated one.
+
+Save ideas that belong to a later stage as `stage-boundaries` describes.
 
 ## Record
 
