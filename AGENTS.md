@@ -36,11 +36,15 @@ To choose between `internal` and `core`, ask: is there a real chance the user st
 - When renaming, moving or deleting a skill, update affected references, including paths in skill instructions and entry names in `packs.yaml`. Keep actual pack names and skill counts out of installer code and tests.
 - After adding, moving, renaming or deleting skills, changing `## Needs` or editing `packs.yaml`, run `bun run check` in `packages/installer` with Bun 1.5 or later. Run `bun install` there first if needed. See [the installer README](packages/installer/README.md) for development and release instructions.
 
+### Repo scripts
+
+Scripts and utilities for developing this repo go in `packages/utils/src/`, a private package that is never published. Run `bun install` in `packages/utils` first if needed. After changing a script there, run `bun run check` in that folder.
+
 ### Workflow diagrams
 
-Each workflow in `scripts/development-workflows.yaml` gets its own diagram. Update that file when a diagrammed workflow's stages, skills, approval point or outcome change. Stage names and order must match the workflow's `SKILL.md`. Show every skill under its `## Needs`, including internal ones, but not the skills those use in turn. Put skills that run only when needed under `optional`. The diagram shows the default run, so list skills used only on request under `omitted`.
+Each workflow in `packages/utils/src/development-workflows.yaml` gets its own diagram. Update that file when a diagrammed workflow's stages, skills, approval point or outcome change. Stage names and order must match the workflow's `SKILL.md`. Show every skill under its `## Needs`, including internal ones, but not the skills those use in turn. Put skills that run only when needed under `optional`. The diagram shows the default run, so list skills used only on request under `omitted`.
 
-With Bun installed, run `scripts/generate-workflow-diagrams.ts` and `scripts/generate-workflow-diagrams.ts --check`. Remove obsolete SVGs and update the diagrams' alt text and captions in `README.md` when needed. Include the generated SVGs in the change.
+After installing the `packages/utils` dependencies, run `packages/utils/src/generate-workflow-diagrams.ts` and `packages/utils/src/generate-workflow-diagrams.ts --check` from the repo root. Remove obsolete SVGs and update the diagrams' alt text and captions in `README.md` when needed. Include the generated SVGs in the change.
 
 ### `internal`
 

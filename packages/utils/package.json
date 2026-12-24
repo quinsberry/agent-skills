@@ -1,0 +1,19 @@
+{
+  "name": "@quinsberry/agent-skills-utils",
+  "private": true,
+  "description": "Scripts for developing this repo.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "bun run --check verify",
+    "verify": "bun lint --max-warnings=0 src && bun fmt --check --single-quote --print-width=105 src"
+  },
+  "devDependencies": {
+    "@types/bun": "^1",
+    "@types/opentype.js": "^1.3.10",
+    "@types/wawoff2": "^1.0.2",
+    "opentype.js": "1.3.4",
+    "roughjs": "4.6.6",
+    "wawoff2": "2.0.1"
+  }
+}

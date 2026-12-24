@@ -149,11 +149,11 @@ Read the skill dependencies from left to right. Workflows can use both core and 
 
 ![Skill dependency graph](skill-graph.svg)
 
-Regenerate the graph with [Bun](https://bun.sh/) and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs.
+Regenerate the graph with [Bun](https://bun.sh/) and [Graphviz](https://graphviz.org/), or focus on one skill and everything it needs. Run these commands from the repo root.
 
 ```bash
-scripts/skill-graph.ts > skill-graph.svg
-scripts/skill-graph.ts address-pr-comments > /tmp/address-pr-comments.svg
+packages/utils/src/skill-graph.ts > skill-graph.svg
+packages/utils/src/skill-graph.ts address-pr-comments > /tmp/address-pr-comments.svg
 ```
 
 Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
@@ -162,19 +162,18 @@ Use `--dot` to print the graph source without Graphviz. The script treats each b
 
 ## Regenerate workflow diagrams
 
-Each workflow in [development-workflows.yaml](scripts/development-workflows.yaml) gets its own diagram, `assets/workflows/<workflow>.svg`. Edit that file to change stages, notes, skills, approvals or outcomes. A stage's `approval` text appears above a marker on the line to the next stage. Diagrams show the default run. If a workflow uses a skill only on request, list it under `omitted`.
+Each workflow in [development-workflows.yaml](packages/utils/src/development-workflows.yaml) gets its own diagram, `assets/workflows/<workflow>.svg`. Edit that file to change stages, notes, skills, approvals or outcomes. A stage's `approval` text appears above a marker on the line to the next stage. Diagrams show the default run. If a workflow uses a skill only on request, list it under `omitted`.
 
 To add a workflow, add an entry there with its stages in order. All diagrams share the same styling, and each skill's color comes from its layer folder. The workflow's `SKILL.md` must list its stages in the same `**Stage names and numbers** are fixed:` line that `solo-dev` uses.
 
-Run these commands from the repo root with [Bun](https://bun.sh/). Bun downloads and caches the dependencies on first use.
+Run these commands from the repo root with [Bun](https://bun.sh/) 1.5 or later. Install the dependencies once, and again when they change.
 
 ```bash
-scripts/generate-workflow-diagrams.ts
-scripts/generate-workflow-diagrams.ts --check
+bun install --cwd packages/utils
+packages/utils/src/generate-workflow-diagrams.ts
+packages/utils/src/generate-workflow-diagrams.ts --check
 ```
 
 The check runs locally without writing files. It flags stages that differ from the workflow's `SKILL.md`, unknown skills or ones that differ from its `## Needs` and missing, outdated or obsolete SVGs.
 
-## License
-
-[MIT](LICENSE). The diagram fonts in `scripts/fonts/` have their own licenses: [Excalifont](scripts/fonts/Excalifont-LICENSE.txt) (OFL 1.1) and [Comic Shanns](scripts/fonts/ComicShanns-LICENSE.txt) (MIT).
+Scripts for developing this repo live in [`packages/utils`](packages/utils), a private package that is never published. After changing one, run `bun run check` there to check types, lint and formatting.
