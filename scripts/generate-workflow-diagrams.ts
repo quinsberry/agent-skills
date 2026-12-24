@@ -14,14 +14,18 @@ const { decompress } = require('wawoff2@2.0.1');
 type Stage = {
   id: string;
   label: string;
+  note?: string; // What happens in the stage. The last stage shows the workflow's outcome instead.
   skills?: string[];
+  optional?: string[]; // Skills that run only when needed.
 };
 
 type Workflow = {
   skill: string;
-  coverage: { from: string; to: string };
+  summary: string;
+  stages: string[];
   approval: string; // The user approves the plan after this stage.
-  outcome: string[]; // Lines shown where the workflow stops.
+  outcome: string;
+  omitted?: string[]; // Needed skills left out because the default run skips them.
 };
 
 type DiagramConfig = { stages: Stage[]; workflows: Workflow[] };
@@ -32,52 +36,59 @@ const { stages, workflows } = YAML.parse(
   fs.readFileSync(path.join(__dirname, 'development-workflows.yaml'), 'utf8')
 ) as DiagramConfig;
 
+const stageById = new Map(stages.map(stage => [stage.id, stage] as [string, Stage]));
+// Skills can sit in domain folders inside their layer, so find them all instead of guessing paths.
+const skillFiles = new Map<string, { layer: string; file: string }>();
+for (const file of fs.readdirSync(path.join(root, 'skills'), { recursive: true, encoding: 'utf8' })) {
+  if (path.basename(file) !== 'SKILL.md') continue;
+  skillFiles.set(path.basename(path.dirname(file)), { layer: file.split(path.sep)[0], file: path.join(root, 'skills', file) });
+}
+const isInternal = (name: string) => skillFiles.get(name)?.layer === 'internal';
+const skillsIn = ({ optional = [], skills = [] }: Stage) => [...optional, ...skills];
+
 function validate() {
-  const available = new Map<string, string>();
-  for (const file of fs.readdirSync(path.join(root, 'skills'), { recursive: true, encoding: 'utf8' })) {
-    if (path.basename(file) !== 'SKILL.md') continue;
-    const [layer, domain] = file.split(path.sep);
-    const name = path.basename(path.dirname(file));
-    if (available.has(name)) throw Error(`Duplicate skill: ${name}`);
-    if (layer === 'core' && domain !== 'engineering') continue;
-    available.set(name, layer);
+  if (!stages.length || stageById.size !== stages.length) throw Error('Expected unique stage IDs');
+  const used = new Set(workflows.flatMap(workflow => workflow.stages));
+  for (const { id, label } of stages) {
+    if (!id || !label || !used.has(id)) throw Error(`Invalid or unused stage: ${id}`);
   }
+  if (new Set(workflows.map(workflow => workflow.skill)).size !== workflows.length) throw Error('Duplicate workflow');
 
-  const mapped = new Set<string>();
-  function include(name: string) {
-    if (!available.has(name)) throw Error(`Unknown engineering skill: ${name}`);
-    if (available.get(name) === 'internal') throw Error(`Internal skill: ${name}`);
-    mapped.add(name);
-  }
+  for (const { skill, summary, stages: ids, approval, outcome, omitted = [] } of workflows) {
+    const found = skillFiles.get(skill);
+    if (found?.layer !== 'workflows') throw Error(`Unknown workflow: ${skill}`);
+    if (!summary || !outcome) throw Error(`Missing summary or outcome: ${skill}`);
+    const source = fs.readFileSync(found.file, 'utf8');
 
-  const ids = stages.map(stage => stage.id);
-  if (!ids.length || new Set(ids).size !== ids.length) throw Error('Expected unique stage IDs');
-  for (const { id, label, skills = [] } of stages) {
-    if (!id || !label || !Array.isArray(skills)) throw Error(`Invalid stage: ${id}`);
-    skills.forEach(include);
-  }
-
-  const tracks = new Set<string>();
-  for (const { skill, coverage, approval, outcome } of workflows) {
-    include(skill);
-    if (tracks.has(skill) || available.get(skill) !== 'workflows') {
-      throw Error(`Invalid or duplicate workflow: ${skill}`);
-    }
-    tracks.add(skill);
-    const start = ids.indexOf(coverage?.from), end = ids.indexOf(coverage?.to);
-    if (start < 0 || end < start) throw Error(`Invalid coverage: ${skill}`);
+    // Stage names and numbers must match the lines the workflow shows while it runs.
+    const announced = source.match(/^- \*\*Stage names and numbers\*\* are fixed: ([^.]+)\./m)?.[1];
+    const drawn = ids.map((id, i) => {
+      const stage = stageById.get(id);
+      if (!stage) throw Error(`Unknown stage in ${skill}: ${id}`);
+      if (i < ids.length - 1 && !stage.note) throw Error(`Missing note: ${id}`);
+      return `${stage.label} ${i + 1}/${ids.length}`;
+    }).join(', ');
+    if (announced !== drawn) throw Error(`Stages of ${skill} differ from its SKILL.md: ${drawn}`);
     const gate = ids.indexOf(approval);
-    if (gate < start || gate >= end) throw Error(`Invalid approval stage: ${skill}`);
-    if (!Array.isArray(outcome) || outcome.length < 1 || outcome.length > 2) {
-      throw Error(`Expected one or two outcome lines: ${skill}`);
-    }
+    if (gate < 0 || gate === ids.length - 1) throw Error(`Invalid approval stage: ${skill}`);
+
+    // Every skill the workflow reads directly appears in a stage or is omitted on purpose, and nothing else does.
+    const section = source.split(/^## Needs[ \t]*$/m)[1]?.split(/^##? /m)[0] ?? '';
+    const needs = Array.from(new Set(Array.from(section.matchAll(/`([a-z0-9-]+)`/g), match => match[1])));
+    const drawnSkills = ids.flatMap(id => skillsIn(stageById.get(id)!));
+    const both = omitted.filter(name => drawnSkills.includes(name));
+    if (both.length) throw Error(`Skills of ${skill} both omitted and in a stage: ${both.join(', ')}`);
+    const listed = new Set([...omitted, ...drawnSkills]);
+    const unknown = Array.from(listed).filter(name => !['core', 'internal'].includes(skillFiles.get(name)?.layer ?? ''));
+    if (unknown.length) throw Error(`Not core or internal skills in ${skill}: ${unknown.join(', ')}`);
+    const wrong = [...needs.filter(name => !listed.has(name)), ...Array.from(listed).filter(name => !needs.includes(name))];
+    if (wrong.length) throw Error(`Skills in the stages of ${skill} differ from its Needs: ${wrong.join(', ')}`);
   }
-  const missing = Array.from(available.keys()).filter(name => available.get(name) !== 'internal' && !mapped.has(name));
-  if (missing.length) throw Error(`Unmapped skills: ${missing.join(', ')}`);
 }
 
-const background = '#0d1117', ink = '#e6edf3', muted = '#9aa4b2', rule = '#262d36';
-const green = '#69db7c', orange = '#ffb066', trackColors = ['#79b8ff', '#c0a5ff'];
+const background = '#0d1117', ink = '#e6edf3', muted = '#9aa4b2';
+// One color per skill layer, so a workflow never looks like a core skill.
+const workflowColor = '#79b8ff', coreColor = '#69db7c', internalColor = '#9aa4b2', approvalColor = '#ffb066';
 
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
@@ -86,37 +97,56 @@ async function loadFont(name: string): Promise<Font> {
   return opentype.parse(new Uint8Array(data).buffer);
 }
 
-function render(hand: Font, mono: Font) {
-  const margin = 30, skillGap = 18, approvalText = 'You approve the plan here';
-  const ids = stages.map(stage => stage.id);
-  const tracks = workflows.map((workflow, i) => ({
-    ...workflow,
-    start: ids.indexOf(workflow.coverage.from),
-    end: ids.indexOf(workflow.coverage.to),
-    gate: ids.indexOf(workflow.approval),
-    color: trackColors[i % trackColors.length],
-  }));
+function render(workflow: Workflow, hand: Font, mono: Font) {
+  const margin = 30, trackY = 138, chipHeight = 30, chipGap = 10, columnGap = 22;
+  const title = '/' + workflow.skill, approvalText = 'You approve the plan';
+  const steps = workflow.stages.map(id => stageById.get(id)!);
+  const gate = workflow.stages.indexOf(workflow.approval), end = steps.length - 1;
+  const chipWidth = (name: string) => mono.getAdvanceWidth(name, 16) + 20;
+  function wrap(value: string) {
+    const lines = [''];
+    for (const word of value.split(' ')) {
+      const next = `${lines[lines.length - 1]} ${word}`.trim();
+      if (lines[lines.length - 1] && hand.getAdvanceWidth(next, 17) > 142) lines.push(word);
+      else lines[lines.length - 1] = next;
+    }
+    return lines;
+  }
+  const notes = steps.map((stage, i) => wrap(i === end ? workflow.outcome : stage.note!));
 
-  // Size columns to their text so new stages, skills and workflows still fit.
-  const widest = (font: Font, size: number, texts: string[]) =>
-    Math.max(0, ...texts.map(text => font.getAdvanceWidth(text, size)));
-  const trackWidth = 16 + Math.max(
-    widest(mono, 20, tracks.map(track => '/' + track.skill)),
-    widest(hand, 16, tracks.flatMap(track => track.outcome)),
-  );
-  const tracksLeft = margin + widest(hand, 22, stages.map(stage => stage.label)) + 40;
-  const trackX = (i: number) => tracksLeft + trackWidth * (i + 0.5);
-  const skillsX = Math.round(tracksLeft + trackWidth * tracks.length + 30);
-  const skillWidths = stages.map(({ skills = [] }) =>
-    skills.reduce((sum, name) => sum + mono.getAdvanceWidth(name, 17) + skillGap, -skillGap));
-  const width = Math.ceil(skillsX + margin + Math.max(...skillWidths, hand.getAdvanceWidth(approvalText, 17)));
+  // Size each column to its text. Nodes sit at the left edge of their column.
+  const columns = steps.map((stage, i) => Math.max(
+    hand.getAdvanceWidth(stage.label, 23),
+    ...notes[i].map(value => hand.getAdvanceWidth(value, 17)),
+    ...skillsIn(stage).map(chipWidth),
+  ));
+  const lefts: number[] = [];
+  steps.forEach((_, i) => lefts.push(i ? lefts[i - 1] + columns[i - 1] + columnGap : margin));
+  const chipsY = trackY + 76 + 21 * Math.max(0, ...notes.filter((_, i) => skillsIn(steps[i]).length).map(lines => lines.length));
+  const height = chipsY + Math.max(...steps.map(stage => skillsIn(stage).length)) * (chipHeight + chipGap) + 58;
+  const titleWidth = mono.getAdvanceWidth(title, 22) + 28, summaryX = margin + titleWidth + 18;
 
-  const gates = new Set(tracks.map(track => track.gate));
-  const rows: number[] = [];
-  stages.forEach((_, i) => rows.push(i ? rows[i - 1] + (gates.has(i - 1) ? 78 : 50) : 122));
-  const between = (i: number) => (rows[i] + rows[i + 1]) / 2;
-  const endsLast = tracks.some(track => track.end === stages.length - 1);
-  const height = rows[rows.length - 1] + (endsLast ? 80 : 40);
+  // Explain only the kinds of skills this diagram shows.
+  const skillKinds = [
+    { label: 'Core skill', internal: false, optional: false },
+    { label: 'Core skill, only if needed', internal: false, optional: true },
+    { label: 'Internal skill, not run by hand', internal: true, optional: false },
+    { label: 'Internal skill, only if needed', internal: true, optional: true },
+  ].filter(({ internal, optional }) => steps.some(stage =>
+    ((optional ? stage.optional : stage.skills) ?? []).some(name => isInternal(name) === internal)));
+  const legend: [string, (x: number, y: number) => void][] = [
+    ['Workflow', (x, y) => box(x, y - 8, 24, 16, workflowColor, 'filled')],
+    ...skillKinds.map(({ label, internal, optional }): [string, (x: number, y: number) => void] => [
+      label, (x, y) => box(x, y - 8, 24, 16, internal ? internalColor : coreColor, optional ? 'dashed' : 'outlined'),
+    ]),
+    ['Your approval', (x, y) => diamond(x + 12, y, 9)],
+  ];
+  const legendGap = 24, legendWidth = (label: string) => 34 + hand.getAdvanceWidth(label, 16);
+  const width = Math.ceil(margin + Math.max(
+    lefts[end] + columns[end],
+    summaryX + hand.getAdvanceWidth(workflow.summary, 19),
+    legend.reduce((x, [label]) => x + legendWidth(label) + legendGap, margin - legendGap),
+  ));
 
   const glyphs = new Map<string, string>();
   const body: string[] = [];
@@ -127,14 +157,14 @@ function render(hand: Font, mono: Font) {
   function options(stroke: string, roughness = 1): DrawOptions {
     return { stroke, strokeWidth: 2.2, roughness, preserveVertices: true, seed: seed++ };
   }
-  function draw(shape: unknown) {
+  function draw(shape: unknown, dashed = false) {
     for (const p of generator.toPaths(shape)) {
       const d = p.d.replace(/\d+\.\d+/g, n => String(Number(Number(n).toFixed(2))));
-      body.push(`<path d="${d}" stroke="${p.stroke}" stroke-width="${p.strokeWidth}" stroke-linecap="round" fill="${p.fill ?? 'none'}"/>`);
+      body.push(`<path d="${d}" stroke="${p.stroke}" stroke-width="${p.strokeWidth}" stroke-linecap="round"${dashed ? ' stroke-dasharray="5 6"' : ''} fill="${p.fill ?? 'none'}"/>`);
     }
   }
-  function line(x: number, from: number, to: number, color: string) {
-    draw(generator.line(x, from, x, to, options(color)));
+  function line(x1: number, y1: number, x2: number, y2: number, color: string) {
+    draw(generator.line(x1, y1, x2, y2, options(color)));
   }
   // Outline text so the SVG works without installed fonts. Define each glyph once to keep the file small.
   function text(font: Font, value: string, x: number, y: number, size: number, color: string, centered = false) {
@@ -152,68 +182,69 @@ function render(hand: Font, mono: Font) {
     const scale = Number((size / font.unitsPerEm).toFixed(5));
     body.push(`<g aria-label="${escape(value)}" fill="${color}" transform="translate(${left.toFixed(1)} ${y}) scale(${scale})">${uses.join('')}</g>`);
   }
-  // Hide the row rule behind text that sits on it.
-  function clear(left: number, top: number, w: number, h: number) {
-    body.push(`<rect x="${left.toFixed(1)}" y="${top}" width="${w.toFixed(1)}" height="${h}" fill="${background}"/>`);
+  function box(x: number, y: number, w: number, h: number, color: string, style: 'filled' | 'outlined' | 'dashed') {
+    const r = 9, right = x + w, bottom = y + h;
+    draw(generator.path(
+      `M${x + r} ${y}L${right - r} ${y}Q${right} ${y} ${right} ${y + r}L${right} ${bottom - r}Q${right} ${bottom} ${right - r} ${bottom}`
+        + `L${x + r} ${bottom}Q${x} ${bottom} ${x} ${bottom - r}L${x} ${y + r}Q${x} ${y} ${x + r} ${y}`,
+      {
+        ...options(color, 0.5), strokeWidth: 1.8, disableMultiStroke: style === 'dashed',
+        ...(style === 'filled' ? { fill: color, fillStyle: 'solid' } : {}),
+      },
+    ), style === 'dashed');
+  }
+  function diamond(x: number, y: number, r: number) {
+    draw(generator.polygon(
+      [[x, y - r], [x + r, y], [x, y + r], [x - r, y]],
+      { ...options(approvalColor, 0.5), fill: approvalColor, fillStyle: 'solid' },
+    ));
   }
 
-  text(hand, 'Hand off the whole job', tracksLeft + trackWidth * tracks.length / 2, 34, 18, muted, true);
-  text(hand, 'Or run one step', skillsX, 34, 18, muted);
+  // The track hangs from the workflow's name: the workflow runs every stage along it.
+  box(margin, 26, titleWidth, 42, workflowColor, 'filled');
+  text(mono, title, margin + 14, 54, 22, background);
+  text(hand, workflow.summary, summaryX, 53, 19, muted);
+  line(margin + 17, 70, margin + 17, trackY - 17, workflowColor);
 
-  stages.forEach(({ label, skills = [] }, i) => {
-    if (i < stages.length - 1) {
-      body.push(`<path d="M${margin} ${between(i)}H${width - margin}" stroke="${rule}"/>`);
+  steps.forEach((stage, i) => {
+    const left = lefts[i], x = left + 17, last = i === end;
+    if (!last) {
+      const from = x + 17, to = lefts[i + 1];
+      if (gate === i) {
+        const middle = (from + to) / 2;
+        line(from, trackY, middle - 13, trackY, workflowColor);
+        line(middle + 13, trackY, to, trackY, workflowColor);
+        diamond(middle, trackY, 12);
+        // Center the label over the diamond, but keep it clear of the line down from the workflow's name.
+        const textX = Math.max(middle - hand.getAdvanceWidth(approvalText, 19) / 2, margin + 30);
+        text(hand, approvalText, textX, trackY - 28, 19, approvalColor);
+      } else line(from, trackY, to, trackY, workflowColor);
     }
-    text(hand, label, margin, rows[i] + 7, 22, skills.length ? ink : muted);
-    if (!skills.length) text(hand, 'Not covered', skillsX, rows[i] + 6, 17, muted);
-    let x = skillsX;
-    for (const name of skills) {
-      text(mono, name, x, rows[i] + 6, 17, green);
-      x += mono.getAdvanceWidth(name, 17) + skillGap;
-    }
-  });
-  gates.forEach(gate => {
-    clear(skillsX - 5, between(gate) - 13, hand.getAdvanceWidth(approvalText, 17) + 10, 26);
-    text(hand, approvalText, skillsX, between(gate) + 6, 17, orange);
-  });
+    draw(generator.ellipse(x, trackY, 34, 34, {
+      ...options(workflowColor, 0.6), curveFitting: 1, fill: last ? workflowColor : background, fillStyle: 'solid',
+    }));
+    text(hand, String(i + 1), x, trackY + 7, 19, last ? background : workflowColor, true);
+    text(hand, stage.label, left, trackY + 50, 23, ink);
+    notes[i].forEach((value, row) => text(hand, value, left, trackY + 75 + 21 * row, 17, last ? workflowColor : muted));
 
-  tracks.forEach(({ skill, start, end, gate, outcome, color }, i) => {
-    const x = trackX(i);
-    text(mono, '/' + skill, x, 70, 20, color, true);
-    rows.forEach((y, row) => {
-      // The outcome fills the row after the last stage.
-      if (row < start || row > end + 1) {
-        body.push(`<path d="M${(x - 6).toFixed(1)} ${y}h12" stroke="${muted}" stroke-width="2" stroke-linecap="round"/>`);
-      }
-      if (row < start || row > end) return;
-      const last = row === end;
-      if (!last) {
-        const from = y + 11, to = rows[row + 1] - (row + 1 === end ? 12 : 11);
-        if (row === gate) {
-          const middle = between(row);
-          line(x, from, middle - 10, color);
-          line(x, middle + 10, to, color);
-          draw(generator.polygon(
-            [[x, middle - 10], [x + 10, middle], [x, middle + 10], [x - 10, middle]],
-            { ...options(orange, 0.5), fill: orange, fillStyle: 'solid' },
-          ));
-        } else line(x, from, to, color);
-      }
-      const size = last ? 24 : 20;
-      draw(generator.ellipse(x, y, size, size, {
-        ...options(color, 0.6), curveFitting: 1, fill: last ? color : background, fillStyle: 'solid',
-      }));
-    });
-    outcome.forEach((value, row) => {
-      const y = rows[end] + 36 + 20 * row, w = hand.getAdvanceWidth(value, 16);
-      clear(x - w / 2 - 5, y - 16, w + 10, 22);
-      text(hand, value, x, y, 16, color, true);
+    skillsIn(stage).forEach((name, row) => {
+      const top = chipsY + row * (chipHeight + chipGap);
+      const color = isInternal(name) ? internalColor : coreColor;
+      box(left, top, chipWidth(name), chipHeight, color, stage.optional?.includes(name) ? 'dashed' : 'outlined');
+      text(mono, name, left + 10, top + 20, 16, color);
     });
   });
+
+  let legendX = margin;
+  for (const [label, mark] of legend) {
+    mark(legendX, height - 28);
+    text(hand, label, legendX + 34, height - 23, 16, muted);
+    legendX += legendWidth(label) + legendGap;
+  }
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">`,
-    `<title>Development stages covered by ${escape(workflows.map(workflow => workflow.skill).join(' and '))}</title>`,
+    `<title>${escape(`Stages of the ${workflow.skill} workflow and the skills it uses`)}</title>`,
     `<defs>${Array.from(glyphs.values()).join('\n')}</defs>`,
     `<rect width="100%" height="100%" fill="${background}"/>`,
     ...body,
@@ -228,15 +259,18 @@ async function main() {
   const hand = await loadFont('Excalifont-Regular.woff2');
   const mono = await loadFont('ComicShanns-Regular.woff2');
   if (!check) fs.mkdirSync(output, { recursive: true });
-  const file = 'development.svg';
-  const target = path.join(output, file);
-  const svg = render(hand, mono);
-  if (!check) fs.writeFileSync(target, svg);
-  else if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== svg) {
-    throw Error(`Missing or outdated ${file}. Run scripts/generate-workflow-diagrams.ts.`);
+  const files = new Set<string>();
+  for (const workflow of workflows) {
+    const file = `${workflow.skill}.svg`, target = path.join(output, file);
+    files.add(file);
+    const svg = render(workflow, hand, mono);
+    if (!check) fs.writeFileSync(target, svg);
+    else if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== svg) {
+      throw Error(`Missing or outdated ${file}. Run scripts/generate-workflow-diagrams.ts.`);
+    }
   }
   for (const name of fs.readdirSync(output)) {
-    if (name.endsWith('.svg') && name !== file) throw Error(`Remove obsolete diagram: ${name}`);
+    if (name.endsWith('.svg') && !files.has(name)) throw Error(`Remove obsolete diagram: ${name}`);
   }
 }
 
@@ -271,6 +305,7 @@ declare const require: {
     generator(): {
       line(x1: number, y1: number, x2: number, y2: number, options: DrawOptions): unknown;
       ellipse(x: number, y: number, width: number, height: number, options: DrawOptions): unknown;
+      path(d: string, options: DrawOptions): unknown;
       polygon(points: [number, number][], options: DrawOptions): unknown;
       toPaths(shape: unknown): { d: string; stroke: string; strokeWidth: number; fill?: string }[];
     };
@@ -292,6 +327,7 @@ type DrawOptions = {
   roughness: number;
   seed: number;
   preserveVertices: boolean;
+  disableMultiStroke?: boolean;
   curveFitting?: number;
   fill?: string;
   fillStyle?: string;

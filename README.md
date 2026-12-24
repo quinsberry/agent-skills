@@ -2,18 +2,25 @@
   <img alt="Agent skills" src="assets/agent-skills-logo-any.svg" width="320">
 </h1>
 
-The agent skills I use with Claude Code and Codex.
+The agent skills I use with Claude Code and Codex. Use a workflow for the whole job, or a single skill for one step.
 
-## Where skills fit into your workflow
+## `solo-dev`
 
-Use a workflow for the whole job, or a single skill for one step.
+Works on your current branch and leaves the edits unstaged for you to check.
 
-![Development stages and the skills for each. solo-dev covers Idea through Pre-commit review and stops with local edits, unstaged. team-dev covers Idea through Pull request and stops with an open PR. Both wait for you to approve the plan after Planning. Separate skills cover Code review. No skill covers CI, Merge, Release or Monitor.](assets/workflows/development.svg)
+![solo-dev in five stages. 1, Exploration: explore, only if needed. 2, Planning: plan and refine, only if needed, then implement. You approve the plan. 3, Implementation: implement. 4, Review: review-changes. 5, Summary: edits left unstaged for you to check.](assets/workflows/solo-dev.svg)
 
-- **`solo-dev`** works on your current branch and leaves the edits unstaged for you to check.
-- **`team-dev`** works on a feature branch and opens a PR that's ready for review.
+## `team-dev`
+
+Works on a feature branch and opens a PR that's ready for review.
+
+![team-dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan and refine, only if needed, then implement. You approve the plan. 3, Implementation: implement. 4, Review: review-changes. 5, Commit: generate-commit-text and the internal skill git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/team-dev.svg)
+
+## Start a workflow
 
 Start a workflow in plain text ("Use solo-dev to add dark mode") or by name (`/solo-dev` in Claude Code, `$solo-dev` in Codex). It runs the skills it needs for you. To run one of those yourself, such as `plan` or `implement`, call it by name: plain text won't start it.
+
+Other skills cover work outside these two, such as `commit-changes` for a quick commit, `review-pr` for reviewing a PR and `address-pr-comments` for answering review comments. See [all skills](#skills).
 
 ## Install
 
@@ -155,7 +162,9 @@ Use `--dot` to print the graph source without Graphviz. The script treats each b
 
 ## Regenerate workflow diagrams
 
-Edit [development-workflows.yaml](scripts/development-workflows.yaml) to change stage order, skill placement, workflow coverage, approval points or outcomes. All workflows share one diagram, `assets/workflows/development.svg`. Each track shows default coverage. The skill's `Needs` list also includes optional steps, so check the workflow instructions when setting its endpoints.
+Each workflow in [development-workflows.yaml](scripts/development-workflows.yaml) gets its own diagram, `assets/workflows/<workflow>.svg`. Edit that file to change stages, notes, skills, approval points or outcomes. Diagrams show the default run. If a workflow uses a skill only on request, list it under `omitted`.
+
+To add a workflow, add an entry there with its stages in order. All diagrams share the same styling, and each skill's color comes from its layer folder. The workflow's `SKILL.md` must list its stages in the same `**Stage names and numbers** are fixed:` line that `solo-dev` uses.
 
 Run these commands from the repo root with [Bun](https://bun.sh/). Bun downloads and caches the dependencies on first use.
 
@@ -164,7 +173,7 @@ scripts/generate-workflow-diagrams.ts
 scripts/generate-workflow-diagrams.ts --check
 ```
 
-The check runs locally without writing files. It flags unknown, internal or unmapped engineering skills, invalid coverage or approval stages and missing, outdated or obsolete SVGs.
+The check runs locally without writing files. It flags stages that differ from the workflow's `SKILL.md`, unknown skills or ones that differ from its `## Needs`, invalid approval stages and missing, outdated or obsolete SVGs.
 
 ## License
 

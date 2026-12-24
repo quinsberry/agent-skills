@@ -38,9 +38,9 @@ To choose between `internal` and `core`, ask: is there a real chance the user st
 
 ### Workflow diagrams
 
-When adding, renaming or removing an engineering skill or workflow, or changing its stage or default coverage, update `scripts/development-workflows.yaml`. Map every skill in `skills/core/engineering/` and `skills/workflows/` to a stage or workflow. Keep internal skills out. Check the workflow's stopping point in its instructions, since `Needs` includes optional steps.
+Each workflow in `scripts/development-workflows.yaml` gets its own diagram. Update that file when a diagrammed workflow's stages, skills, approval point or outcome change. Stage names and order must match the workflow's `SKILL.md`. Show every skill under its `## Needs`, including internal ones, but not the skills those use in turn. Put skills that run only when needed under `optional`. The diagram shows the default run, so list skills used only on request under `omitted`.
 
-With Bun installed, run `scripts/generate-workflow-diagrams.ts` and `scripts/generate-workflow-diagrams.ts --check`. Remove obsolete SVGs and update the diagram's alt text and captions in `README.md` when needed. Include the generated SVGs in the change.
+With Bun installed, run `scripts/generate-workflow-diagrams.ts` and `scripts/generate-workflow-diagrams.ts --check`. Remove obsolete SVGs and update the diagrams' alt text and captions in `README.md` when needed. Include the generated SVGs in the change.
 
 ### `internal`
 

@@ -1,47 +1,42 @@
+# `skills` always run in the stage. `optional` ones run only when needed.
 stages:
-  - id: idea
-    label: Idea
-    skills: [explore]
+  - id: exploration
+    label: Exploration
+    note: Decide if it's worth doing
+    optional: [explore]
   - id: planning
     label: Planning
-    skills: [plan, refine]
-  - id: development
-    label: Development
+    note: Agree on the scope and steps
     skills: [implement]
-  - id: testing
-    label: Testing
+    optional: [plan, refine]
+  - id: implementation
+    label: Implementation
+    note: Make the change and test it
     skills: [implement]
-  - id: pre-commit-review
-    label: Pre-commit review
+  - id: review
+    label: Review
+    note: Fresh review, then fixes
     skills: [review-changes]
   - id: commit
     label: Commit
-    skills: [commit-changes, generate-commit-text]
+    note: Commit the reviewed change
+    skills: [generate-commit-text, git-commit]
   - id: pull-request
     label: Pull request
+    note: Push the branch and open a PR
     skills: [create-pr]
-  - id: ci
-    label: CI
-  - id: code-review
-    label: Code review
-    skills: [review-pr, address-pr-comments]
-  - id: merge
-    label: Merge
-  - id: release
-    label: Release
-  - id: monitor
-    label: Monitor
+  - id: summary
+    label: Summary
 
 workflows:
   - skill: solo-dev
-    coverage:
-      from: idea
-      to: pre-commit-review
+    summary: One change on your current branch
+    stages: [exploration, planning, implementation, review, summary]
     approval: planning
-    outcome: [Stops with local, 'edits, unstaged']
+    outcome: Edits left unstaged for you to check
+    omitted: [generate-commit-text, git-commit] # Only when the user asks to commit and push.
   - skill: team-dev
-    coverage:
-      from: idea
-      to: pull-request
+    summary: One change on a new branch, delivered as a PR
+    stages: [exploration, planning, implementation, review, commit, pull-request, summary]
     approval: planning
-    outcome: [Stops with, an open PR]
+    outcome: PR open and ready for review
