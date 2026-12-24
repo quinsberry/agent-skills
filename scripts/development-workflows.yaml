@@ -1,4 +1,5 @@
 # `skills` always run in the stage. `optional` ones run only when needed.
+# `approval` says what the user approves during the stage.
 stages:
   - id: exploration
     label: Exploration
@@ -6,12 +7,14 @@ stages:
     optional: [explore]
   - id: planning
     label: Planning
-    note: Agree on the scope and steps
-    skills: [implement]
-    optional: [plan, refine]
+    note: Agree on what to build
+    approval: Scope plan
+    skills: [plan]
+    optional: [refine]
   - id: implementation
     label: Implementation
     note: Make the change and test it
+    approval: Implementation plan
     skills: [implement]
   - id: review
     label: Review
@@ -32,11 +35,9 @@ workflows:
   - skill: solo-dev
     summary: One change on your current branch
     stages: [exploration, planning, implementation, review, summary]
-    approval: planning
     outcome: Edits left unstaged for you to check
     omitted: [generate-commit-text, git-commit] # Only when the user asks to commit and push.
   - skill: team-dev
     summary: One change on a new branch, delivered as a PR
     stages: [exploration, planning, implementation, review, commit, pull-request, summary]
-    approval: planning
     outcome: PR open and ready for review

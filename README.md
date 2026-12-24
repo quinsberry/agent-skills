@@ -8,13 +8,13 @@ The agent skills I use with Claude Code and Codex. Use a workflow for the whole 
 
 Works on your current branch and leaves the edits unstaged for you to check.
 
-![solo-dev in five stages. 1, Exploration: explore, only if needed. 2, Planning: plan and refine, only if needed, then implement. You approve the plan. 3, Implementation: implement. 4, Review: review-changes. 5, Summary: edits left unstaged for you to check.](assets/workflows/solo-dev.svg)
+![solo-dev in five stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Summary: edits left unstaged for you to check.](assets/workflows/solo-dev.svg)
 
 ## `team-dev`
 
 Works on a feature branch and opens a PR that's ready for review.
 
-![team-dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan and refine, only if needed, then implement. You approve the plan. 3, Implementation: implement. 4, Review: review-changes. 5, Commit: generate-commit-text and the internal skill git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/team-dev.svg)
+![team-dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Commit: generate-commit-text and the internal skill git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/team-dev.svg)
 
 ## Start a workflow
 
@@ -99,7 +99,7 @@ Ask for either workflow by name, for example “Use solo-dev to add dark mode”
 
 “Use solo-dev. Do we need caching here?” starts with `explore`. Both workflows use it when the problem is unclear, you question the need for a change or you want to challenge an idea. They can stop before branch or publication checks if no change is needed, you only wanted an assessment or essential evidence is missing.
 
-“Use team-dev to add CSV export” skips exploration. Once you choose a direction, both workflows reuse settled answers, use `plan` for open requirements and `refine` when you need to choose one task from a larger change. Approve requirements and execution steps together before editing.
+“Use team-dev to add CSV export” skips exploration. Once you choose a direction, both workflows reuse settled answers, use `plan` to agree on the requirements and `refine` when you need to choose one task from a larger change. You approve twice before any edits: first the scope plan for what to build, then the implementation plan for how to build it.
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
 
@@ -162,7 +162,7 @@ Use `--dot` to print the graph source without Graphviz. The script treats each b
 
 ## Regenerate workflow diagrams
 
-Each workflow in [development-workflows.yaml](scripts/development-workflows.yaml) gets its own diagram, `assets/workflows/<workflow>.svg`. Edit that file to change stages, notes, skills, approval points or outcomes. Diagrams show the default run. If a workflow uses a skill only on request, list it under `omitted`.
+Each workflow in [development-workflows.yaml](scripts/development-workflows.yaml) gets its own diagram, `assets/workflows/<workflow>.svg`. Edit that file to change stages, notes, skills, approvals or outcomes. A stage's `approval` text appears above a marker on the line to the next stage. Diagrams show the default run. If a workflow uses a skill only on request, list it under `omitted`.
 
 To add a workflow, add an entry there with its stages in order. All diagrams share the same styling, and each skill's color comes from its layer folder. The workflow's `SKILL.md` must list its stages in the same `**Stage names and numbers** are fixed:` line that `solo-dev` uses.
 
@@ -173,7 +173,7 @@ scripts/generate-workflow-diagrams.ts
 scripts/generate-workflow-diagrams.ts --check
 ```
 
-The check runs locally without writing files. It flags stages that differ from the workflow's `SKILL.md`, unknown skills or ones that differ from its `## Needs`, invalid approval stages and missing, outdated or obsolete SVGs.
+The check runs locally without writing files. It flags stages that differ from the workflow's `SKILL.md`, unknown skills or ones that differ from its `## Needs` and missing, outdated or obsolete SVGs.
 
 ## License
 

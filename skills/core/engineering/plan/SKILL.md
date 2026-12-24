@@ -35,9 +35,9 @@ If the topic is itself a technical decision, that decision belongs here.
 
 For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. A choice is settled only if the user made it or accepted it knowing what it involves. Treat parts of the design that an agent introduced and the user never weighed as open, and check them like any other proposal.
 
-A workflow combining requirements and execution approval can use steps 1–4 only. Return the goal, decisions, constraints, success criteria and ideas saved for later to the caller for confirmation alongside its execution steps. Skip the separate confirmation and record in this case. If the user cancels or asks for a draft, stop the workflow. Standalone runs always follow the full process.
+Follow the full process, including the confirmation in step 5. Add the success criteria, constraints and any delivery terms the workflow supplies to the summary the user confirms. If no open choice could change the outcome, skip the questions and go straight to that summary. Mark any success criteria you inferred as proposed. Don't ask again about anything the user already confirmed. If only the delivery terms are new, confirm just those. Then return the record and any ideas saved for later to the workflow instead of showing the record. If the user cancels or asks for a draft, stop the workflow.
 
-When a workflow returns here because a decision no longer holds, reopen only that decision and the ones that depend on it. Return the revised plan with what changed, why and what it affects.
+When a workflow returns here because a decision no longer holds, reopen only that decision and the ones that depend on it. Confirm the revised plan with the user, then return it with what changed, why and what it affects.
 
 ## Process
 

@@ -15,6 +15,7 @@ type Stage = {
   id: string;
   label: string;
   note?: string; // What happens in the stage. The last stage shows the workflow's outcome instead.
+  approval?: string; // What the user approves during the stage. Drawn on the line to the next stage.
   skills?: string[];
   optional?: string[]; // Skills that run only when needed.
 };
@@ -23,7 +24,6 @@ type Workflow = {
   skill: string;
   summary: string;
   stages: string[];
-  approval: string; // The user approves the plan after this stage.
   outcome: string;
   omitted?: string[]; // Needed skills left out because the default run skips them.
 };
@@ -44,7 +44,7 @@ for (const file of fs.readdirSync(path.join(root, 'skills'), { recursive: true, 
   skillFiles.set(path.basename(path.dirname(file)), { layer: file.split(path.sep)[0], file: path.join(root, 'skills', file) });
 }
 const isInternal = (name: string) => skillFiles.get(name)?.layer === 'internal';
-const skillsIn = ({ optional = [], skills = [] }: Stage) => [...optional, ...skills];
+const skillsIn = ({ optional = [], skills = [] }: Stage) => [...skills, ...optional];
 
 function validate() {
   if (!stages.length || stageById.size !== stages.length) throw Error('Expected unique stage IDs');
@@ -54,7 +54,7 @@ function validate() {
   }
   if (new Set(workflows.map(workflow => workflow.skill)).size !== workflows.length) throw Error('Duplicate workflow');
 
-  for (const { skill, summary, stages: ids, approval, outcome, omitted = [] } of workflows) {
+  for (const { skill, summary, stages: ids, outcome, omitted = [] } of workflows) {
     const found = skillFiles.get(skill);
     if (found?.layer !== 'workflows') throw Error(`Unknown workflow: ${skill}`);
     if (!summary || !outcome) throw Error(`Missing summary or outcome: ${skill}`);
@@ -66,11 +66,10 @@ function validate() {
       const stage = stageById.get(id);
       if (!stage) throw Error(`Unknown stage in ${skill}: ${id}`);
       if (i < ids.length - 1 && !stage.note) throw Error(`Missing note: ${id}`);
+      if (i === ids.length - 1 && stage.approval) throw Error(`The last stage can't have an approval: ${id}`);
       return `${stage.label} ${i + 1}/${ids.length}`;
     }).join(', ');
     if (announced !== drawn) throw Error(`Stages of ${skill} differ from its SKILL.md: ${drawn}`);
-    const gate = ids.indexOf(approval);
-    if (gate < 0 || gate === ids.length - 1) throw Error(`Invalid approval stage: ${skill}`);
 
     // Every skill the workflow reads directly appears in a stage or is omitted on purpose, and nothing else does.
     const section = source.split(/^## Needs[ \t]*$/m)[1]?.split(/^##? /m)[0] ?? '';
@@ -99,25 +98,27 @@ async function loadFont(name: string): Promise<Font> {
 
 function render(workflow: Workflow, hand: Font, mono: Font) {
   const margin = 30, trackY = 138, chipHeight = 30, chipGap = 10, columnGap = 22;
-  const title = '/' + workflow.skill, approvalText = 'You approve the plan';
+  const title = '/' + workflow.skill;
   const steps = workflow.stages.map(id => stageById.get(id)!);
-  const gate = workflow.stages.indexOf(workflow.approval), end = steps.length - 1;
+  const end = steps.length - 1;
   const chipWidth = (name: string) => mono.getAdvanceWidth(name, 16) + 20;
-  function wrap(value: string) {
+  function wrap(value: string, maxWidth: number) {
     const lines = [''];
     for (const word of value.split(' ')) {
       const next = `${lines[lines.length - 1]} ${word}`.trim();
-      if (lines[lines.length - 1] && hand.getAdvanceWidth(next, 17) > 142) lines.push(word);
+      if (lines[lines.length - 1] && hand.getAdvanceWidth(next, 17) > maxWidth) lines.push(word);
       else lines[lines.length - 1] = next;
     }
     return lines;
   }
-  const notes = steps.map((stage, i) => wrap(i === end ? workflow.outcome : stage.note!));
+  const notes = steps.map((stage, i) => wrap(i === end ? workflow.outcome : stage.note!, 142));
+  const approvals = steps.map(stage => stage.approval ? wrap(stage.approval, 170) : []);
 
   // Size each column to its text. Nodes sit at the left edge of their column.
   const columns = steps.map((stage, i) => Math.max(
     hand.getAdvanceWidth(stage.label, 23),
     ...notes[i].map(value => hand.getAdvanceWidth(value, 17)),
+    ...approvals[i].map(value => hand.getAdvanceWidth(value, 17)),
     ...skillsIn(stage).map(chipWidth),
   ));
   const lefts: number[] = [];
@@ -139,7 +140,8 @@ function render(workflow: Workflow, hand: Font, mono: Font) {
     ...skillKinds.map(({ label, internal, optional }): [string, (x: number, y: number) => void] => [
       label, (x, y) => box(x, y - 8, 24, 16, internal ? internalColor : coreColor, optional ? 'dashed' : 'outlined'),
     ]),
-    ['Your approval', (x, y) => diamond(x + 12, y, 9)],
+    ...(steps.some(stage => stage.approval)
+      ? [['Your approval', (x, y) => diamond(x + 12, y, 9)] as [string, (x: number, y: number) => void]] : []),
   ];
   const legendGap = 24, legendWidth = (label: string) => 34 + hand.getAdvanceWidth(label, 16);
   const width = Math.ceil(margin + Math.max(
@@ -209,15 +211,15 @@ function render(workflow: Workflow, hand: Font, mono: Font) {
   steps.forEach((stage, i) => {
     const left = lefts[i], x = left + 17, last = i === end;
     if (!last) {
-      const from = x + 17, to = lefts[i + 1];
-      if (gate === i) {
+      const from = x + 17, to = lefts[i + 1], lines = approvals[i];
+      if (lines.length) {
         const middle = (from + to) / 2;
         line(from, trackY, middle - 13, trackY, workflowColor);
         line(middle + 13, trackY, to, trackY, workflowColor);
         diamond(middle, trackY, 12);
         // Center the label over the diamond, but keep it clear of the line down from the workflow's name.
-        const textX = Math.max(middle - hand.getAdvanceWidth(approvalText, 19) / 2, margin + 30);
-        text(hand, approvalText, textX, trackY - 28, 19, approvalColor);
+        const center = Math.max(middle, margin + 30 + Math.max(...lines.map(value => hand.getAdvanceWidth(value, 17))) / 2);
+        lines.forEach((value, row) => text(hand, value, center, trackY - 25 - 21 * (lines.length - 1 - row), 17, approvalColor, true));
       } else line(from, trackY, to, trackY, workflowColor);
     }
     draw(generator.ellipse(x, trackY, 34, 34, {
