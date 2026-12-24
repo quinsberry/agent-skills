@@ -36,6 +36,7 @@ Use `grill` only for questions whose answers could change the user's understandi
 - **When the problem is vague**, start with a concrete example. Who experienced it, what were they trying to do and what happened? If several explanations fit, describe the plausible ones and look for the observation that would distinguish them.
 - **When the user wants a challenge**, identify what must be true for the idea to work. Test the assumption whose failure would most change the conclusion. Look for counterexamples and explain how they affect the idea.
 - **When the user doubts the need**, compare the consequences of doing nothing with the cost and benefit of a change. Check how people cope today and whether an existing approach or a smaller change would be enough.
+- **When the request came from someone else**, separate what they asked for from the problem behind it. Establish who has the problem, what happens today and why it matters now. The user may not know. List what only the requester can answer as questions to send them, and don't have the user guess. Declining or waiting is a valid result.
 
 Check available evidence yourself. Distinguish what you observed, what the user reported and what you inferred. Agreement in the conversation alone doesn't establish demand. If a similar problem has been solved elsewhere, explain what carries over and where the comparison breaks down.
 

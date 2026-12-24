@@ -9,7 +9,7 @@ Stop unless the user explicitly asked to run `solo-dev`. Its bare name on its ow
 
 ## Needs
 
-- Core: `explore`, `plan`, `refine`, `implement`, `review-changes`, `generate-commit-text` at `core/engineering/<skill>/SKILL.md`.
+- Core: `explore`, `plan` at `core/shared/<skill>/SKILL.md`; `refine`, `implement`, `review-changes`, `generate-commit-text` at `core/engineering/<skill>/SKILL.md`.
 - Internal: `git-commit` at `internal/<skill>/SKILL.md`.
 
 When a step needs a skill, read it directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.

@@ -110,10 +110,10 @@ Each does one job you may want to start on its own. Within this repository, they
 | Skill | What it does |
 |---|---|
 | [`create-pr`](skills/core/engineering/create-pr/SKILL.md) | Push the current branch's existing commits and open a ready-for-review GitHub PR. Asks before updating an existing PR and returns the verified link |
-| [`explore`](skills/core/engineering/explore/SKILL.md) | Clarify a vague problem, challenge an idea or decide whether it's worth pursuing. Can end with a simpler alternative or a question worth testing. Creates no files |
+| [`explore`](skills/core/shared/explore/SKILL.md) | Clarify a vague problem, challenge an idea, find the problem behind someone else's request or decide whether it's worth pursuing. Can end with a simpler alternative or a question worth testing. Creates no files |
 | [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |
-| [`plan`](skills/core/engineering/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
+| [`plan`](skills/core/shared/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
 | [`refine`](skills/core/engineering/refine/SKILL.md) | Break requirements into ordered tasks with scope, dependencies and acceptance criteria in chat. Creates no tickets |
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |

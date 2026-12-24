@@ -25,6 +25,7 @@ To choose between `internal` and `core`, ask: is there a real chance the user st
 
 - Name folders in `kebab-case`; `name:` in `SKILL.md` matches the folder.
 - A layer can get domain subfolders (`core/<domain>/<name>/`) once it's crowded. Keep at most two directories between `skills/` and the skill folder so the CLI can discover it.
+- `core/shared/` holds core skills that workflows from more than one domain use.
 - To use another skill from this repo, read its `SKILL.md` by relative path: `../<skill>/SKILL.md` (installs put every skill side by side), or else go up to this repo's `skills/` folder and read it at its layer path (for example `internal/<skill>/SKILL.md`). Don't write a fixed number of `../`: the depth changes when skills move into domain folders. That way it works installed, from the repo, and without the other skill registered.
 - List every skill it uses in a `## Needs` section. The pack installer reads each backtick-quoted lowercase word there as a skill name, so put backticks only around skill names, paths and placeholders. A word like `main` in backticks creates a dependency on a skill named `main`.
 - Every limit on how a skill can be started is set in both files, `SKILL.md` and `agents/openai.yaml`, so Claude Code and Codex behave the same.
