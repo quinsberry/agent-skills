@@ -18,9 +18,9 @@ Works on a feature branch and opens a PR that's ready for review.
 
 ## `start-initiative`
 
-For product owners. Turns your own idea or a stakeholder's request into an epic with stories, or a single story, saved as Markdown files. It can also end in a clear "no". You don't need the code.
+For product owners. Turns your own idea or a stakeholder's request into an epic with stories, or a single story, saved as Markdown files or published to Jira. It can also end in a clear "no". You don't need the code.
 
-![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Stories: write-stories. 4, Review: review-stories and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: the internal skill ticket-tracker. 6, Summary: epic and stories ready for the team.](assets/workflows/start-initiative.svg)
+![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Stories: write-stories. 4, Review: review-stories and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: publish-tickets. 6, Summary: epic and stories ready for the team.](assets/workflows/start-initiative.svg)
 
 ## Start a workflow
 
@@ -124,6 +124,7 @@ Each does one job you may want to start on its own. Within this repository, they
 | [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |
 | [`plan`](skills/core/shared/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
+| [`publish-tickets`](skills/core/product/publish-tickets/SKILL.md) | Publish Markdown epics and stories to Jira once you approve them. Safe to run again: it finishes an interrupted run and leaves published tickets alone. Not tested on a live Jira yet |
 | [`refine`](skills/core/engineering/refine/SKILL.md) | Break requirements into ordered tasks with scope, dependencies and acceptance criteria in chat. Creates no tickets |
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
@@ -154,7 +155,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`stage-boundaries`](skills/internal/stage-boundaries/SKILL.md) | Keep a conversation on its current stage: save ideas that belong later, reopen earlier decisions only for a reason and hand over when it's time to move. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
 | [`ticket-format`](skills/internal/ticket-format/SKILL.md) | The fixed templates for epics and stories, with rules for titles and wording. Only other skills read it |
-| [`ticket-tracker`](skills/internal/ticket-tracker/SKILL.md) | Agree where ticket files go, then find, read and publish tickets. Supports Markdown files, with each tracker's steps in `references/`. Only other skills read it |
+| [`ticket-tracker`](skills/internal/ticket-tracker/SKILL.md) | Agree where ticket files go, then connect to a tracker, find tickets and read them. Supports Markdown files and Jira, with each tracker's steps in `references/`. Only other skills read it |
 
 ## Dependencies
 

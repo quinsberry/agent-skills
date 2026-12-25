@@ -11,8 +11,8 @@ The approval gate before tickets reach a team. What the user approves is exactly
 
 ## Inputs
 
-- `tickets=<paths>`: the draft files in the set, the epic first if there is one. Required.
-- `destination=<text>`: where the tickets go and what publishing does there. Required.
+- `tickets=<paths>`: the files in the set that need approval, the epic first if there is one. Leave out tickets that are already published. Required.
+- `destination=<text>`: where the tickets go, what publishing does there and any values it sets besides the ticket's text. Required.
 - `notes=<text>`: anything the user should know before deciding, such as review findings that remain.
 - `approved=<record>`: the record this skill returned last time. Pass it on every round after the first.
 
@@ -30,7 +30,11 @@ Start with the destination and what approval will do.
 - for a new ticket, its link and full text;
 - for a ticket the user didn't mention, which change affected it and how.
 
-Put `notes` next to the tickets they concern. Record a checksum of each file as you show it, for example with `shasum -a 256`, and keep a copy outside the ticket folder to compare against.
+Put `notes` next to the tickets they concern. Record a checksum of each file as you show it, and keep a copy outside the ticket folder to compare against. Leave out the `status`, `key` and `url` fields at the top, because publishing changes them and that doesn't affect what the user approved:
+
+```bash
+awk '/^---$/{f++} !(f==1 && /^(status|key|url):/)' "<file>" | shasum -a 256
+```
 
 ### 2. Ask
 
@@ -52,13 +56,15 @@ An approval lasts until the ticket's own text changes or a change elsewhere alte
 - work moved into it or out of it;
 - the epic's goal or scope changed.
 
+If the destination changes, every approval is lost. Show the new destination and ask again. The unchanged tickets don't need to be shown in full.
+
 One exception: updating the epic's **Stories** list, or a link to a renamed ticket, to match what the user just decided needs no new approval. Tell the user you did it and update the checksum.
 
 ### 4. Return
 
 Return a record with:
 
-- **approved**: each path and its checksum;
+- **approved**: the destination, then each path and its checksum;
 - **changes**: each path and what the user asked for or edited;
 - **affected**: each path that lost its approval, and why;
 - **dropped**: each path.

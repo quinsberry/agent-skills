@@ -11,7 +11,7 @@ The user is a product owner. Assume they don't have the code and may not know th
 
 ## Needs
 
-- Core: `explore`, `plan` at `core/shared/<skill>/SKILL.md`; `write-stories`, `review-stories` at `core/product/<skill>/SKILL.md`.
+- Core: `explore`, `plan` at `core/shared/<skill>/SKILL.md`; `write-stories`, `review-stories`, `publish-tickets` at `core/product/<skill>/SKILL.md`.
 - Internal: `approve-tickets`, `ticket-tracker` at `internal/<skill>/SKILL.md`.
 
 When a step needs a skill, read it directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
@@ -52,7 +52,9 @@ The skill for each stage keeps the conversation there. This workflow decides whe
 Before the first stage, do this in one short message:
 
 1. **Where the files go.** Follow "Choose the folder" in `ticket-tracker`.
-2. **Where the tickets end up.** Use the tracker the user named. Otherwise say that they'll be Markdown files in that folder.
+2. **Where the tickets end up.** Use the tracker the user named. Otherwise offer the ones that `ticket-tracker` supports, and say that Markdown means the files stay in that folder.
+
+Then follow "Connect" in `ticket-tracker` and "Prepare the destination" in `publish-tickets`, so that a problem with access shows up before the work starts. If the tracker can't be reached, say why and carry on with Markdown drafts. They can be published there later with `publish-tickets`.
 
 If the folder already holds drafts and the user wants to continue them, read them. Approvals from an earlier conversation don't carry over, so rebuild the definition from the drafts and get it confirmed in Definition first. Then enter the stage where work remains.
 
@@ -95,19 +97,19 @@ Give the ticket list it returns as the stage summary, not separately.
 
 1. Give a fresh subagent the ticket paths, the approved definition and the team's own format, if the user confirmed one. Have it read `review-stories` and run it read-only. If delegation is unavailable, do the same review yourself and disclose the fallback.
 2. Check each finding against the ticket and the definition. Fix the confirmed ones through `write-stories` with `changes=`, and record why you dismissed any others. Review the changed tickets again with `only=`. Allow two fix rounds. If problems remain, carry on and pass them to the next step as notes.
-3. **Gate 2.** Follow `approve-tickets` with the drafts, the destination and any notes.
+3. **Gate 2.** First follow "Sort the tickets" in `publish-tickets`, and settle anything it says to ask about. Then follow `approve-tickets` with every new and unfinished ticket, the destination and any notes. Describe the destination as "Prepare the destination" in `publish-tickets` returned it.
 4. If the user changes or drops tickets, make those changes through `write-stories`. Review only the tickets that changed or were affected, then repeat step 3 with the record of what's already approved. Continue until every ticket is approved or dropped. A change to the goal or scope moves back to Definition for that decision only.
 
 If a question that blocks publishing is still open, say who needs to answer it and pause here. The drafts stay in the folder. When the answer arrives, update the ticket through `write-stories`, then review it and repeat Gate 2 for it. If the answer changes the scope, return to Definition.
 
 ### 5. Publish: create the approved tickets
 
-Publish the whole approved set with `ticket-tracker`, passing the record from `approve-tickets`. Never publish part of the set early. Change no wording. If a file changed after its approval, return to Review for that ticket.
+Follow `publish-tickets` with the whole approved set, the destination and the record from `approve-tickets`. That record is the approval, so it won't ask for another. Never publish part of the set early. Change no wording. If a file changed after its approval, return to Review for that ticket.
 
-If publishing fails partway, say what was and wasn't published and how to resume.
+If publishing fails partway, say what was and wasn't published and how to resume. If the destination can't be reached any more, leave the drafts as they are and ask whether to try again later or keep them as Markdown tickets. Changing the destination needs approval, so return to Gate 2.
 
 ### 6. Summary: report the result
 
 Give the link to the epic or the single story, then the stories in order. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
 
-If the user then wants to change a published ticket, show the text before and after in chat. Edit the file only once they approve it. If the change affects the goal or scope, return to Definition. For more stories in the same initiative, re-enter Stories. Gate 2 applies to the new ones.
+If the user then wants to change a published ticket, show the text before and after in chat. Edit the file only once they approve it. If the ticket lives in another tracker, leave the file alone and give them the new text to paste in there. If the change affects the goal or scope, return to Definition. For more stories in the same initiative, re-enter Stories. Gate 2 applies to the new ones.

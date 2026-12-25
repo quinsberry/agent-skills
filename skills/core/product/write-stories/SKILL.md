@@ -65,7 +65,7 @@ Return a numbered list with each ticket's title, a link to its file, a one-line 
 
 ## Change existing drafts
 
-Change only what was asked, plus whatever it makes wrong elsewhere: links, dependencies, the epic's story list, or work that moved between tickets. Keep the user's own edits to the files. Leave published tickets alone, and say so if a change needs one.
+Change only what was asked, plus whatever it makes wrong elsewhere: links, dependencies, the epic's story list, or work that moved between tickets. Keep the user's own edits to the files. Leave published tickets alone, and say so if a change needs one. The exception is adding a new story to the **Stories** list in its epic's file.
 
 If the set goes from one story to several, add an epic and move the shared problem and success measures into it. If it goes back to one, move them into that story's **Context** and delete the draft epic. Count every ticket this touches as changed.
 

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Publish Tickets"
+  short_description: "Publish approved tickets to your tracker, no duplicates"
+  default_prompt: "Use $publish-tickets to publish these tickets to my team's tracker once I approve them."
+policy:
+  allow_implicit_invocation: false
