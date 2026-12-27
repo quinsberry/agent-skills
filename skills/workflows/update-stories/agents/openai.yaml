@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update Stories"
+  short_description: "Only on explicit requests naming update-stories"
+  default_prompt: "Use $update-stories. Help me change these published tickets, or add a story to this epic, and apply the changes once I approve them."
+policy:
+  allow_implicit_invocation: true

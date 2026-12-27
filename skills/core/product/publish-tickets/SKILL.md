@@ -38,7 +38,7 @@ If the destination isn't listed, say that it isn't supported yet and offer Markd
 
 ### 1. Read the files
 
-Read every ticket in full. For a folder, take the files that start with `type: epic` or `type: story`. If a story belongs to an epic, read the epic's file too.
+Read every ticket in full. For a folder, take the files that start with `type: epic` or `type: story`, and skip its `changes/` folder. If a story belongs to an epic, read the epic's file too.
 
 If a file wasn't written in this layout, show how you'd read it: its title, type and epic. Once the user confirms, add the fields that `ticket-tracker` describes and leave the text alone. If it holds several tickets or has no clear title, stop and say what to fix. `/write-stories` (Claude Code) or `$write-stories` (Codex) can turn it into separate tickets.
 
@@ -60,6 +60,8 @@ Read the fields in every file, then sort each file into one of these:
 
 Then read every ticket that has a `key` in the tracker, finished or not, and note its link and status. Skip this if the reference says that finished tickets don't need checking.
 
+A ticket that has no file, such as an epic given by its key, counts as finished once you've read it in the tracker.
+
 Settle these with the user before going on. Never guess:
 
 - **`status: published` without a `key`.** Search the tracker, show likely matches and ask which one it is. Save that one's `key` and `url`. If none of them is, set the file to `draft` and treat it as new.
@@ -69,7 +71,7 @@ Settle these with the user before going on. Never guess:
 - **A `key` from a different project or site than the destination.** Publishing would make a second copy. Ask whether to leave the ticket where it is and treat it as finished, or to move it in the tracker. If the user still wants a copy, make new draft files for it and leave the originals alone.
 - **New stories for an epic that's done.** Ask whether to use it, create a new epic or stop.
 
-**Compare each finished ticket** you read with its file. If the wording differs, show the difference and say that the tracker's version is current. Leave both alone. If the user wants the file's version there, that's a change to a published ticket, not publishing. Give them the text to paste in.
+**Compare each finished ticket** you read with its file. If the wording differs, show the difference and say that the tracker's version is current. Leave both alone. If the user wants the file's version there, that's a change to a published ticket, not publishing. Suggest `/update-stories` (Claude Code) or `$update-stories` (Codex) for that.
 
 If every ticket is finished, report the links, statuses and any differences, then stop. There's nothing to approve.
 

@@ -26,7 +26,9 @@ If the search covered only one project, say so.
 
 ## Read
 
-Read the summary, description, status, epic and links. Jira is the current version. The file is only a record.
+Read the summary, description, status, epic, links and comments. Jira is the current version. The file is only a record.
+
+Projects name their own statuses, such as "In review". Jira puts each one in a group: to do, in progress or done. Use the group. If you can't see it, ask the user which one applies.
 
 If Jira opens a ticket under a new key, it was moved. Update `key` and `url` in the file and tell the user.
 

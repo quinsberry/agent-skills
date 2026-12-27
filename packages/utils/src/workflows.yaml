@@ -51,6 +51,24 @@ stages:
     label: Publish
     note: Create the approved tickets
     skills: [publish-tickets]
+  - id: impact
+    label: Impact
+    note: See what the change affects
+    approval: What changes
+    skills: [ticket-tracker]
+  - id: rewrite
+    label: Rewrite
+    note: Draft the new text
+    skills: [write-stories]
+  - id: text-review
+    label: Review
+    note: Fresh review, then fixes
+    approval: New text
+    skills: [review-stories, approve-tickets]
+  - id: apply
+    label: Publish
+    note: Apply the approved changes
+    optional: [publish-tickets]
   - id: summary
     label: Summary
 
@@ -68,3 +86,7 @@ workflows:
     summary: From an idea or a request to approved tickets
     stages: [discovery, definition, stories, ticket-review, publish, summary]
     outcome: Epic and stories ready for the team
+  - skill: update-stories
+    summary: Change tickets the team already has
+    stages: [impact, rewrite, text-review, apply, summary]
+    outcome: Tickets updated and the team informed

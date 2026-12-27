@@ -13,6 +13,7 @@ The approval gate before tickets reach a team. What the user approves is exactly
 
 - `tickets=<paths>`: the files in the set that need approval, the epic first if there is one. Leave out tickets that are already published. Required.
 - `destination=<text>`: where the tickets go, what publishing does there and any values it sets besides the ticket's text. Required.
+- `before=<paths>`: for proposed changes to published tickets, the file with each ticket's current text.
 - `notes=<text>`: anything the user should know before deciding, such as review findings that remain.
 - `approved=<record>`: the record this skill returned last time. Pass it on every round after the first.
 
@@ -23,6 +24,8 @@ The approval gate before tickets reach a team. What the user approves is exactly
 Start with the destination and what approval will do.
 
 **First round.** List the whole set. Call the epic `E` and use the file number for each story. For each ticket show its title as a link to the file, a one-line summary, what it depends on and any open questions. If the set has three tickets or fewer, also show each one in full. Otherwise say that the user can read the files or ask to see any ticket here.
+
+For a ticket with `before=`, always show what changes, with the text before and after, instead of the full text. Include a change of epic. For a proposed comment, show the comment in full and which ticket it goes on.
 
 **Later rounds.** Before showing anything, compare every approved file with `approved` and look for affected tickets as [step 3](#3-check-the-approvals) describes. Any ticket that differs or is affected loses its approval. Then start with one line naming the tickets that are still approved. For each remaining ticket, show:
 

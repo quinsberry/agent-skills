@@ -112,4 +112,4 @@ If publishing fails partway, say what was and wasn't published and how to resume
 
 Give the link to the epic or the single story, then the stories in order. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
 
-If the user then wants to change a published ticket, show the text before and after in chat. Edit the file only once they approve it. If the ticket lives in another tracker, leave the file alone and give them the new text to paste in there. If the change affects the goal or scope, return to Definition. For more stories in the same initiative, re-enter Stories. Gate 2 applies to the new ones.
+If the user then wants to change a published ticket, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Don't edit it here. For more stories in the same initiative, re-enter Stories. Gate 2 applies to the new ones.

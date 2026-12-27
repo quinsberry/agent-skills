@@ -15,6 +15,7 @@ All optional.
 - `definition=<text or file>`: the agreed problem, users, goal, scope and success measures. Otherwise use the conversation.
 - `folder=<path>`: where to save the drafts. Otherwise agree on one as `ticket-tracker` describes.
 - `format=<text or file>`: the team's own format, if the user confirmed one.
+- `epic=<path or key>`: an existing epic to add the stories to. Don't write another epic.
 - `changes=<list>`: what to change in existing drafts, by path. See [Change existing drafts](#change-existing-drafts).
 
 ## Needs
@@ -55,7 +56,7 @@ If work with no visible result has to happen first, include it only when the use
 
 ### 3. Write the drafts
 
-Follow `ticket-format` for the text, and `ticket-tracker` for the folder, file names, fields and links. Write an epic when there's more than one story. For a single story, put the problem and success measures in its **Context**.
+Follow `ticket-format` for the text, and `ticket-tracker` for the folder, file names, fields and links. Write an epic when there's more than one story, unless `epic=` gives an existing one. Number new files after any already in the folder. For a single story, put the problem and success measures in its **Context**.
 
 ### 4. Check and return
 
@@ -65,7 +66,7 @@ Return a numbered list with each ticket's title, a link to its file, a one-line 
 
 ## Change existing drafts
 
-Change only what was asked, plus whatever it makes wrong elsewhere: links, dependencies, the epic's story list, or work that moved between tickets. Keep the user's own edits to the files. Leave published tickets alone, and say so if a change needs one. The exception is adding a new story to the **Stories** list in its epic's file.
+Change only what was asked, plus whatever it makes wrong elsewhere: links, dependencies, the epic's story list, or work that moved between tickets. Keep the user's own edits to the files. Leave published tickets alone, and say so if a change needs one. A proposed change to a published ticket counts as a draft, but the ticket itself stays as it is. The exception is adding a new story to the **Stories** list in its epic's file.
 
 If the set goes from one story to several, add an epic and move the shared problem and success measures into it. If it goes back to one, move them into that story's **Context** and delete the draft epic. Count every ticket this touches as changed.
 

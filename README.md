@@ -22,11 +22,17 @@ For product owners. Turns your own idea or a stakeholder's request into an epic 
 
 ![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Stories: write-stories. 4, Review: review-stories and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: publish-tickets. 6, Summary: epic and stories ready for the team.](assets/workflows/start-initiative.svg)
 
+## `update-stories`
+
+For product owners. Changes tickets the team already has, or adds a story to an existing epic. Tickets in progress get a comment instead of an edit, and finished ones are never touched.
+
+![update-stories in five stages. 1, Impact: the internal skill ticket-tracker reads the tickets and finds others the change affects. You approve what changes. 2, Rewrite: write-stories. 3, Review: review-stories and the internal skill approve-tickets. You approve the new text before anything is applied. 4, Publish: publish-tickets, only if there are new stories. 5, Summary: tickets updated and the team informed.](assets/workflows/update-stories.svg)
+
 ## Start a workflow
 
 Start a workflow in plain text ("Use solo-dev to add dark mode") or by name (`/solo-dev` in Claude Code, `$solo-dev` in Codex). It runs the skills it needs for you. To run one of those yourself, such as `plan` or `implement`, call it by name: plain text won't start it.
 
-Other skills cover work outside these three, such as `commit-changes` for a quick commit, `review-pr` for reviewing a PR and `address-pr-comments` for answering review comments. See [all skills](#skills).
+Other skills cover work outside these workflows, such as `commit-changes` for a quick commit, `review-pr` for reviewing a PR and `address-pr-comments` for answering review comments. See [all skills](#skills).
 
 ## Install
 
@@ -100,16 +106,19 @@ Combine core skills into a bigger job.
 | [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
 | [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit staged changes or stage only the current task's files first. Write the message from the staged diff |
 | [`solo-dev`](skills/workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
-| [`start-initiative`](skills/workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved Markdown tickets: find the problem, agree on the goal, split it into stories, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
+| [`start-initiative`](skills/workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into stories, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
 | [`team-dev`](skills/workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
+| [`update-stories`](skills/workflows/update-stories/SKILL.md) | Change published tickets, or add a story to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Edits tickets that are to do, comments on ones in progress and never touches finished ones |
 
-Ask for these three workflows by name: `solo-dev`, `start-initiative` and `team-dev`. For example, “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. The two development workflows accept an idea, issue or plan.
+Ask for these workflows by name: `solo-dev`, `start-initiative`, `team-dev` and `update-stories`. For example, “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. The two development workflows accept an idea, issue or plan.
 
 “Use solo-dev. Do we need caching here?” starts with `explore`. Both development workflows use it when the problem is unclear, you question the need for a change or you want to challenge an idea. They can stop before branch or publication checks if no change is needed, you only wanted an assessment or essential evidence is missing.
 
 “Use team-dev to add CSV export” skips exploration. Once you choose a direction, both reuse settled answers, use `plan` to agree on the requirements and `refine` when you need to choose one task from a larger change. You approve twice before any edits: first the scope plan for what to build, then the implementation plan for how to build it.
 
-“Use start-initiative. Sales asked for an Excel export” starts by finding out why they need it. It asks where to put the ticket files before anything else. You approve twice: first the definition, then the tickets. Change a few tickets and the rest stay approved, unless your change affects them. Markdown files are the only destination for now.
+“Use start-initiative. Sales asked for an Excel export” starts by finding out why they need it. It asks where to put the ticket files before anything else. You approve twice: first the definition, then the tickets. Change a few tickets and the rest stay approved, unless your change affects them. Tickets stay as Markdown files or go to Jira. The Jira steps haven't been tested on a live Jira yet.
+
+“Use update-stories to add filters to the export story” starts by reading the ticket and finding others that the change affects. You approve twice: first what changes, then the exact text.
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
 
