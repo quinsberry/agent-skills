@@ -16,7 +16,7 @@ All optional.
 
 - `tickets=<paths or folder>`: what to publish. Otherwise use the tickets in the conversation, or ask.
 - `destination=<text>`: the tracker, and the project if there is one. If a caller already prepared it, reuse what it learned.
-- `approved=<record>`: the user's approval from earlier in this conversation, with the destination and a checksum for each file.
+- `approved=<record>`: the user's approval from earlier in this conversation, with the destination, file checksums and approved actions and targets.
 
 ## Needs
 
@@ -73,11 +73,13 @@ Settle these with the user before going on. Never guess:
 
 **Compare each finished ticket** you read with its file. If the wording differs, show the difference and say that the tracker's version is current. Leave both alone. If the user wants the file's version there, that's a change to a published ticket, not publishing. Suggest `/update-stories` (Claude Code) or `$update-stories` (Codex) for that.
 
+Before approval, run the reference's checks for existing copies and parent relationships. Reclassify any matches, report finished matches as above and include every proposed repair and its target in the approval. If the set changes, repeat sorting before approval.
+
 If every ticket is finished, report the links, statuses and any differences, then stop. There's nothing to approve.
 
 ### 4. Get approval
 
-New and unfinished tickets both need approval. If `approved=` covers this destination and all of them, don't ask again.
+New and unfinished tickets both need approval. Reuse `approved=` only when the destination, checksums, actions, targets, related ticket identities and exact repairs match the latest sort. Only verified progress from this run may substitute a newly assigned key for an approved new file. Return to the calling workflow for any changed approval.
 
 Otherwise follow `approve-tickets` with those tickets and the destination. Name the finished ones, and say that they won't change. Approval from an earlier conversation doesn't count.
 
@@ -94,7 +96,9 @@ If a question that blocks publishing is still open, name it and who needs to ans
 - a ticket links to one that's neither finished nor in the approved list, or names such a ticket as its epic. Ignore links in a section that the destination leaves out;
 - the destination, or a value publishing would set there, isn't what the user approved.
 
-**Write.** Follow the reference, one ticket at a time: the epic first, then the stories in order. Read each file's fields again just before creating its ticket, in case another run got there first.
+Run the reference's preflight checks for the entire set before the first write. If a new match or a changed relationship alters the plan, stop and repeat sorting and approval for affected tickets.
+
+**Write.** Follow the reference, one ticket at a time in the order its reference specifies. Recheck each file's checksum and fields immediately before writing it. If anything changed, stop and repeat sorting and approval for affected tickets.
 
 **Check the result.** Read every ticket back and compare it with the approved text. Change no wording.
 

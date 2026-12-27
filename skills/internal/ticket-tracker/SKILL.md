@@ -57,8 +57,8 @@ url: <the ticket's address there>
 
 - Link tickets to each other with relative links, using the other ticket's title as the text.
 - Keep a file's name once other tickets link to it, even if its order or title changes. The epic's list holds the order.
-- When the user drops a draft, delete its file and every link to it. If only one story is left, its draft epic goes too, once its content has moved into the story. Delete nothing else, and never a ticket that's already published or has a `key`.
-- When a story joins an epic that's already published, add it to the **Stories** list in the epic's file. That's the only edit a published file gets without its own approval.
+- When the user drops a draft, delete its file and remove links to it from other drafts. If only one story is left, its draft epic goes too, once its content has moved into the story. Delete nothing else, and never a ticket that's already published or has a `key`.
+- Never link a published epic to a draft. Keep proposed list changes separate until the story is published and verified. A live epic needs its own approval and status check for any edit.
 
 ## Proposed changes
 
@@ -79,12 +79,13 @@ changes: <path to the ticket's file, or its key>
 url: <the ticket's address, if it has one>
 action: <edit | comment>
 epic: <the story's epic, as in a draft>
+dependencies: <the tickets this ticket depends on, by path or key>
 ---
 ```
 
 - These are never tickets. Skip the `changes/` folder when looking for tickets or publishing new ones.
 - Write links as they'll be in the ticket itself, not relative to `changes/`.
-- `epic` in the `.before.md` file is the current epic. In the proposed text, it's the epic the story should have.
+- `epic` in the `.before.md` file is the current epic. In the proposed text, it's the epic the story should have. Record current and intended dependencies the same way, including relationships absent from the description. For comments keep both fields unchanged.
 - They're temporary. Delete both files once the change is applied and checked, or when the user drops it. Delete the folder when it's empty. A file that's still there means that something is left to do.
 
 ## Operations

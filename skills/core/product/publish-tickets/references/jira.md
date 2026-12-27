@@ -32,16 +32,27 @@ A file with a `key` and `status: published` is finished. Compare its text with t
 
 If Jira can't be reached, return the saved links, say that you couldn't check them and publish nothing.
 
-## Look for copies first
+## Check for existing copies and parents before approval
 
-Before creating anything, search the project for the title of each new ticket. Someone may have published it from another copy of the files, or an earlier run may have stopped before saving the key. For an exact or near match, show it and ask whether it's the same ticket:
+Search the project for each new title. Show exact and near matches and ask which, if any, is the same ticket. Read a confirmed match, save its key and URL, and compare the text, status, parent and dependencies with the draft.
 
-- **Yes**: save its `key` and `url`, and set `status: draft` whatever it was. Compare it with the approved text. If the wording is the same, treat it as unfinished. If it differs, show the difference and don't change the Jira ticket. Let the user decide whether Jira's version stands. If it does, only complete the epic and links.
-- **No**: create the new ticket.
+- By default record the match as `published` and leave Jira alone. Show any differences. Confirming identity grants no permission to change the ticket.
+- Only if the user identifies an interrupted creation may you mark the match `draft` with its key. Never infer this from matching text alone.
+- With no confirmed match, keep the ticket new. Remember rejected matches for this run.
+
+For every unfinished ticket, compare the live ticket with the intended result, allowing for the conversions above.
+
+- If everything matches, verify it and mark the file published without writing to Jira, even if work has started.
+- If work has started, wording differs or a relationship conflicts, show the differences. Offer to accept the live version as published and mark the file accordingly, or stop. Only after acceptance suggest the update workflow for any further changes.
+- Otherwise show each missing parent, dependency or file link replacement for approval. Preserve existing relationships.
+
+## Preflight
+
+Repeat the search for new tickets and reread unfinished tickets. Stop for any unresolved match or change since approval. Repeat this check per ticket just before creation or repair, allowing only the changes already verified in this run.
 
 ## Write
 
-For each new ticket, in order:
+Create the epic first, then stories in order. For each new ticket:
 
 1. Convert the text to what this connection accepts, keeping headings, lists and checkboxes. If checkboxes aren't supported, use a plain list. Never change the wording.
 2. Create it with the approved title, description, type and values. Set the epic now if you can.
@@ -53,9 +64,9 @@ If Jira rejects a ticket, for example because of a required field, stop and show
 
 ## Complete
 
-Once every ticket exists, do this for each new or unfinished one. First check what's already there, so that nothing is added twice. If a ticket can't be found, stop and settle it as "Sort the tickets" in [SKILL.md](../SKILL.md#3-sort-the-tickets) describes.
+Once every ticket exists, do this for each new or unfinished one. First check what's already there, so that nothing is added twice. If work has started or anything conflicts, stop Jira writes and repeat the unfinished ticket checks above. For unfinished tickets apply only the missing repairs the user approved. If a ticket can't be found, stop and settle it as "Sort the tickets" in [SKILL.md](../SKILL.md#3-sort-the-tickets) describes.
 
-1. Set its epic, if it has one.
+1. Set its approved epic only if missing. Never replace a different parent.
 2. Link it to each ticket it depends on.
 3. Replace any remaining link to a file with the Jira ticket's link.
 4. Read it back and confirm all of these:

@@ -83,7 +83,7 @@ Three cases don't go further as they are:
 
 ### 1. Impact: agree on what changes
 
-1. Read every named ticket in full, with its current status, epic, links and comments. Read it where it lives, not only its file.
+1. Read the applicable reference for any related changes to include. Read every named ticket in full, with its current status, epic, links and comments. Read it where it lives, not only its file.
 2. Work out what the user wants to be different and why. Ask only about what would change which tickets are affected or what happens to them, one question at a time.
 3. Look for other tickets that the change would make wrong: ones that depend on it or that it depends on, the epic, and other stories in the same epic that describe the same thing. Read each one before listing it.
 4. Decide what happens to each ticket, as described in [What happens to each ticket](#what-happens-to-each-ticket).
@@ -96,7 +96,7 @@ If nothing needs to change, say so and stop.
 
 ### 2. Rewrite: write the new text
 
-Touch no published ticket in this stage, except to add a new story to the **Stories** list in its epic's file, as `ticket-tracker` describes. Work in proposed changes, as `ticket-tracker` describes.
+Leave published tickets untouched, including epic lists. Work in proposed changes, as `ticket-tracker` describes.
 
 - **Edits.** Save the ticket's current text and a copy to work on, then follow `write-stories` with `changes=` and the copy. Change only what was approved. Keep the ticket's own format, even if it isn't ours, and pass it as `format=`.
 - **Comments.** Write one short comment for each ticket in progress. Say what changes, why, and which acceptance criteria are new, different or no longer needed. It must make sense to someone who only reads the ticket.
@@ -107,10 +107,10 @@ If the writing shows that another ticket is affected, or that the list is wrong,
 ### 3. Review: check the text and get it approved
 
 1. Give a fresh subagent the paths of the proposed changes and the new stories, the tickets' current text, the list approved at Gate 1 and the tickets' own format, if they have one. Have it read `review-stories` and run it read-only on the edits and new stories. Have it check each comment against the approved list, not against a ticket format. It must also report anything in an edit that nobody asked to change. If delegation is unavailable, do the same review yourself and disclose the fallback.
-2. Check each finding. Fix the confirmed ones through `write-stories` with `changes=`, and record why you dismissed any others. Review the changed tickets again with `only=`. Allow two fix rounds. If problems remain, carry on and pass them to the next step as notes.
-3. If there are new stories, follow "Prepare the destination" and "Sort the tickets" in `publish-tickets` for them, and settle anything it says to ask about.
-4. **Gate 2.** Follow `approve-tickets` with the proposed changes and the new stories. Pass each ticket's current text as `before=`. Give the tracker and project as the destination and, if there are new stories, everything that "Prepare the destination" returned. Next to each ticket, not in the destination, say what happens to it: it's edited, it gets a comment that others will see, or it's created.
-5. If the user changes or drops something, make those changes and delete the files of anything dropped. Review only what changed or was affected, then repeat step 4 with the record of what's already approved. Continue until everything is approved or dropped. A change in what should happen to a ticket moves back to Impact for that ticket only.
+2. Check each finding. Fix the confirmed ones through `write-stories` with `changes=`, and record why you dismissed any others. Review the changed tickets again with `only=`. Allow two fix rounds. Pass only minor findings as notes. If any blocking finding remains, pause before Gate 2. Explain what needs resolving, then review the affected tickets again once it is settled.
+3. If there are new stories, follow "Prepare the destination" and "Sort the tickets" in `publish-tickets` for them, and settle anything it says to ask about. Exclude finished matches from creation. If matching changes an action, parent or related proposal, return to Impact for those items. If sorting adds or removes tickets or changes wording, parents or dependencies, revisit affected earlier decisions and repeat review for those tickets before Gate 2. Skip repeat review for bookkeeping alone.
+4. **Gate 2.** Follow `approve-tickets` with proposed changes and only new or unfinished tickets from sorting, including any new epic. Pass each ticket's current text as `before=` and any remaining minor findings as `notes=`. Give the tracker and project as the destination and, if there are new stories, everything that "Prepare the destination" returned. Next to each ticket, not in the destination, say what happens to it: it's edited, it gets a comment that others will see, it's created or it needs the listed repairs on an existing ticket.
+5. If the user changes or drops something, update affected proposals and delete only dropped proposals and unpublished drafts without keys. Review only what changed or was affected, then repeat steps 3 and 4 with the record of what's already approved. Continue until everything is approved or dropped. A change in what should happen to a ticket moves back to Impact for that ticket only.
 
 If a question that blocks publishing is still open, say who needs to answer it and pause here. The files stay in the folder.
 
@@ -121,17 +121,17 @@ If a question that blocks publishing is still open, say who needs to answer it a
 - a proposed change no longer matches its approved checksum. Return to Review for it;
 - its text contains `**Blocks publishing:**`;
 - the ticket's status now calls for something else, such as a to-do ticket that someone has started. Return to Impact for that ticket;
-- the ticket's text and epic match neither the saved current version nor the approved one. Someone edited it. Ignore an epic's **Stories** list here, unless the approved change is to that list. Show their edit, save the ticket's text and epic as the new current version, rewrite the change on top of it and return to Review for that ticket.
+- any part of the ticket (text, epic or dependencies) differs from both its saved and approved values. Someone edited it. Show their edit, save the ticket's text, epic and dependencies as the new current version, rewrite the change on top of it and return to Review for that ticket.
 
-Ask whether to apply the rest now or wait until the whole set is ready. Suggest waiting if the remaining changes depend on the one that stopped.
+Withhold all changes that depend directly or indirectly on a stopped item. Ask whether to apply only independent changes now or wait. Before any edit or comment, verify that each newly referenced story is published and any required move is complete.
 
 **Then apply, in this order:**
 
-1. **New stories**, through `publish-tickets` with the destination and the record from `approve-tickets`. That record is the approval, so it won't ask for another. If this fails, stop here, because the other changes may refer to them.
-2. **Edits**, as the reference describes.
+1. **New and unfinished tickets**, including any new epic, through `publish-tickets` with the destination and the record from `approve-tickets`. That record is the approval, so it won't ask for another. If this fails, stop here, because the other changes may refer to them.
+2. **Edits**, as the reference describes. Verify story moves before changing any related lists.
 3. **Comments**, as the reference describes.
 
-Read each ticket's status and text once more just before changing it. Afterwards read it back and confirm that the approved change is there and nothing else changed. Then delete its proposed change, as `ticket-tracker` describes, and go on to the next.
+Repeat the checks for each ticket immediately before changing it, including the approved action and target identities. Apply only the parts still missing. Afterwards read it back and confirm that the approved change is there and nothing else changed. Then delete its proposed change, as `ticket-tracker` describes, and go on to the next.
 
 If something fails partway, stop. Don't retry a request that may have worked until you've checked whether it did. Say what was and wasn't applied. The remaining proposed changes show what's left.
 
@@ -146,13 +146,11 @@ List every ticket from Gate 1 with its title as a link and the result: edited, c
 
 ## Resume
 
-A proposed change left in the folder hasn't been applied, or wasn't confirmed. For each one, compare the text and epic of the ticket where it lives with the two saved files. Ignore an epic's **Stories** list, unless the change is to that list.
+Resume is read-only. Compare each proposal and its baseline with the live status, text, epic, dependencies and comments. Check any local records too. Matching text alone cannot tell you who changed it or authorize a write.
 
-- **It still matches the saved current text and epic**, and any proposed comment isn't there: it wasn't applied. Ask whether to continue with it or drop it.
-- **It matches the proposed text and epic**, or the proposed comment is already there: it was applied, at least in part. Finish the remaining steps in the reference, such as links and the ticket's file. Check it, then delete the proposed change.
-- **Its text matches the proposed text but its epic doesn't**: ask whether to finish the move. Someone may have changed the epic since.
-- **It matches neither**: someone edited it. Show their edit and rewrite the change on top of it.
+- If every intended result is verified, including any record updates, report it as complete. Only then may you clean up its temporary files without renewed approval.
+- Otherwise show what's already there, what's missing and any conflicting edits. Ask whether to continue or drop the remainder. Never repeat an existing comment or restore a relationship just because it was in a proposal.
 
 Draft stories may be new stories from the same run. Show them and ask whether they belong to this change. If they do, continue with them instead of writing them again. Never apply an edit that links to a story that hasn't been published.
 
-Approvals from an earlier conversation don't carry over. Confirm the list at Gate 1 again, then enter the stage where work remains.
+For outstanding work, return to Impact with the current status. Get Gate 1 approval, rebuild proposals against the current versions, review and get Gate 2 approval before applying anything, including missing links or record repairs. Recheck status at Publish. Never carry approvals across conversations.

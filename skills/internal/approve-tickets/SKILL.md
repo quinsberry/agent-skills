@@ -11,7 +11,7 @@ The approval gate before tickets reach a team. What the user approves is exactly
 
 ## Inputs
 
-- `tickets=<paths>`: the files in the set that need approval, the epic first if there is one. Leave out tickets that are already published. Required.
+- `tickets=<paths>`: the files in the set that need approval with each action, target and any exact repairs, the epic first if there is one. Leave out tickets that are already published. Required.
 - `destination=<text>`: where the tickets go, what publishing does there and any values it sets besides the ticket's text. Required.
 - `before=<paths>`: for proposed changes to published tickets, the file with each ticket's current text.
 - `notes=<text>`: anything the user should know before deciding, such as review findings that remain.
@@ -21,11 +21,11 @@ The approval gate before tickets reach a team. What the user approves is exactly
 
 ### 1. Show
 
-Start with the destination and what approval will do.
+Start with the destination and what approval will do. Show each action, its target (site and key or file path), related ticket identities and exact repairs. A change to any of these invalidates that item's approval, even with identical text.
 
-**First round.** List the whole set. Call the epic `E` and use the file number for each story. For each ticket show its title as a link to the file, a one-line summary, what it depends on and any open questions. If the set has three tickets or fewer, also show each one in full. Otherwise say that the user can read the files or ask to see any ticket here.
+**First round.** List the whole set. Give each item a unique label. Use its tracker key when available, otherwise use `E` for a single epic and file numbers for stories. Qualify repeated keys by site and assign unused numbers for missing or repeated labels. Keep labels stable across rounds, never reuse a dropped label and ask if a reply is ambiguous. For each ticket show its title as a link to the file, a one-line summary, what it depends on and any open questions. If the set has three tickets or fewer, also show each one in full. Otherwise say that the user can read the files or ask to see any ticket here.
 
-For a ticket with `before=`, always show what changes, with the text before and after, instead of the full text. Include a change of epic. For a proposed comment, show the comment in full and which ticket it goes on.
+For a ticket with `before=`, always show what changes, with the text before and after, instead of the full text. Include changes of epic and dependencies, even when the wording stays the same. For a proposed comment, show the comment in full and which ticket it goes on.
 
 **Later rounds.** Before showing anything, compare every approved file with `approved` and look for affected tickets as [step 3](#3-check-the-approvals) describes. Any ticket that differs or is affected loses its approval. Then start with one line naming the tickets that are still approved. For each remaining ticket, show:
 
@@ -33,7 +33,7 @@ For a ticket with `before=`, always show what changes, with the text before and 
 - for a new ticket, its link and full text;
 - for a ticket the user didn't mention, which change affected it and how.
 
-Put `notes` next to the tickets they concern. Record a checksum of each file as you show it, and keep a copy outside the ticket folder to compare against. Leave out the `status`, `key` and `url` fields at the top, because publishing changes them and that doesn't affect what the user approved:
+Put `notes` next to the tickets they concern. Record a checksum of each file as you show it, and keep the text for comparison only in conversation memory. Never write extra copies. Leave out the `status`, `key` and `url` fields at the top, because publishing changes them and that doesn't affect what the user approved:
 
 ```bash
 awk '/^---$/{f++} !(f==1 && /^(status|key|url):/)' "<file>" | shasum -a 256
@@ -61,13 +61,13 @@ An approval lasts until the ticket's own text changes or a change elsewhere alte
 
 If the destination changes, every approval is lost. Show the new destination and ask again. The unchanged tickets don't need to be shown in full.
 
-One exception: updating the epic's **Stories** list, or a link to a renamed ticket, to match what the user just decided needs no new approval. Tell the user you did it and update the checksum.
+For new unpublished drafts without keys only, never for proposed changes, updating the epic's **Stories** list, or a link to a renamed ticket, to match what the user just decided needs no new approval. Tell the user you did it and update the checksum.
 
 ### 4. Return
 
 Return a record with:
 
-- **approved**: the destination, then each path and its checksum;
+- **approved**: the destination, then each label, path, checksum, action, target, related ticket identities and exact repairs;
 - **changes**: each path and what the user asked for or edited;
 - **affected**: each path that lost its approval, and why;
 - **dropped**: each path.

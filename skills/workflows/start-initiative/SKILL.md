@@ -96,8 +96,8 @@ Give the ticket list it returns as the stage summary, not separately.
 ### 4. Review: check the tickets and get them approved
 
 1. Give a fresh subagent the ticket paths, the approved definition and the team's own format, if the user confirmed one. Have it read `review-stories` and run it read-only. If delegation is unavailable, do the same review yourself and disclose the fallback.
-2. Check each finding against the ticket and the definition. Fix the confirmed ones through `write-stories` with `changes=`, and record why you dismissed any others. Review the changed tickets again with `only=`. Allow two fix rounds. If problems remain, carry on and pass them to the next step as notes.
-3. **Gate 2.** First follow "Sort the tickets" in `publish-tickets`, and settle anything it says to ask about. Then follow `approve-tickets` with every new and unfinished ticket, the destination and any notes. Describe the destination as "Prepare the destination" in `publish-tickets` returned it.
+2. Check each finding against the ticket and the definition. Fix the confirmed ones through `write-stories` with `changes=`, and record why you dismissed any others. Review the changed tickets again with `only=`. Allow two fix rounds. Pass only minor findings as notes. If any blocking finding remains, pause before Gate 2. Explain what needs resolving, then review the affected tickets again once it is settled.
+3. **Gate 2.** First follow "Sort the tickets" in `publish-tickets`, and settle anything it says to ask about. If sorting adds or removes tickets or changes wording, parents or dependencies, revisit affected earlier decisions and repeat review for those tickets before Gate 2. Skip repeat review for bookkeeping alone. Then follow `approve-tickets` with every new and unfinished ticket, its action, target and exact repairs from sorting, the destination and any notes. Describe the destination as "Prepare the destination" in `publish-tickets` returned it.
 4. If the user changes or drops tickets, make those changes through `write-stories`. Review only the tickets that changed or were affected, then repeat step 3 with the record of what's already approved. Continue until every ticket is approved or dropped. A change to the goal or scope moves back to Definition for that decision only.
 
 If a question that blocks publishing is still open, say who needs to answer it and pause here. The drafts stay in the folder. When the answer arrives, update the ticket through `write-stories`, then review it and repeat Gate 2 for it. If the answer changes the scope, return to Definition.
@@ -112,4 +112,4 @@ If publishing fails partway, say what was and wasn't published and how to resume
 
 Give the link to the epic or the single story, then the stories in order. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
 
-If the user then wants to change a published ticket, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Don't edit it here. For more stories in the same initiative, re-enter Stories. Gate 2 applies to the new ones.
+If the user then wants to change a published ticket or add more stories to this initiative, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Leave the published set alone.
