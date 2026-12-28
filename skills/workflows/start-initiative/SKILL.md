@@ -47,22 +47,19 @@ The skill for each stage keeps the conversation there. This workflow decides whe
 
 ## Process
 
-### Setup: agree where the tickets go
+### Setup: find the existing work
 
-Before the first stage, do this in one short message:
+Reuse the project and tracker the user named. If unclear, offer the destinations supported by `ticket-tracker` in one short message. Leave publishing permissions and required fields until Review.
 
-1. **Where the files go.** Follow "Choose the folder" in `ticket-tracker`.
-2. **Where the tickets end up.** Use the tracker the user named. Otherwise offer the ones that `ticket-tracker` supports, and say that Markdown means the files stay in that folder.
+Follow "Choose the folder" in `ticket-tracker` now if the search needs a folder or the user is resuming drafts. Otherwise wait until Definition. Follow "Connect" for read access. If the tracker is unreachable, explain what couldn't be checked, agree on the folder if needed and search local Markdown tickets instead. A local search can't rule out duplicates elsewhere.
 
-Then follow "Connect" in `ticket-tracker` and "Prepare the destination" in `publish-tickets`, so that a problem with access shows up before the work starts. If the tracker can't be reached, say why and carry on with Markdown drafts. They can be published there later with `publish-tickets`.
-
-If the folder already holds drafts and the user wants to continue them, read them. Approvals from an earlier conversation don't carry over, so rebuild the definition from the drafts and get it confirmed in Definition first. Then enter the stage where work remains.
+When continuing an initiative, read its `definition.md` and tickets. If the definition is missing, reconstruct it from the drafts. Flag conflicts for Definition. Earlier conversations supply context only. Confirm the definition again at Gate 1 and get fresh approval before publishing.
 
 ### 1. Discovery: decide whether to pursue it
 
 Read the request, the conversation and any material supplied. Work out whether the idea is the user's own or came from someone else.
 
-First use `ticket-tracker` to find tickets about the same problem, even if you then skip this stage. If one matches, show it and ask whether to continue.
+First use `ticket-tracker` to find tickets about the same problem, even if you then skip this stage. Exclude the drafts being resumed from duplicate warnings. For each other relevant match, show the ticket, explain what's already covered and recommend whether to reuse it, investigate a remaining gap or continue separately. Ask whether to continue only if there is such a match. Leave published tickets alone.
 
 Skip `explore` only when the problem, who has it and why it's worth solving are all clear, and the user has decided to go ahead. This applies equally to the user's own ideas and to requests from others. A request that names only a solution doesn't qualify. Say why you skipped it after the next stage's line.
 
@@ -70,6 +67,10 @@ Otherwise use the workflow handoff in `explore`. If only one of those points is 
 
 - **The user's own idea**: test the assumption that would matter most if it were wrong.
 - **Someone else's request**: find the problem behind it. When only the requester can answer something essential, write the questions so the user can send them as they are. Then pause and stay in this stage until there's an answer.
+
+Investigate only what could change the decision. Use available feedback, support cases, analytics, prior decisions and product goals before asking the user. Separate observations and their sources from reported claims and assumptions. Check how often the problem occurs, who bears the cost of the current workaround, what waiting would cost and whether the timing fits current priorities. Leave unsupported figures unknown.
+
+When there are real alternatives, compare their likely benefits and drawbacks, including doing nothing or using an existing capability. Recommend a direction when the evidence supports one. Otherwise name the smallest piece of evidence that would help decide.
 
 The user chooses what happens next:
 
@@ -81,35 +82,41 @@ When the request came from someone else and the answer is "not yet" or "no", als
 
 ### 2. Definition: agree on the goal and scope
 
-Use the workflow handoff in `plan` to settle the problem, who it affects, the goal, the scope, what's out of scope and how success will be measured. Pass it the destination as its delivery terms. Reuse what Discovery settled.
+If needed, agree on the initiative folder now using "Choose the folder" in `ticket-tracker`. If this reveals existing work the user wants to continue, apply the resume instructions in Setup before confirming the definition. Pass the folder and intended destination to `plan` as delivery terms. Use its workflow handoff to settle the problem, users, goal, scope, exclusions and success measures. Reuse earlier decisions and resolve discrepancies with existing drafts.
 
-Record technical unknowns as questions for the team. If an answer could change the scope, mark it as blocking. The definition can still be approved and drafts written, but those tickets can't be published until it's answered.
+Check the user journey for gaps that would change the requirements, including permissions, failure cases, existing behavior, accessibility, data handling and rollout where relevant. Ask only about consequential gaps. Record technical unknowns for the team. Mark any that could change scope as blocking publication. They can stay open through drafting.
 
-**Gate 1.** The confirmation in `plan` is the approval of the definition. Wait for it, even for a small, clear request. It doesn't approve any ticket.
+Distinguish how to verify the feature works from how to tell whether it helped users. For each product outcome, agree on an observable signal. Capture the baseline, target, source, timing and owner where known. If evidence is missing, propose how to collect it and keep unconfirmed suggestions separate.
+
+**Gate 1.** Wait for the confirmation in `plan` even for a small request. It approves the definition only. After confirmation, save its record as `definition.md` in the agreed folder, creating the folder for this first draft document if needed. Include the supporting evidence, rationale, open questions and ideas for later. Keep it separate from tickets, without ticket fields. Link it in the stage summary.
+
+On revisions, preserve the user's edits and update only the affected decisions after confirmation. Never overwrite an unrelated file. If the file changed since you read it, reconcile differences before saving. Keep the approved scope intact when recording answers that don't change it.
 
 ### 3. Stories: split the goal and write the drafts
 
-Follow `write-stories` with the approved definition, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
+When resuming, reuse matching drafts and use `changes=` for revisions. Follow `write-stories` with the approved definition, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
 
 Give the ticket list it returns as the stage summary, not separately.
 
 ### 4. Review: check the tickets and get them approved
 
 1. Give a fresh subagent the ticket paths, the approved definition and the team's own format, if the user confirmed one. Have it read `review-stories` and run it read-only. If delegation is unavailable, do the same review yourself and disclose the fallback.
-2. Check each finding against the ticket and the definition. Fix the confirmed ones through `write-stories` with `changes=`, and record why you dismissed any others. Review the changed tickets again with `only=`. Allow two fix rounds. Pass only minor findings as notes. If any blocking finding remains, pause before Gate 2. Explain what needs resolving, then review the affected tickets again once it is settled.
-3. **Gate 2.** First follow "Sort the tickets" in `publish-tickets`, and settle anything it says to ask about. If sorting adds or removes tickets or changes wording, parents or dependencies, revisit affected earlier decisions and repeat review for those tickets before Gate 2. Skip repeat review for bookkeeping alone. Then follow `approve-tickets` with every new and unfinished ticket, its action, target and exact repairs from sorting, the destination and any notes. Describe the destination as "Prepare the destination" in `publish-tickets` returned it.
-4. If the user changes or drops tickets, make those changes through `write-stories`. Review only the tickets that changed or were affected, then repeat step 3 with the record of what's already approved. Continue until every ticket is approved or dropped. A change to the goal or scope moves back to Definition for that decision only.
-
-If a question that blocks publishing is still open, say who needs to answer it and pause here. The drafts stay in the folder. When the answer arrives, update the ticket through `write-stories`, then review it and repeat Gate 2 for it. If the answer changes the scope, return to Definition.
+2. Check findings against the definition and tickets. Fix confirmed issues through `write-stories` with `changes=`, record reasons for dismissals and review affected tickets again with `only=`. Allow two fix rounds. Carry minor findings as notes.
+3. Resolve blockers before Gate 2. If any remain, explain what they prevent and pause with drafts intact. Group questions for the team into one ready-to-send message identifying who can answer them. When answers arrive, return to Definition for any changed scope or outcome. Otherwise record the answers in the definition, update affected drafts through `write-stories` and repeat their review.
+4. Follow "Prepare the destination" in `publish-tickets`, reusing the connection where possible. If unavailable, keep the drafts and offer to retry later or use Markdown as the destination. Prepare the chosen destination before continuing. Follow "Sort the tickets" and settle any questions it raises. If the set, wording, parents or dependencies change, revisit affected decisions and repeat review and sorting. Skip repeat review for bookkeeping alone.
+5. **Gate 2.** Show which tickets cover each agreed outcome, briefly for a single story or as a compact table for a larger set. Resolve gaps or extra scope before approval. Follow `approve-tickets` with every new and unfinished ticket, its action, target and exact repairs from sorting, the prepared destination and any notes.
+6. Apply requested changes and drops through `write-stories`. Return to Definition if the agreed scope changes. Otherwise repeat steps 1–5 for affected work, checking coverage across the whole set and passing the prior approval record. Continue until every ticket is approved or dropped. A changed destination requires fresh approval for the whole set.
 
 ### 5. Publish: create the approved tickets
 
 Follow `publish-tickets` with the whole approved set, the destination and the record from `approve-tickets`. That record is the approval, so it won't ask for another. Never publish part of the set early. Change no wording. If a file changed after its approval, return to Review for that ticket.
 
-If publishing fails partway, say what was and wasn't published and how to resume. If the destination can't be reached any more, leave the drafts as they are and ask whether to try again later or keep them as Markdown tickets. Changing the destination needs approval, so return to Gate 2.
+If publishing fails partway, say what was and wasn't published and how to resume. If the destination can't be reached any more, leave the drafts as they are and ask whether to try again later or keep them as Markdown tickets. Changing the destination needs approval, so resume Review at step 4.
 
 ### 6. Summary: report the result
 
 Give the link to the epic or the single story, then the stories in order. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
+
+Include a brief engineering handover with the intended result, constraints and outstanding questions alongside the ticket links. For an external request, draft a stakeholder update explaining the agreed scope, any difference from the request and actual publication status. Promise no unconfirmed dates. Summarize how and when to check the product outcome, noting missing evidence. Draft only. Send nothing and schedule nothing.
 
 If the user then wants to change a published ticket or add more stories to this initiative, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Leave the published set alone.
