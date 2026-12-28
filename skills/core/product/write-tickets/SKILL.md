@@ -1,10 +1,10 @@
 ---
-name: write-stories
-description: Draft tickets in work order for an agreed goal, with an epic when there's more than one. Start only by name (/write-stories or $write-stories).
+name: write-tickets
+description: Draft tickets in work order for an agreed goal, with an epic when there's more than one. Start only by name (/write-tickets or $write-tickets).
 disable-model-invocation: true
 ---
 
-# Write Stories
+# Write Tickets
 
 Turn an agreed goal into draft tickets that a team can work from. Save them as files. Publish nothing.
 
@@ -67,7 +67,7 @@ Return a numbered list with each ticket's type, title, a link to its file, a one
 
 ## Change existing drafts
 
-Keep the existing type and format by default. Only for an unpublished draft without a key, correct a misclassified type when the user confirms it. Use the corrected type's template or the team's applicable format. Report affected links and dependencies. Require fresh review, destination mapping checks and approval before publishing. Never change the type of a published or keyed ticket. Change only what was asked, plus whatever it makes wrong elsewhere: links, dependencies, the epic's child list, or work that moved between tickets. Keep the user's own edits to the files. Leave published tickets alone, and say so if a change needs one. A proposed change to a published ticket counts as a draft, but the ticket itself stays as it is.
+Keep the existing type and format by default. Only for an unpublished draft without a key, correct a misclassified type when the user confirms it. Use the corrected type's template or the team's applicable format. Report affected links and dependencies. Require fresh review, destination mapping checks and approval before publishing. Never change the type of a published or keyed ticket. Change only what was asked, plus whatever it makes wrong elsewhere: links, dependencies, the epic's child list, or work that moved between tickets. Keep the user's own edits to the files. Leave published tickets alone, and say so if a change needs one. For a proposal to change a published ticket, edit only the requested parts of the working copy. Preserve the baseline, unrelated content and any separate comment. Report additional affected work to the caller before expanding the scope. Leave the published ticket untouched.
 
 Preserve an existing parent on every split or merge, including when only one new ticket remains. Only for a standalone set with no existing parent, if the set goes from one non-epic ticket to several, add an epic and move the shared problem and success measures into it. If it goes back to one, move them into the remaining ticket’s relevant sections and remove only an automatically added, unpublished draft epic without a key. Count every ticket this touches as changed.
 

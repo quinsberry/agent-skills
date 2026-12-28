@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update Tickets"
+  short_description: "Only on explicit requests naming update-tickets"
+  default_prompt: "Use $update-tickets. Help me change these published tickets, or add a ticket to this epic, and apply the changes once I approve them."
+policy:
+  allow_implicit_invocation: true

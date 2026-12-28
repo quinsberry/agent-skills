@@ -11,7 +11,7 @@ The user is a product owner. Assume they don't have the code and may not know th
 
 ## Needs
 
-- Core: `explore`, `plan` at `core/shared/<skill>/SKILL.md`; `write-stories`, `review-stories`, `publish-tickets` at `core/product/<skill>/SKILL.md`.
+- Core: `explore`, `plan` at `core/shared/<skill>/SKILL.md`; `write-tickets`, `review-tickets`, `publish-tickets` at `core/product/<skill>/SKILL.md`.
 - Internal: `approve-tickets`, `ticket-tracker` at `internal/<skill>/SKILL.md`.
 
 When a step needs a skill, read it directly at `../<skill>/SKILL.md` when installed side by side. Otherwise go up to this repo's `skills/` folder and use the paths above. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
@@ -96,18 +96,18 @@ On revisions, preserve the user's edits and update only the affected decisions a
 
 ### 3. Tickets: split the goal and write the drafts
 
-When resuming, reuse matching drafts and use `changes=` for revisions. Follow `write-stories` with the approved definition, any requested ticket types, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
+When resuming, reuse matching drafts and use `changes=` for revisions. Follow `write-tickets` with the approved definition, any requested ticket types, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
 
 Give the ticket list it returns as the stage summary, not separately.
 
 ### 4. Review: check the tickets and get them approved
 
-1. Give a fresh subagent the ticket paths, the approved definition and the team's own format, if the user confirmed one. Have it read `review-stories` and run it read-only. If delegation is unavailable, do the same review yourself and disclose the fallback.
-2. Check findings against the definition and tickets. Fix confirmed issues through `write-stories` with `changes=`, record reasons for dismissals and review affected tickets again with `only=`. Allow two fix rounds. Carry minor findings as notes.
-3. Resolve blockers before Gate 2. If any remain, explain what they prevent and pause with drafts intact. Group questions for the team into one ready-to-send message identifying who can answer them. When answers arrive, return to Definition for any changed scope or outcome. Otherwise record the answers in the definition, update affected drafts through `write-stories` and repeat their review.
+1. Give a fresh subagent the ticket paths, the approved definition and the team's own format, if the user confirmed one. Have it read `review-tickets` and run it read-only. If delegation is unavailable, do the same review yourself and disclose the fallback.
+2. Check findings against the definition and tickets. Fix confirmed issues through `write-tickets` with `changes=`, record reasons for dismissals and review affected tickets again with `only=`. Allow two fix rounds. Carry minor findings as notes.
+3. Resolve blockers before Gate 2. If any remain, explain what they prevent and pause with drafts intact. Group questions for the team into one ready-to-send message identifying who can answer them. When answers arrive, return to Definition for any changed scope or outcome. Otherwise record the answers in the definition, update affected drafts through `write-tickets` and repeat their review.
 4. Follow "Prepare the destination" in `publish-tickets`, reusing the connection where possible. If unavailable, keep the drafts and offer to retry later or use Markdown as the destination. Prepare the chosen destination before continuing. Follow "Sort the tickets" and settle any questions it raises. If the set, types, wording, parents or dependencies change, revisit affected decisions and repeat review, destination preparation and sorting for affected tickets before Gate 2. Skip repeat review for bookkeeping alone.
 5. **Gate 2.** Show which tickets cover each agreed outcome, briefly for a single ticket or as a compact table for a larger set. Resolve gaps or extra scope before approval. Follow `approve-tickets` with every new and unfinished ticket, its action, target and exact repairs from sorting, the prepared destination and any notes.
-6. Apply requested changes and drops through `write-stories`. Return to Definition if the agreed scope changes. Otherwise repeat steps 1–5 for affected work, checking coverage across the whole set and passing the prior approval record. Continue until every ticket is approved or dropped. A changed destination requires fresh approval for the whole set.
+6. Apply requested changes and drops through `write-tickets`. Return to Definition if the agreed scope changes. Otherwise repeat steps 1–5 for affected work, checking coverage across the whole set and passing the prior approval record. Continue until every ticket is approved or dropped. A changed destination requires fresh approval for the whole set.
 
 ### 5. Publish: create the approved tickets
 
@@ -121,4 +121,4 @@ Give the link to each ticket in work order, starting with the epic if present. A
 
 Include a brief engineering handover with the intended result, constraints and outstanding questions alongside the ticket links. For an external request, draft a stakeholder update explaining the agreed scope, any difference from the request and actual publication status. Promise no unconfirmed dates. Summarize how and when to check the product outcome, noting missing evidence. Draft only. Send nothing and schedule nothing.
 
-If the user then wants to change a published ticket or add more tickets to this initiative, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Leave the published set alone.
+If the user then wants to change a published ticket or add more tickets to this initiative, suggest `/update-tickets` (Claude Code) or `$update-tickets` (Codex). Leave the published set alone.

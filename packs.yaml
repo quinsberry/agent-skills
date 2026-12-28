@@ -10,4 +10,4 @@ packs:
   - id: product
     name: Product Owner
     description: Turn ideas and stakeholder requests into epics, stories, tasks, bugs and spikes, and keep them up to date.
-    skills: [start-initiative, update-stories]
+    skills: [start-initiative, update-tickets]

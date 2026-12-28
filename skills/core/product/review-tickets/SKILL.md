@@ -1,10 +1,10 @@
 ---
-name: review-stories
-description: Check whether epics, stories, tasks, bugs and spikes are ready for a team to start on, and list what's unclear, missing or untestable. Changes nothing. Start only by name (/review-stories or $review-stories).
+name: review-tickets
+description: Check whether epics, stories, tasks, bugs and spikes are ready for a team to start on, and list what's unclear, missing or untestable. Changes nothing. Start only by name (/review-tickets or $review-tickets).
 disable-model-invocation: true
 ---
 
-# Review Stories
+# Review Tickets
 
 Read the tickets as a developer who wasn't in the room. Could they start without asking the author anything? Return findings. Never edit a ticket.
 
@@ -13,6 +13,7 @@ Read the tickets as a developer who wasn't in the room. Could they start without
 - `tickets=<paths or text>`: what to review. Otherwise use the tickets in the conversation, or ask.
 - `definition=<text or file>`: the agreed goal, scope and success measures. Otherwise use the epic. If there's neither, skip the checks that need it and say so.
 - `format=<text or file>`: the team's own format, if the user confirmed one. Otherwise check against `ticket-format`.
+- `before=<paths>`: original versions of published tickets paired with their proposed edits.
 - `only=<paths>`: report on these tickets only, reading the others for context.
 
 ## Needs
@@ -23,6 +24,8 @@ Read the tickets as a developer who wasn't in the room. Could they start without
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Checks
+
+For each edit with `before=`, compare the proposal to its original, including relationships. Apply the checks below to the differences and their consequences. Flag unrequested changes. Block issues introduced by the edit that meet the blocking criteria and existing problems that make this change ambiguous or unsafe. Unrelated existing issues, including format defects, are at most minor observations. Keep the full checks for new tickets and tickets without a baseline.
 
 Read every ticket in full. Use its recorded type or the type supplied with pasted text. Ask if unclear, especially for stories and tasks. Then check:
 
@@ -51,6 +54,6 @@ Report only problems that would mislead or stop someone working from the ticket,
    - Fix: <the smallest change that solves it, or the question to answer first>
 ```
 
-**Blocking** means that a developer could build the wrong thing, couldn't start or couldn't tell when they're done. Any break from the format is also blocking. Everything else is minor. With no findings, return the first line and say what you checked.
+**Blocking** means that a developer could build the wrong thing, couldn't start or couldn't tell when they're done. Format violations are blocking within the review scope above. Everything else is minor. With no findings, return the first line and say what you checked.
 
 A question marked as blocking publication always makes the result **Not ready**, even if the ticket is otherwise fine. If a fix would change the agreed scope, say so instead of proposing new wording.

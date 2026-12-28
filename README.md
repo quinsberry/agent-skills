@@ -20,13 +20,13 @@ Works on a feature branch and opens a PR that's ready for review.
 
 For product owners. Turns your own idea or a stakeholder's request into a standalone ticket or an epic with stories, tasks, bugs and spikes, saved as Markdown files or published to Jira. It can also end in a clear "no". You don't need the code.
 
-![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Tickets: write-stories. 4, Review: review-stories and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: publish-tickets. 6, Summary: tickets ready for the team.](assets/workflows/start-initiative.svg)
+![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Tickets: write-tickets. 4, Review: review-tickets and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: publish-tickets. 6, Summary: tickets ready for the team.](assets/workflows/start-initiative.svg)
 
-## `update-stories`
+## `update-tickets`
 
-For product owners. Changes tickets the team already has, or adds a ticket to an existing epic. Tickets in progress get a comment instead of an edit, and finished ones are never touched.
+For product owners. Changes tickets the team already has, or adds a ticket to an existing epic. For work in progress, it recommends a comment, an edit with a comment once the team agrees, or a follow-up ticket. Finished tickets stay untouched.
 
-![update-stories in five stages. 1, Impact: the internal skill ticket-tracker reads the tickets and finds others the change affects. You approve what changes. 2, Rewrite: write-stories. 3, Review: review-stories and the internal skill approve-tickets. You approve the new text before anything is applied. 4, Publish: publish-tickets, only if there are new tickets. 5, Summary: tickets updated and the team informed.](assets/workflows/update-stories.svg)
+![update-tickets in five stages. 1, Impact: the internal skill ticket-tracker reads the tickets and finds others the change affects. You approve the scope except for simple editorial fixes. 2, Draft changes: write-tickets. 3, Review: review-tickets for substantial changes and the internal skill approve-tickets for all changes. You approve the new text before anything is applied. 4, Publish: publish-tickets, only if there are new tickets. 5, Summary: results and follow-ups.](assets/workflows/update-tickets.svg)
 
 ## Start a workflow
 
@@ -59,6 +59,8 @@ Choose the current project (`-p`) or global installation (`-g`). Each scope is m
 The first skill in each pack identifies it. The installer reads the official CLI's inventory each time and keeps no separate history. Updates refresh installed skills and ask before adding missing skills. Choosing All never subscribes you to future packs. Career and interview skills are outside the current packs.
 
 Review the names before confirming removal. Removing a pack preserves skills shared with remaining packs but can include skills you installed separately. Removing individual skills can break workflows. **Remove all** includes standalone skills from this repository, even those outside the packs. Untracked files and other sources are excluded.
+
+**Upgrading the product pack** — Run `npx @quinsberry/agent-skills update` and accept the missing skills. Verify that `update-tickets`, `write-tickets` and `review-tickets` are installed before removing the old `update-stories`, `write-stories` and `review-stories` copies individually in the same scope. Update saved prompts to use the new names. There are no aliases.
 
 ### Install directly with the official CLI
 
@@ -108,9 +110,9 @@ Combine core skills into a bigger job.
 | [`solo-dev`](skills/workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
 | [`start-initiative`](skills/workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
 | [`team-dev`](skills/workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
-| [`update-stories`](skills/workflows/update-stories/SKILL.md) | Change published tickets, or add a ticket to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Edits tickets that are to do, comments on ones in progress and never touches finished ones |
+| [`update-tickets`](skills/workflows/update-tickets/SKILL.md) | Change published tickets, or add a ticket to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Checks what the team has already started and preserves completed work |
 
-Ask for these workflows by name: `solo-dev`, `start-initiative`, `team-dev` and `update-stories`. For example, “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. The two development workflows accept an idea, issue or plan.
+Ask for these workflows by name: `solo-dev`, `start-initiative`, `team-dev` and `update-tickets`. For example, “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. The two development workflows accept an idea, issue or plan.
 
 “Use solo-dev. Do we need caching here?” starts with `explore`. Both development workflows use it when the problem is unclear, you question the need for a change or you want to challenge an idea. They can stop before branch or publication checks if no change is needed, you only wanted an assessment or essential evidence is missing.
 
@@ -118,7 +120,7 @@ Ask for these workflows by name: `solo-dev`, `start-initiative`, `team-dev` and 
 
 “Use start-initiative. Sales asked for an Excel export” starts by finding out why they need it. It asks where to put the ticket files before anything else. You approve twice: first the definition, then the tickets. Change a few tickets and the rest stay approved, unless your change affects them. Tickets stay as Markdown files or go to Jira. The Jira steps haven't been tested on a live Jira yet.
 
-“Use update-stories to add filters to the export story” starts by reading the ticket and finding others that the change affects. You approve twice: first what changes, then the exact text.
+“Use update-tickets to add filters to the export story” starts by reading the ticket and finding others that the change affects. You approve the scope, then the exact changes. For an isolated typo on one to-do ticket, you only approve the final edit.
 
 The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in. Only GitHub is supported for now: each PR skill keeps its host commands in `references/<host>.md`, so another host is a new file there.
 
@@ -138,9 +140,9 @@ Each does one job you may want to start on its own. Within this repository, they
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
 | [`review-pr`](skills/core/engineering/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-diff` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
-| [`review-stories`](skills/core/product/review-stories/SKILL.md) | Check whether tickets are ready for a team to start on. Lists what's unclear, missing or untestable, changes nothing |
+| [`review-tickets`](skills/core/product/review-tickets/SKILL.md) | Check whether tickets are ready for a team to start on. Lists what's unclear, missing or untestable, changes nothing |
 | [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
-| [`write-stories`](skills/core/product/write-stories/SKILL.md) | Draft Markdown tickets in work order, with an epic when there's more than one. Publishes nothing |
+| [`write-tickets`](skills/core/product/write-tickets/SKILL.md) | Draft Markdown tickets in work order, with an epic when there's more than one. Publishes nothing |
 
 ### Internal
 

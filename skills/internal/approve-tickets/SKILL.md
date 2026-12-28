@@ -25,7 +25,7 @@ Start with the destination and what approval will do. Show each action, its targ
 
 **First round.** List the whole set. Give each item a unique label. Use its tracker key when available, otherwise use `E` for a single epic and file numbers for tickets. Qualify repeated keys by site and assign unused numbers for missing or repeated labels. Keep labels stable across rounds, never reuse a dropped label and ask if a reply is ambiguous. For each ticket show its type, title as a link to the file, a one-line summary, what it depends on and any open questions. If the set has three tickets or fewer, also show each one in full. Otherwise say that the user can read the files or ask to see any ticket here.
 
-For a ticket with `before=`, always show what changes, with the text before and after, instead of the full text. Include changes of epic and dependencies, even when the wording stays the same. For a proposed comment, show the comment in full and which ticket it goes on.
+For a ticket with `before=`, always show what changes, with the text before and after, instead of the full text. Include changes of epic and dependencies, even when the wording stays the same. For a proposed comment, show the comment in full and which ticket it goes on. For a comment alone, omit the description comparison. For a combined edit and comment, show both under one label and approve the whole file together. Changing either part invalidates that approval.
 
 **Later rounds.** Before showing anything, compare every approved file with `approved` and look for affected tickets as [step 3](#3-check-the-approvals) describes. Any ticket that differs or is affected loses its approval. Then start with one line naming the tickets that are still approved. For each remaining ticket, show:
 

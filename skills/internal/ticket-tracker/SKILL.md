@@ -68,7 +68,7 @@ A change to a published ticket is written in separate files until the user appro
 ```
 <folder>/changes/
   <name>.md          the proposed text, or the proposed comment
-  <name>.before.md   the ticket's current text, exactly as read
+  <name>.before.md   the ticket's current title and description, exactly as read
 ```
 
 `<name>` is the ticket's file name, or its key if it has no file. Both files start with these fields:
@@ -78,12 +78,13 @@ A change to a published ticket is written in separate files until the user appro
 type: <epic | story | task | bug | spike>
 changes: <path to the ticket's file, or its key>
 url: <the ticket's address, if it has one>
-action: <edit | comment>
+action: <edit | comment | edit-and-comment>
 epic: <the ticket's epic, as in a draft>
 dependencies: <the tickets this ticket depends on, by path or key>
 ---
 ```
 
+- For `edit-and-comment`, put the edited text in the proposal body and the exact comment in a `comment: |-` multiline field in its header. Keep the comment separate from the description throughout writing, comparison and publication. Keep the pair of files until both actions and any record updates are verified. For a comment alone, the body holds the comment and the baseline holds the original title and description.
 - These are never tickets. Skip the `changes/` folder when looking for tickets or publishing new ones.
 - Write links as they'll be in the ticket itself, not relative to `changes/`.
 - `epic` in the `.before.md` file is the current epic. In the proposed text, it's the epic the ticket should have. Record current and intended dependencies the same way, including relationships absent from the description. For comments keep both fields unchanged.
