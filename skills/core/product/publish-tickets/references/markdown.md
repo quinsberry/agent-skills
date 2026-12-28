@@ -12,7 +12,7 @@ A file that's `to-do`, `in-progress` or `done` is finished. So is one with a `ke
 
 ## Check for existing copies and parents before approval
 
-A file is its own identity. For a new ticket under a live Markdown epic, include any list edit as a separate proposed change in the update workflow. When publishing on its own, leave the live epic alone and tell the user how to request the list update.
+A file is its own identity. For a new ticket under a live Markdown epic, a caller that updates published tickets includes any list edit as a separate proposed change. When publishing on its own, leave the live epic alone and tell the user how to request the list update.
 
 ## Preflight
 

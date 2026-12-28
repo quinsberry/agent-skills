@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Plan
 
-Use `grill` to settle the choices that shape the outcome. Return a plan someone can understand without reading the conversation. Stop there. Confirmation covers the record only and never authorizes implementation.
+Use `grill` to settle the choices that shape the outcome. Return a plan someone can understand without reading the conversation, then stop. Confirmation covers the record only and never authorizes implementation.
 
 ## Inputs
 
@@ -32,21 +32,27 @@ Follow `stage-boundaries` throughout, and `chat-style` for every reply.
 
 If the topic is itself a technical decision, that decision belongs here.
 
-## Workflow handoff
+## Caller handoff
 
 For a change the user wants to pursue, settle what it should accomplish, its scope and how to judge success. Reuse earlier findings and decisions. A choice is settled only if the user made it or accepted it knowing what it involves. Treat parts of the design that an agent introduced and the user never weighed as open, and check them like any other proposal.
 
-Follow the full process, including the confirmation in step 5. Add the success criteria, constraints and any delivery terms the workflow supplies to the summary the user confirms. If no open choice could change the outcome, skip the questions and go straight to that summary. Mark any success criteria you inferred as proposed. Don't ask again about anything the user already confirmed. If only the delivery terms are new, confirm just those. Then return the record and any ideas saved for later to the workflow instead of showing the record. If the user cancels or asks for a draft, stop the workflow.
+Follow the full [process](#process), with these differences:
 
-When a workflow returns here because a decision no longer holds, reopen only that decision and the ones that depend on it. Confirm the revised plan with the user, then return it with what changed, why and what it affects.
+- **Summary:** add the success criteria, constraints and any delivery terms the caller supplies. Mark any success criteria you inferred as proposed.
+- **Questions:** if no open choice could change the outcome, skip them and go straight to the summary.
+- **Confirmation:** still required, but don't ask again about anything the user already confirmed. If only the delivery terms are new, confirm just those.
+- **Record:** return it to the caller with any ideas saved for later. Don't show it in chat.
+- **Cancellation or a request for a draft:** stop, and have the caller stop too.
+
+When a caller returns here because a decision no longer holds, reopen only that decision and the ones that depend on it. Confirm the revised plan with the user, then return it with what changed, why and what it affects.
 
 ## Process
 
-1. Load the guidelines as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
-2. Start from the user's latest instructions, earlier decisions and supplied materials. Follow `select-relevant-skills` before researching trade-offs or asking about constraints. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
-3. Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. For something people install, store or upgrade, also cover how it's updated and removed, what happens to existing copies and what happens when someone bypasses it. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome.
-4. Track each accepted choice, its rationale and what depends on it. A recommendation or an unanswered question stays open. When an answer changes, discard superseded conclusions and revisit only affected choices.
-5. Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Handle any other reply as described in [Changes to the plan](#changes-to-the-plan). If the user already confirmed that summary, go straight to the record.
+1. **Load the guidelines** as described in [Needs](#needs). If the topic is missing, ask what to plan and wait.
+2. **Check the facts.** Start from the user's latest instructions, earlier decisions and supplied materials. Follow `select-relevant-skills` before researching trade-offs or asking about constraints. Check relevant facts against current sources using `grill`'s fact-finding instructions. Stop researching when more detail would no longer affect a choice. If sources conflict, explain the discrepancy and ask about the intended outcome where it remains unclear.
+3. **Ask.** Follow `grill`'s rounds. Establish the problem, who it affects and what success looks like before settling the approach. For a change to existing behavior, clarify what it replaces. For something people install, store or upgrade, also cover how it's updated and removed, what happens to existing copies and what happens when someone bypasses it. Ask only about gaps that could change the plan. Leave implementation details open unless they constrain the outcome.
+4. **Track decisions.** Record each accepted choice, its rationale and what depends on it. A recommendation or an unanswered question stays open. When an answer changes, discard superseded conclusions and revisit only affected choices.
+5. **Confirm.** Once the rounds are complete, summarize the goal and each decision in one line apiece. Ask whether this captures the agreement and wait. Handle any other reply as described in [Changes to the plan](#changes-to-the-plan). If the user already confirmed that summary, go straight to the record.
 
 If the user asks to wrap up early, skip further questions and return a **Draft**. List unresolved choices and missing evidence under **Open questions**, including what each blocks. If confirmation is pending, say so. If the user cancels, stop.
 
@@ -61,7 +67,7 @@ Save ideas that belong to a later stage as `stage-boundaries` describes.
 
 ## Record
 
-Show the record in chat. Keep **Goal** and **Decisions** even in a draft with no decisions yet. Omit empty sections and optional details. If `out=` was supplied, save the same record there and report the path.
+Show the record in chat, unless another skill called this one. Then return it as described in [Caller handoff](#caller-handoff). Keep **Goal** and **Decisions** even in a draft with no decisions yet. Omit empty sections and optional details. If `out=` was supplied, save the same record there and report the path.
 
 ```markdown
 # Plan — <short title>

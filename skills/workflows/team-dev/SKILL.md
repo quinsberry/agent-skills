@@ -18,13 +18,36 @@ When a step needs a skill, read it directly at `../<skill>/SKILL.md` when instal
 
 ## Stages
 
-Exploration, planning, refinement and implementation each settle one thing. The skill for each stage keeps the conversation there. This workflow decides when to move.
+The skill for each stage keeps the conversation on that stage. This workflow decides when to move.
 
-- **Entering a stage**, show its line before doing any of its work, in bold on its own line and exactly in this format: `team-dev - <stage name> <number>/7`. For example, **team-dev - Planning 2/7**. Show it once per entry, including when you move back, followed by the reason for going back.
-- **Stage names and numbers** are fixed: Exploration 1/7, Planning 2/7, Implementation 3/7, Review 4/7, Commit 5/7, Pull request 6/7, Summary 7/7. Exploration starts only when you use `explore`; the quick check before it needs no line. Planning covers the requirements, their approval and any task breakdown. It ends only when the user approves the requirements and, if the work was split, selects a task. Implementation starts with the execution plan and its approval, and includes verification. Fixes made during review, and their checks, stay in Review. Repeating verification and review from a later stage re-enters Review.
-- **Skipping a stage**, never renumber the others. Skip stages whose decisions are already settled and say why in a short note after the next stage's line. Never skip Planning or Implementation, since each needs its own approval.
-- **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it. If the work stops early at any stage, list the saved ideas.
-- **Moving back**, go to the earliest stage whose decision no longer holds, whichever step found the problem. Say why. Revisit only the affected decisions and keep finished work that remains valid. If a requirement, the scope or a success criterion changed, return to Planning, show the revised requirements and what changed, and get them approved. Refine again only if task boundaries changed. If only the approach changed, the approved requirements stand. In both cases, re-enter Implementation, resume `implement` at step 4 with the revised execution steps and wait for approval. Repeat verification and review for whatever the change affects.
+| Stage | Covers |
+| --- | --- |
+| Exploration | Work in `explore`. The quick check before it needs no stage line. |
+| Planning | The requirements, their approval and any task breakdown. Ends only when the user approves the requirements and, if the work was split, selects a task. |
+| Implementation | The execution plan, its approval, the edits and verification. |
+| Review | The review, its fixes and their checks. Repeating verification and review from a later stage re-enters Review. |
+| Commit | The commit of the reviewed change. |
+| Pull request | The push and the PR. |
+| Summary | The final report. |
+
+- **Stage names and numbers** are fixed: Exploration 1/7, Planning 2/7, Implementation 3/7, Review 4/7, Commit 5/7, Pull request 6/7, Summary 7/7. Never renumber them when you skip a stage.
+- **Entering a stage:** before doing any of its work, show its line in bold on its own line, exactly as `team-dev - <stage name> <number>/7`. For example, **team-dev - Planning 2/7**. Show it once per entry, including when you go back.
+- **Skipping a stage:** skip stages whose decisions are already settled. Say why in a short note after the next stage's line. Never skip Planning or Implementation, since each needs its own approval.
+- **Moving forward:** carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it. If the work stops early at any stage, list the saved ideas.
+
+### Going back
+
+Go to the earliest stage whose decision no longer holds, whichever step found the problem. Say why after the stage line.
+
+| What changed | Go to | Get approved |
+| --- | --- | --- |
+| A requirement, the scope or a success criterion | Planning | The revised requirements, showing what changed. Then the revised execution plan. |
+| Only the approach | Implementation, or stay there | The revised execution plan. The approved requirements stand. |
+
+- During Implementation, **Do the work** in `implement` defines which changes to the approach need approval.
+- Revisit only the affected decisions and keep finished work that remains valid. Refine again only if task boundaries changed.
+- To get the execution plan approved, resume `implement` at **Plan and wait for approval** with the revised execution steps.
+- Repeat verification and review for whatever the change affects.
 
 If going back shows the change is no longer worth making, stop. Report the edits already made and ask what to do with them. Never discard them yourself.
 
@@ -34,16 +57,16 @@ If going back shows the change is no longer worth making, stop. Report the edits
 
 Read the request, conversation, any supplied plan and relevant repository evidence. For a linked issue, follow [Read the issue](references/github.md#read-the-issue).
 
-Use the workflow handoff in `explore` if the problem is unclear, the user doubts the need for a change or they ask you to challenge the idea. Skip it when only requirements or implementation details remain open.
+Use the caller handoff in `explore` if the problem is unclear, the user doubts the need for a change or they ask you to challenge the idea. Skip it when only requirements or implementation details remain open.
 
-- Stop here if no change is needed, the user drops the idea, they only wanted an assessment or essential evidence is missing. Explain the conclusion or what evidence would resolve the question.
-- Otherwise, continue only when the user clearly wants to pursue a direction. This applies to smaller alternatives too. If their intent is unclear, ask what they want to pursue, if anything.
+- **Stop** if no change is needed, the user drops the idea, they only wanted an assessment or essential evidence is missing. Explain the conclusion or what evidence would resolve the question.
+- **Continue** only when the user clearly wants to pursue a direction, including a smaller alternative. If their intent is unclear, ask what they want to pursue, if anything.
 
 ### 2. Planning: agree on the requirements
 
 Follow the [GitHub delivery preflight](references/github.md#delivery-preflight-read-only). Record the starting branch, staged and unstaged changes and untracked files. Preserve unrelated work throughout, including commits already on a branch.
 
-Use the workflow handoff in `plan` to settle the goal, scope and success criteria. Pass it the target branch, base and publication as its delivery terms. Reuse settled requirements and carry any supplied execution steps to Implementation. Wait for the user to approve the requirements, even for a small, clear request, unless they already confirmed them. If only the delivery terms are new, confirm just those. This approval never authorizes edits.
+Use the caller handoff in `plan` to settle the goal, scope and success criteria. Pass it the target branch, base and publication as its delivery terms. Reuse settled requirements and carry any supplied execution steps to Implementation. Wait for the user to approve the requirements, even for a small, clear request, unless they already confirmed them. If only the delivery terms are new, confirm just those.
 
 If the approved work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Selecting a task approves that narrower scope. Carry only that task and its applicable constraints forward.
 
@@ -51,27 +74,27 @@ Use existing project docs. Create specs or tickets only when requested or requir
 
 ### 3. Implementation: make the change and prove the result
 
-Pass the approved requirements and any supplied execution steps to `implement` and follow it through step 4. Include verification and review fixes in the execution plan. Show it and wait for approval, even if the user just approved the requirements. Create no branch and edit nothing before then.
+1. Follow `implement` through **Plan and wait for approval**. Pass the approved requirements and any supplied execution steps. Include verification and review fixes in the execution plan. Create no branch and edit nothing until the user approves this plan, even if they just approved the requirements or selected a task.
+2. Prepare the branch as described in [GitHub](references/github.md). Check that the execution plan still applies on that branch.
+3. Continue the same `implement` run from **Do the work** through **Report**. Save its report for the final report instead of showing it separately.
+4. For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks.
 
-Once it's approved, prepare the branch as described in [GitHub](references/github.md). Check that the execution plan still applies on that branch. Continue the same `implement` run through steps 5–8. Save its step 8 report for the final report instead of showing it separately.
-
-If the approach changes materially, stay in this stage, explain why and get the revised execution plan approved. If a requirement, the scope or a success criterion changes, move back as described in [Stages](#stages).
-
-For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks. If required proof or checks remain blocked, pause before publication and explain what's missing and how to unblock it.
+If required proof or checks remain blocked, pause before publication. Explain what's missing and how to unblock it.
 
 ### 4. Review: check the whole proposed PR
 
-1. Inspect the index before staging. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
-2. Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Stop on an empty diff or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
-3. For the first review, start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria>`.
+1. **Stage the change.** Inspect the index first. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
+2. **Save the diff.** Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Stop on an empty diff or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
+3. **Run the first review.** Start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria>`.
    - **Context:** pass the names, locations and invocation limits of relevant user and project skills. Include the paths of `review-changes` and the skills it needs, to read in one step.
    - **Model and reasoning:** keep the session's model. Go one reasoning level higher if the change is:
      - **risky:** security, stored data, concurrency, public interfaces or code with many callers
      - **large:** over about 400 changed lines, excluding generated files and lockfiles
    - **Fallbacks:** if you can't raise the level, keep the session's. If you can't start a subagent, follow `review-changes` yourself. Report either one.
-4. Check findings against the code and record reasons for dismissals.
-   - **Fix:** for each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, move back as described in [Stages](#stages).
-   - **Re-review:** after fixes, or when a later stage repeats the review, repeat affected verification, restage the fixes and repeat steps 1–2. Send the same reviewer the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect. Use a fresh reviewer only if that one is unavailable or the requirements or approach changed.
+4. **Handle findings.** Check them against the code and record reasons for dismissals. For each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, follow [Going back](#going-back).
+5. **Re-review** after fixes, or when a later stage repeats the review. Repeat affected verification, then **Stage the change** with the fixes and **Save the diff**.
+   - **Same reviewer by default:** send the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect.
+   - **Fresh reviewer** only if the previous one is unavailable, or the requirements or approach changed.
    - **Limit:** allow two fix rounds after the initial review. If confirmed issues remain, pause with the findings and a recommendation. Never publish an unreviewed fix.
 
 ### 5. Commit: record the reviewed change

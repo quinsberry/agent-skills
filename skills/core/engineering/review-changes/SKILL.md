@@ -4,7 +4,7 @@ description: Review a code change for bugs, security and data-loss risks, scale 
 disable-model-invocation: true
 ---
 
-Work out what to review, pick the guidance that helps, and run the review. The result is a list of findings: this skill changes no code and writes nowhere except the optional `out` file and temporary diff files.
+Return a list of findings. This skill changes no code and writes nowhere except the optional `out` file and temporary diff files.
 
 The caller can be a person or another skill, such as an implementer checking its own work.
 
@@ -50,4 +50,4 @@ Follow `select-relevant-skills` for the changed behavior, technologies and risks
 
 Follow `review-diff` with `diff=<file> dir=<dir> intent="<intent>" guidance="<selected skill names, locations and invocation limits, or none>"`. Add `at=<ref>` unless you're reading the working tree, and `out=<path>` when given.
 
-Return its reply unchanged. If step 1 skipped any paths, add a last line: `Not reviewed: <paths>`.
+Return its reply unchanged. If **Get the diff** skipped any paths, add a last line: `Not reviewed: <paths>`.

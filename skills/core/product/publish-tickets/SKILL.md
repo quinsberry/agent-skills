@@ -73,7 +73,7 @@ Settle these with the user before going on. Never guess:
 - **A `key` from a different project or site than the destination.** Publishing would make a second copy. Ask whether to leave the ticket where it is and treat it as finished, or to move it in the tracker. If the user still wants a copy, make new draft files for it and leave the originals alone.
 - **New tickets for an epic that's done.** Ask whether to use it, create a new epic or stop.
 
-**Compare each finished ticket** you read with its file. If the wording differs, show the difference and say that the tracker's version is current. Leave both alone. If the user wants the file's version there, that's a change to a published ticket, not publishing. Suggest `/update-tickets` (Claude Code) or `$update-tickets` (Codex) for that.
+**Compare each finished ticket** you read with its file. If the wording differs, show the difference and say that the tracker's version is current. Leave both alone. If the user wants the file's version there, that's a change to a published ticket, not publishing. Say that it needs a separate ticket update.
 
 Before approval, run the reference's checks for existing copies and parent relationships. Reclassify any matches, report finished matches as above and include every proposed repair and its target in the approval. If sorting changes the set, types, parents or required values, repeat steps 2 and 3 for affected tickets before approval.
 
@@ -81,7 +81,7 @@ If every ticket is finished, report the links, statuses and any differences, the
 
 ### 4. Get approval
 
-New and unfinished tickets both need approval. Reuse `approved=` only when the destination, checksums, actions, targets, related ticket identities and exact repairs match the latest sort. Only verified progress from this run may substitute a newly assigned key for an approved new file. Return to the calling workflow for any changed approval.
+New and unfinished tickets both need approval. Reuse `approved=` only when the destination, checksums, actions, targets, related ticket identities and exact repairs match the latest sort. Only verified progress from this run may substitute a newly assigned key for an approved new file. Return to the caller for any changed approval.
 
 Otherwise follow `approve-tickets` with those tickets and the destination. Name the finished ones, and say that they won't change. Approval from an earlier conversation doesn't count.
 

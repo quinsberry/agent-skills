@@ -6,16 +6,14 @@ disable-model-invocation: true
 
 ## Overview
 
-Do the work the user asked for. The **gate** is the spine: nothing is changed until the user approves the plan. Every step before it only reads and asks.
-
-The task can be anything: code, docs, config, research, a file to write. This skill doesn't review its own code changes; a caller that wants a review runs one after it.
+Do the work the user asked for: code, docs, config, research or anything else. Change nothing until the user approves the execution plan. Every step before that only reads and asks. This skill doesn't review its own code changes; a caller that wants a review runs one after it.
 
 ## Inputs
 
 All optional. A person usually passes none; a calling skill can pass these.
 
-- `plan=<text or file>`: supply agreed decisions (goal, requirements, constraints and success criteria), execution steps (files and checks), or both. Without it, use the conversation. Step 4 still requires approval to make changes.
-- `allow-dirty`: skip step 3. For a caller that runs this skill several times in a row on the same tree, where the earlier runs' changes are expected, or one that already recorded existing changes and keeps them separate.
+- `plan=<text or file>`: supply agreed decisions (goal, requirements, constraints and success criteria), execution steps (files and checks), or both. Without it, use the conversation. A supplied plan still needs approval in **Plan and wait for approval**.
+- `allow-dirty`: skip **Check the starting point**. For a caller that runs this skill several times in a row on the same tree, where the earlier runs' changes are expected, or one that already recorded existing changes and keeps them separate.
 
 ## Needs
 
@@ -67,15 +65,22 @@ Adds: <each new dependency, config file, stored state or hand-maintained file> i
 
 Before listing anything under `Adds`, check whether the project, its tools or its data already cover the need, or whether it can be derived or generated. Judge this for the environment where the code runs. If you could do without it at some cost, name the cost so the user can choose. For new code or packages, name the existing file whose language and layout you follow.
 
-Every step has a `verify` check that proves it worked. Confirming the requirements alone does not authorize changes. Then ask for approval and **wait**. Always, even for a one-line task.
+Every step needs a `verify` check that proves it worked. Ask for approval and **wait**, even for a one-line task or if the user already confirmed the requirements.
 
-If the user asks for changes, show the revision as `chat-style` describes. Approval then covers the whole revised plan. Don't start until they approve.
+If the user asks for changes, show the revision as `chat-style` describes. Then wait again. Approval covers the whole revised plan.
 
 ### 5. Do the work
 
-Follow the approved plan and `think-first`. If you find that the plan has to change in a real way (a new step, a different approach, a file outside the plan, something new that belongs under `Adds`), stop, say why, and get approval for the change. Small details inside a step don't need it.
+Follow the approved plan and `think-first`. Stop, say why and get approval if the plan needs any of these:
 
-If an agreed requirement, the scope, a success criterion or a task boundary no longer holds, a new execution step can't fix that. Stop editing and hand over as `stage-boundaries` describes. Say which finished work stays valid. When the revised decisions come back, return to step 4: keep that work, revise only the affected steps and get approval before resuming.
+- a new step
+- a different approach
+- a file outside the plan
+- something new that belongs under `Adds`
+
+Small details inside a step don't need approval.
+
+If an agreed requirement, the scope, a success criterion or a task boundary no longer holds, a new execution step can't fix that. Stop editing and hand over as `stage-boundaries` describes. Say which finished work stays valid. When the revised decisions come back, return to **Plan and wait for approval**. Keep that work, revise only the affected steps and get approval before resuming.
 
 ### 6. Verify
 

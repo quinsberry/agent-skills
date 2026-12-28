@@ -24,9 +24,9 @@ Follow `stage-boundaries` throughout, and `chat-style` for every reply.
 - **This stage settles** what the problem is and whether it's worth solving.
 - **Later stages settle** requirements and scope (planning), task breakdown (refinement) and technical approach (implementation).
 
-## Workflow handoff
+## Caller handoff
 
-When a workflow asks whether a change is worth pursuing, return what the evidence supports, any essential evidence still missing and what the user wants to pursue, if known. Include any ideas saved for later stages. Distinguish your recommendation from the user's choice. Leave the decision to continue to the calling workflow.
+When a calling skill asks whether a change is worth pursuing, return what the evidence supports, any essential evidence still missing and what the user wants to pursue, if known. Include any ideas saved for later stages. Distinguish your recommendation from the user's choice. The caller decides whether to continue.
 
 ## Explore the question
 

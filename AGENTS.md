@@ -12,7 +12,7 @@ For upstream reviews, compare the [last reviewed revision](https://github.com/ag
 | `core` | One job a user might reasonably start independently | `internal` | By name only |
 | `workflows` | Combine core skills into a larger job | `core`, `internal` | By name or plain text unless restricted |
 
-Examples of internal skills include writing guidelines, asking questions, fetching a PR and making a commit. Choose `internal` even for commands if only another skill consumes the result (JSON, a fetched checkout) or a workflow always serves users better. Internal files must never name another repo skill, including callers.
+Examples of internal skills include writing guidelines, asking questions, fetching a PR and making a commit. Choose `internal` even for commands if only another skill consumes the result (JSON, a fetched checkout) or a workflow always serves users better. Internal files must never name another repo skill, including callers. Core files must never name a workflow or assume one is running them. Refer to "the caller" instead.
 
 Keep invocation limits consistent in `SKILL.md` and `agents/openai.yaml`.
 

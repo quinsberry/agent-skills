@@ -53,7 +53,7 @@ First use `ticket-tracker` to find tickets about the same problem, even if you t
 
 Skip `explore` only when the problem, who has it and why it's worth solving are all clear, and the user has decided to go ahead. This applies equally to the user's own ideas and to requests from others. A request that names only a solution doesn't qualify. Say why you skipped it after the next stage's line.
 
-Otherwise use the workflow handoff in `explore`. If only one of those points is missing, settle that one and move on.
+Otherwise use the caller handoff in `explore`. If only one of those points is missing, settle that one and move on.
 
 - **The user's own idea**: test the assumption that would matter most if it were wrong.
 - **Someone else's request**: find the problem behind it. When only the requester can answer something essential, write the questions so the user can send them as they are. Then pause and stay in this stage until there's an answer.
@@ -72,7 +72,7 @@ When the request came from someone else and the answer is "not yet" or "no", als
 
 ### 2. Definition: agree on the goal and scope
 
-If needed, agree on the initiative folder now using "Choose the folder" in `ticket-tracker`. If this reveals existing work the user wants to continue, apply the resume instructions in Setup before confirming the definition. Pass the folder and intended destination to `plan` as delivery terms. Use its workflow handoff to settle the problem, users, goal, scope, exclusions and success measures. Reuse earlier decisions and resolve discrepancies with existing drafts.
+If needed, agree on the initiative folder now using "Choose the folder" in `ticket-tracker`. If this reveals existing work the user wants to continue, apply the resume instructions in Setup before confirming the definition. Pass the folder and intended destination to `plan` as delivery terms. Use its caller handoff to settle the problem, users, goal, scope, exclusions and success measures. Reuse earlier decisions and resolve discrepancies with existing drafts.
 
 For a task, agree on the operational result and who needs it. For a bug, establish the observed failure and expected behavior even if reproduction steps are unknown. For a spike, define the question, boundaries and evidence or decision needed. Its unanswered question is the work itself. Apply product metrics and journey checks only where relevant.
 

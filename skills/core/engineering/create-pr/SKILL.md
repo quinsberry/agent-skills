@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Create PR
 
-Publish the committed change and return the verified PR link. Running this skill authorizes pushing the task branch and opening a new PR without another prompt. A workflow can pass its publication approval and any agreed update to an existing PR.
+Publish the committed change and return the verified PR link. Running this skill authorizes pushing the task branch and opening a new PR without another prompt. A caller can pass its publication approval and any agreed update to an existing PR.
 
 ## Inputs
 

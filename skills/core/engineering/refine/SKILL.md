@@ -13,7 +13,7 @@ Use the conversation, issue or supplied plan. Return a breakdown in chat. Don't 
 - `grill` for questions that affect the breakdown.
 - `stage-boundaries` for staying on this stage's purpose.
 
-Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. If one is missing, stop and name the skill to install.
+Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
 
 ## Boundaries
 

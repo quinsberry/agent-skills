@@ -43,7 +43,7 @@ Search the project for each new title. Show exact and near matches and ask which
 For every unfinished ticket, compare the live ticket with the intended result, allowing for the conversions above.
 
 - If everything matches, verify it and mark the file published without writing to Jira, even if work has started.
-- If the mapped type differs, work has started, wording differs or a relationship conflicts, show the differences. Offer to accept the live version as published and mark the file accordingly, or stop. Only after acceptance suggest the update workflow for any further changes.
+- If the mapped type differs, work has started, wording differs or a relationship conflicts, show the differences. Offer to accept the live version as published and mark the file accordingly, or stop. Only after acceptance, say that any further changes need a separate ticket update.
 - Otherwise show each missing parent, dependency or file link replacement for approval. Preserve existing relationships.
 
 ## Preflight
