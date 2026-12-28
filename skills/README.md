@@ -14,7 +14,6 @@ Combine core skills into a bigger job.
 
 | Skill | What it does |
 |---|---|
-| [`commit-changes`](workflows/commit-changes/SKILL.md) | Commit staged changes or stage only the current task's files first. Write the message from the staged diff |
 | [`solo-dev`](workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
 | [`start-initiative`](workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
 | [`team-dev`](workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
@@ -49,6 +48,7 @@ Each does one job you may want to start on its own. Call them by name, such as `
 | Skill | What it does |
 |---|---|
 | [`address-pr-comments`](core/engineering/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, the skill makes and verifies the changes you approve, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
+| [`commit-changes`](core/engineering/commit-changes/SKILL.md) | Commit staged changes or stage only the current task's files first. Write the message from the staged diff |
 | [`create-pr`](core/engineering/create-pr/SKILL.md) | Push the current branch's existing commits and open a ready-for-review GitHub PR. Asks before updating an existing PR and returns the verified link |
 | [`explore`](core/shared/explore/SKILL.md) | Clarify a vague problem, challenge an idea, find the problem behind someone else's request or decide whether it's worth pursuing. Can end with a simpler alternative or a question worth testing. Creates no files |
 | [`implement`](core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |

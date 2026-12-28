@@ -2,3 +2,5 @@ interface:
   display_name: "Commit Changes"
   short_description: "Commit changes with a terse Conventional Commits message"
   default_prompt: "Use $commit-changes to commit my changes."
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,7 @@
 ---
 name: commit-changes
-description: Commit staged changes or, if none, the current task's files with a Conventional Commits message. Use for /commit-changes or requests like "commit this".
+description: Commit staged changes or, if none, the current task's files with a Conventional Commits message. Start only by name (/commit-changes or $commit-changes).
+disable-model-invocation: true
 ---
 
 ## Needs

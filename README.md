@@ -46,10 +46,6 @@ Install for the current project (`-p`) or globally (`-g`). Use the same command 
 
   </details>
 
-- **[`commit-changes`](skills/workflows/commit-changes/SKILL.md)**: commit what you have with a Conventional Commits message.
-
-Two PR skills start only by name: [`review-pr`](skills/core/engineering/review-pr/SKILL.md) reviews someone else's PR, and [`address-pr-comments`](skills/core/engineering/address-pr-comments/SKILL.md) works through the review comments on yours, then commits the changes and posts the replies you approve. The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in, and support only GitHub for now.
-
 ### Product owners
 
 - **[`start-initiative`](skills/workflows/start-initiative/SKILL.md)**: turn your own idea or a stakeholder's request into a standalone ticket or an epic with stories, tasks, bugs and spikes. It can also end in a clear "no". You don't need the code.
