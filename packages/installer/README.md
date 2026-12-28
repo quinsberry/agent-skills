@@ -5,19 +5,38 @@ Install and manage packs from [quinsberry/agent-skills](https://github.com/quins
 ## Usage
 
 ```bash
-npx @quinsberry/agent-skills              # Open the menu
-npx @quinsberry/agent-skills add solo     # Solo development
-npx @quinsberry/agent-skills add team     # Team development
-npx @quinsberry/agent-skills add product  # Product Owner
-npx @quinsberry/agent-skills add all      # All currently offered packs
+npx @quinsberry/agent-skills              # Install or manage packs
+npx @quinsberry/agent-skills add          # Pick one or more packs
+npx @quinsberry/agent-skills add solo     # Local development and commits
+npx @quinsberry/agent-skills add team     # Branches, pull requests and reviews
+npx @quinsberry/agent-skills add product  # Product Owner: epics, stories, tasks, bugs and spikes
+npx @quinsberry/agent-skills add all      # All packs currently offered
 npx @quinsberry/agent-skills list
 npx @quinsberry/agent-skills update
-npx @quinsberry/agent-skills remove       # Choose packs or individual skills
+npx @quinsberry/agent-skills remove       # Pick packs or individual skills
+npx @quinsberry/agent-skills remove solo
+npx @quinsberry/agent-skills remove all   # Every tracked installation from this repo
 ```
 
-Choose the current project (`-p`) or global installation (`-g`). Updates ask before adding missing skills. Choosing All never subscribes you to future packs.
+Choose the current project (`-p`) or global installation (`-g`). Each scope is managed across agents.
 
-Review the removal preview. Removing a pack keeps dependencies shared with remaining packs but can remove skills installed separately. **`remove all` removes every tracked skill from this repository in the selected scope**, including standalone skills.
+### Add
+
+Adding a pack skips skills already present in that scope. To install existing skills for another agent, use the [official CLI directly](https://github.com/quinsberry/agent-skills/blob/main/skills/README.md#install-without-packs). Career and interview skills are outside the current packs.
+
+### Update
+
+Updates refresh installed skills and ask before adding missing skills. Choosing All never subscribes you to future packs.
+
+### Remove
+
+Review the names before confirming removal. Removing a pack preserves skills shared with remaining packs but can include skills you installed separately. Removing individual skills can break workflows.
+
+**`remove all` removes every tracked skill from this repository in the selected scope**, including standalone skills outside the packs. Untracked files and other sources are excluded.
+
+### Upgrade the product pack
+
+Run `npx @quinsberry/agent-skills update` and accept the missing skills. Verify that `update-tickets`, `write-tickets` and `review-tickets` are installed before removing the old `update-stories`, `write-stories` and `review-stories` copies individually in the same scope. Update saved prompts to use the new names. There are no aliases.
 
 ## Run locally
 
@@ -47,7 +66,7 @@ packs:
     skills: [solo-dev, commit-changes]
 ```
 
-Put the primary workflow first. The installer detects a pack by looking for that workflow in the official CLI’s inventory. It keeps no separate installation history. List additional skills directly when they should accompany the workflow. The installer follows backtick-quoted skill names in each `## Needs` section recursively and deduplicates shared dependencies.
+Put the primary workflow first. The installer detects a pack by looking for that workflow in the official CLI’s inventory. It reads that inventory each time and keeps no separate installation history. List additional skills directly when they should accompany the workflow. The installer follows backtick-quoted skill names in each `## Needs` section recursively and deduplicates shared dependencies.
 
 After adding, moving, renaming or deleting skills, update affected references and pack entries. Check paths in prose manually. Renaming a skill does not migrate existing installations.
 

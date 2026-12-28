@@ -22,7 +22,7 @@ Keep invocation limits consistent in `SKILL.md` and `agents/openai.yaml`.
 
 ## Layout and dependencies
 
-Use `skills/<layer>/<name>/`. Match frontmatter `name` to the kebab-case folder. Crowded layers may add one domain folder, e.g. `core/<domain>/<name>/`. CLI discovery allows at most two directories between `skills/` and the skill. Use `core/shared/` for core skills shared across workflow domains. Add new skills to their layer's table in `README.md`.
+Use `skills/<layer>/<name>/`. Match frontmatter `name` to the kebab-case folder. Crowded layers may add one domain folder, e.g. `core/<domain>/<name>/`. CLI discovery allows at most two directories between `skills/` and the skill. Use `core/shared/` for core skills shared across workflow domains. Add new skills to their layer's table in `skills/README.md`. List new workflows in the root `README.md` too.
 
 - `SKILL.md` is required. Keep the process and output contract here.
 - `agents/openai.yaml` holds Codex UI metadata under `interface` (`display_name`, `short_description`, `default_prompt` as applicable).
@@ -61,7 +61,7 @@ Run every applicable check. Run `bun install` in each affected package first if 
 - **Skill edits** — Run `bun run check` in `packages/utils`. Manually check `agents/openai.yaml` for duplicate keys.
 - **Utility script edits** — Run `bun run check` in `packages/utils`.
 - **Skill additions, moves, renames, deletions or changes to `## Needs` or `packs.yaml`** — Run `bun run check` in `packages/installer` with Bun 1.5 or later.
-- **Diagram updates** — With `packages/utils` dependencies installed, run `packages/utils/src/generate-workflow-diagrams.ts` then `packages/utils/src/generate-workflow-diagrams.ts --check` from the repo root. Include generated SVGs, remove obsolete ones and update `README.md` alt text and captions as needed.
+- **Diagram updates** — With `packages/utils` dependencies installed, run `packages/utils/src/generate-workflow-diagrams.ts` then `packages/utils/src/generate-workflow-diagrams.ts --check` from the repo root. Include generated SVGs, remove obsolete ones and update alt text and captions in the root `README.md` as needed. See the [utilities README](packages/utils/README.md) for details.
 
 ## Commits
 
