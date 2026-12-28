@@ -38,8 +38,8 @@ Read every ticket in full. Use its recorded type or the type supplied with paste
    - Spike — Are the question, boundaries, evidence to gather and expected decision or deliverable clear? Neither an answer nor a timebox is required.
    - Epic — Do the goal, scope and success measures agree with any listed children?
 4. **Type.** Flag missing or ambiguous types and mismatches with the agreed result. Never reject a task for lacking a user-facing feature.
-5. **Fit with the goal.** Every agreed outcome is covered, and nothing goes beyond the scope. Where the definition and a ticket disagree, name both.
-6. **The set as a whole.** Child tickets don't overlap or contradict each other. Every link works. No ticket depends on a later one or on itself through others.
+5. **Fit with the goal.** Every agreed outcome is covered, and nothing goes beyond the scope. Check whether an example became an extra obligation or narrowed a general rule to the cases listed. Where the definition and a ticket disagree, name both.
+6. **The set as a whole.** No two tickets require the same work or contradict each other. For each dependency, identify the result the dependent ticket needs. Flag links that impose an order without a real prerequisite. Every link works. No ticket depends on a later one or on itself through others.
 7. **Unsupported claims.** Numbers, quotes and technical statements come from the definition or another named source. Mark missing facts as unknown. Only questions that could change the agreed scope of this work block publication.
 
 ## Findings

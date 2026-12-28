@@ -32,6 +32,7 @@ The `#` line is the ticket's title. It's required.
 ## Writing rules
 
 - **Stand alone.** Someone who missed every conversation can understand the ticket. Don't write "as discussed".
+- **Keep relevant details.** Cut text that adds nothing to the reader’s understanding of the problem or what to do, check or decide. Keep explicit exclusions and compatibility guarantees that define the scope.
 - **Make criteria checkable.** Each one describes a single result that someone can see and answer yes or no to. Replace words like "fast", "easy" and "properly" with what they mean here. Cover what happens when things go wrong if the user would notice.
 - **Describe results, not the build.** Keep technical details needed to identify the work, reproduce a failure or specify evidence. Leave out unsolicited design choices and estimates.
 - **Never invent facts.** Use numbers, quotes, dates and names only when someone supplied them or you checked them. Write "not measured yet" when a current value is unknown.

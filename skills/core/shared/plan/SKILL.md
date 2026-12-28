@@ -98,4 +98,4 @@ Show the record in chat. Keep **Goal** and **Decisions** even in a draft with no
 1. <agreed action, in dependency order>
 ```
 
-Put each decision after the choices it depends on. Use the project's terms and preserve exact names that matter to the agreement. Leave out the interview transcript, incidental research and options that were merely discussed, except ideas saved for a later stage. Never invent reasons, success criteria, owners or follow-up work to fill the template.
+Put each decision after the choices it depends on. Use the project's terms and preserve exact names that matter to the agreement. Cut details that don’t help someone understand the goal, scope, decisions, reasons or what to do, check or decide next. Leave out the interview transcript, incidental research and options that were merely discussed, except ideas saved for a later stage. Never invent reasons, success criteria, owners or follow-up work to fill the template.

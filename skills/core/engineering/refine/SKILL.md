@@ -26,8 +26,9 @@ Follow `stage-boundaries` throughout.
 ## Process
 
 1. Identify the desired outcomes, constraints and exclusions. Check existing behavior and project conventions. Use `grill` only if a missing decision changes task boundaries, dependencies or acceptance criteria.
-2. Keep one task if the work fits one review. Otherwise split by observable outcome. Keep tests and required documentation with the behavior they cover. Each task should leave the project working once its prerequisites are met.
-3. Order prerequisites first. Check that every agreed outcome is covered, no task depends on a later one, and each can be verified without unfinished work. Recommend a first ready task and say why.
+2. Keep one task if the work is manageable to implement and review together. Otherwise split by observable outcome. Use examples to check a general rule without narrowing it or creating a task per example. Keep tests and required documentation with the behavior they cover. Each task should leave the project working once its prerequisites are met.
+3. Assign each shared result to one task that needs it. Split it out if it can be verified independently and doing so lets other tasks proceed in parallel.
+4. Order prerequisites first. Check that every agreed outcome is covered, no task depends on a later one, and each can be verified without unfinished work. Recommend a first ready task and say why. When tasks can proceed in parallel, say which ones and when.
 
 ## Result
 
@@ -35,7 +36,7 @@ Repeat this for each task. Use stable IDs so a caller can select one.
 
 - **T1 — <outcome>**
   - Scope — what changes and what stays out
-  - Depends on — earlier task IDs and external prerequisites, or none
+  - Depends on — earlier task IDs and external prerequisites, with the result needed from each, or none
   - Acceptance criteria — observable results and how to check each one
 
 Flag any blocked tasks and what would unblock them. List ideas saved for later under the task they concern. Task selection never authorizes edits.

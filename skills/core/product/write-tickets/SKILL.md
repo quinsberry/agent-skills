@@ -53,7 +53,9 @@ Use the requested type when supplied. Otherwise choose by the agreed result. Ask
 - **Spike** — Gather evidence for a bounded question. Separate any eventual implementation from the research.
 - **Epic** — Group related tickets under a common goal. Honor an explicit request for just the epic, leaving the child list empty until agreed.
 
-Cover each agreed outcome once. Put prerequisites first, then order independent work by value. Link only genuine dependencies, including across types. Save other ideas for later.
+Cover each agreed outcome once. Keep the full scope of a general rule. Use examples to illustrate it, and give a case its own requirement only when it has distinct agreed behavior or constraints.
+
+Assign each shared result to one ticket. Mark it as a prerequisite only for tickets that need that result, regardless of type. Put prerequisites first, then order independent work by value. Save other ideas for later.
 
 ### 3. Write the drafts
 
@@ -63,7 +65,7 @@ Follow `ticket-format` for the text, and `ticket-tracker` for the folder, file n
 
 Read the files back. Confirm that they follow the format, the type matches the agreed work, every link works and every agreed outcome is covered.
 
-Return a numbered list with each ticket's type, title, a link to its file, a one-line summary and what it depends on. Add the questions for the team, those that block publishing first, and the ideas saved for later. Say that these are drafts and nothing was published.
+Return a numbered list with each ticket's type, title, a link to its file, a one-line summary and what it needs from each prerequisite. When tickets can proceed in parallel, say which ones and when. Add the questions for the team, those that block publishing first, and the ideas saved for later. Say that these are drafts and nothing was published.
 
 ## Change existing drafts
 
