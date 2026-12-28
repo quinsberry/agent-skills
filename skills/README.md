@@ -71,6 +71,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`approve-pr-comments`](internal/approve-pr-comments/SKILL.md) | Show every PR comment draft and record which ones you approve, edit or drop, including bringing back ones marked as duplicates. Waits for your explicit approval and posts nothing |
 | [`approve-tickets`](internal/approve-tickets/SKILL.md) | Show draft tickets and record which ones you approve, change or drop. Asks again only about tickets that changed or were affected |
 | [`assess-comment`](internal/assess-comment/SKILL.md) | Judge one review comment against the code (agree, partly agree, disagree) with evidence, and propose a change with a plan or a reply only. Changes nothing |
+| [`chat-style`](internal/chat-style/SKILL.md) | How chat replies, plans and approval requests read: the answer or decision first, nothing repeated, risks always shown, and only the changes after a revision |
 | [`draft-pr-comments`](internal/draft-pr-comments/SKILL.md) | Turn review findings into PR comment drafts, each placed on a line inside the diff, or made a review-body summary when it can't be |
 | [`fetch-pr`](internal/fetch-pr/SKILL.md) | Pin a PR at its head commit and get its code, to read (no checkout, temp clone if needed) or to edit (head branch checked out). Returns metadata, a diff file and the intent |
 | [`fetch-pr-comments`](internal/fetch-pr-comments/SKILL.md) | Fetch every review thread, review summary and conversation comment on a PR, all pages, as one host-neutral JSON file |

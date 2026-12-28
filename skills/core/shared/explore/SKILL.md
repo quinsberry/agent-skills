@@ -13,12 +13,13 @@ Help the user understand what, if anything, is worth changing. A clearer questio
 - `grill` for checking facts and asking questions in rounds.
 - `select-relevant-skills` for finding and reusing relevant expertise.
 - `stage-boundaries` for staying on this stage's purpose.
+- `chat-style` for writing replies that are quick to read.
 
 Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Boundaries
 
-Follow `stage-boundaries` throughout.
+Follow `stage-boundaries` throughout, and `chat-style` for every reply.
 
 - **This stage settles** what the problem is and whether it's worth solving.
 - **Later stages settle** requirements and scope (planning), task breakdown (refinement) and technical approach (implementation).

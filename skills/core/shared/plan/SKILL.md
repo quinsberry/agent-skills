@@ -18,12 +18,13 @@ Use `grill` to settle the choices that shape the outcome. Return a plan someone 
 - `grill`: how to ask the rounds of questions and when they're done.
 - `select-relevant-skills`: how to select and reuse relevant user and project skills.
 - `stage-boundaries`: how to stay on this stage's purpose.
+- `chat-style`: how to write replies that are quick to read.
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Boundaries
 
-Follow `stage-boundaries` throughout.
+Follow `stage-boundaries` throughout, and `chat-style` for every reply.
 
 - **This stage settles** what the change should do, its scope, its constraints and how to judge success.
 - **Later stages settle** task breakdown (refinement), and files, libraries, code structure and execution steps (implementation). A technical choice belongs here when it changes what the user gets, such as whether data stays on the device or syncs.
@@ -54,7 +55,7 @@ If the user asks to wrap up early, skip further questions and return a **Draft**
 Apply this while the summary awaits confirmation, and again if the user returns to the plan after the record:
 
 - **Question**: answer it. A question changes no decision and never counts as confirmation. If confirmation is still pending, ask for it again.
-- **Correction, addition or new idea that belongs in this stage**: add it to `grill`'s design tree and run its rounds on that part and the decisions it affects. Check for blind spots and conflicts with settled choices, even if the user has already decided to include it. Leave everything else settled. Skip the questions if no open choice could change the outcome. Then show the revised summary, say what changed and wait for confirmation. If the record was already returned, return an updated one.
+- **Correction, addition or new idea that belongs in this stage**: add it to `grill`'s design tree and run its rounds on that part and the decisions it affects. Check for blind spots and conflicts with settled choices, even if the user has already decided to include it. Leave everything else settled. Skip the questions if no open choice could change the outcome. Then show the revision as `chat-style` describes and wait for confirmation, which covers the whole revised summary. If the record was already returned, return an updated one.
 
 Save ideas that belong to a later stage as `stage-boundaries` describes.
 

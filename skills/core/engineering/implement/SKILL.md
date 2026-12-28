@@ -23,12 +23,13 @@ All optional. A person usually passes none; a calling skill can pass these.
 - `grill`: how to ask questions.
 - `select-relevant-skills`: how to select and reuse relevant user and project skills.
 - `stage-boundaries`: how to stay on this stage's purpose.
+- `chat-style`: how to write replies that are quick to read.
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Boundaries
 
-Follow `stage-boundaries` throughout.
+Follow `stage-boundaries` throughout, and `chat-style` for every reply.
 
 - **This stage settles** the technical approach, execution steps and checks.
 - **Settled earlier**: the goal, requirements, scope and success criteria (planning) and task boundaries (refinement).
@@ -68,7 +69,7 @@ Before listing anything under `Adds`, check whether the project, its tools or it
 
 Every step has a `verify` check that proves it worked. Confirming the requirements alone does not authorize changes. Then ask for approval and **wait**. Always, even for a one-line task.
 
-If the user asks for changes, revise and show the full plan again. Don't start until they approve.
+If the user asks for changes, show the revision as `chat-style` describes. Approval then covers the whole revised plan. Don't start until they approve.
 
 ### 5. Do the work
 
