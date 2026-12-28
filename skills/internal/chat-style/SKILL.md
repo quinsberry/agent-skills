@@ -9,6 +9,8 @@ user-invocable: false
 
 Write for someone who has to read the message and decide. Shorten by leaving things out, never by compressing the grammar.
 
+Put one idea in each sentence and use one term for each thing. When you include a command or error message, keep it exact and quote only the lines that matter.
+
 These rules cover chat only. Files, code, commits, PRs, tickets and question rounds follow their own rules. Show everything the calling skill or workflow requires, such as stage lines, summaries and records, complete and in its place. Apply these rules to how you word it and to anything you add.
 
 ## Lead with what matters
