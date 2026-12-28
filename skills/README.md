@@ -93,7 +93,7 @@ Read the skill dependencies from left to right. Workflows can use both core and 
 
 `explore`, `plan`, `implement`, `review-changes` and `review-pr` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
 
-![Skill dependency graph](../skill-graph.svg)
+![Skill dependency graph](../assets/skill-dependencies.svg)
 
 To regenerate the graph or focus on one skill, see the [utilities README](../packages/utils/README.md#skill-dependency-graph).
 

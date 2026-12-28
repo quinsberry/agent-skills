@@ -8,7 +8,8 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const root = path.resolve(import.meta.dir, '../../../skills');
-const output = path.resolve(root, '../skill-graph.svg');
+const asset = 'assets/skill-dependencies.svg';
+const output = path.resolve(root, '..', asset);
 const colors = { workflows: '#cce4ff', core: '#c6f2de', internal: '#ffe5ba' };
 const usage = `Usage: packages/utils/src/skill-graph.ts [--dot] [SKILL]
        packages/utils/src/skill-graph.ts --check
@@ -17,7 +18,7 @@ Draw direct skill dependencies from the Needs sections of SKILL.md files.
 
   SKILL       include only this skill and its recursive dependencies
   --dot       print Graphviz source instead of SVG
-  --check     fail if skill-graph.svg is out of date, without writing files or using Graphviz
+  --check     fail if ${asset} is out of date, without writing files or using Graphviz
   -h, --help  show this help`;
 
 type Skill = { layer: string; needs: string[] };
@@ -149,9 +150,9 @@ function check(skills: Skills) {
   if (differences.length) {
     throw Error(
       [
-        'skill-graph.svg is out of date:',
+        `${asset} is out of date:`,
         ...differences,
-        'From the repo root, run packages/utils/src/skill-graph.ts > skill-graph.svg',
+        `From the repo root, run packages/utils/src/skill-graph.ts > ${asset}`,
       ].join('\n'),
     );
   }

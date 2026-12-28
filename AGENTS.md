@@ -60,7 +60,7 @@ Run every applicable check. Run `bun install` in each affected package first if 
 
 - **Skill edits** — Run `bun run check` in `packages/utils`. Manually check `agents/openai.yaml` for duplicate keys.
 - **Utility script edits** — Run `bun run check` in `packages/utils`.
-- **Skill additions, moves, renames, deletions or changes to `## Needs`** — From the repo root, run `packages/utils/src/skill-graph.ts > skill-graph.svg` (needs Graphviz). Then run `bun run check` in both `packages/utils` and `packages/installer` with Bun 1.5 or later.
+- **Skill additions, moves, renames, deletions or changes to `## Needs`** — From the repo root, run `packages/utils/src/skill-graph.ts > assets/skill-dependencies.svg` (needs Graphviz). Then run `bun run check` in both `packages/utils` and `packages/installer` with Bun 1.5 or later.
 - **`packs.yaml` edits** — Run `bun run check` in `packages/installer` with Bun 1.5 or later.
 - **Diagram updates** — With `packages/utils` dependencies installed, run `packages/utils/src/generate-workflow-diagrams.ts` then `packages/utils/src/generate-workflow-diagrams.ts --check` from the repo root. Include generated SVGs, remove obsolete ones and update alt text and captions in the root `README.md` as needed. See the [utilities README](packages/utils/README.md) for details.
 

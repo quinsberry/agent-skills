@@ -10,10 +10,10 @@ bun install --cwd packages/utils
 
 ## Skill dependency graph
 
-Regenerate [`skill-graph.svg`](../../skill-graph.svg), or focus on one skill and everything it needs. This also needs [Graphviz](https://graphviz.org/).
+Regenerate [`assets/skill-dependencies.svg`](../../assets/skill-dependencies.svg), or focus on one skill and everything it needs. This also needs [Graphviz](https://graphviz.org/).
 
 ```bash
-packages/utils/src/skill-graph.ts > skill-graph.svg
+packages/utils/src/skill-graph.ts > assets/skill-dependencies.svg
 packages/utils/src/skill-graph.ts --check
 packages/utils/src/skill-graph.ts address-pr-comments > /tmp/address-pr-comments.svg
 ```
