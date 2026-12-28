@@ -26,7 +26,7 @@ If the search covered only one project, say so.
 
 ## Read
 
-Read the summary, description, status, epic, links and comments. Jira is the current version. The file is only a record.
+Read the issue type, summary, description, status, epic, links and comments. Keep the live issue type for comparison. Where the project uses different names or maps several types to one, use the matching local record to identify the intended type. Ask the user if the mapping is unclear or conflicts with the record. Never change the live type. Jira is the current version. The file is only a record.
 
 Projects name their own statuses, such as "In review". Jira puts each one in a group: to do, in progress or done. Use the group. If you can't see it, ask the user which one applies.
 

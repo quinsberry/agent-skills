@@ -1,6 +1,6 @@
 ---
 name: start-initiative
-description: Take a product owner's idea or a stakeholder's request to approved, published tickets - an epic with stories or a single story - or to a clear no. Start only when the user runs /start-initiative or $start-initiative, explicitly asks in plain text to use start-initiative or puts the bare name on its own at the start or end of a request. Skip generic requests to write tickets, questions about the skill and incidental mentions.
+description: Take a product owner's idea or a stakeholder's request to approved, published tickets - a standalone ticket or an epic with related tickets - or to a clear no. Start only when the user runs /start-initiative or $start-initiative, explicitly asks in plain text to use start-initiative or puts the bare name on its own at the start or end of a request. Skip generic requests to write tickets, questions about the skill and incidental mentions.
 ---
 
 # Start Initiative
@@ -20,9 +20,9 @@ When a step needs a skill, read it directly at `../<skill>/SKILL.md` when instal
 
 | Stage | Settles | Leaves for later |
 |---|---|---|
-| Discovery | The problem and whether to pursue it | Scope and stories |
+| Discovery | The problem and whether to pursue it | Scope and tickets |
 | Definition | Goal, users, scope and success measures | How to split the work |
-| Stories | The split, the order and the drafts | Technical design and estimates |
+| Tickets | The split, the order and the drafts | Technical design and estimates |
 | Review | Whether the tickets are ready | New scope |
 | Publish | The approved tickets, in their destination | Changes to the wording |
 
@@ -38,8 +38,8 @@ The skill for each stage keeps the conversation there. This workflow decides whe
   - **Open:** <saved ideas, limitations or unresolved questions, or "none">
   ```
 
-  Render it as Markdown, not in a code block. Under **Result**, give the conclusion and the user's choice for Discovery; the approved goal, scope and success measures for Definition; the number of tickets and their order for Stories; findings fixed and what the user approved for Review; the links for Publish. When moving back or stopping, give the reason there instead. Waiting for an answer doesn't end a stage. Show no summary for a skipped stage or for Summary 6/6, whose report already covers it.
-- **Stage names and numbers** are fixed: Discovery 1/6, Definition 2/6, Stories 3/6, Review 4/6, Publish 5/6, Summary 6/6. Setup comes before the first stage and has no line. Discovery starts only when you use `explore`; the duplicate and clarity checks before it need no line. Rewriting during Review, whether for a finding or for the user, stays in Review.
+  Render it as Markdown, not in a code block. Under **Result**, give the conclusion and the user's choice for Discovery; the approved goal, scope and success measures for Definition; the number of tickets and their order for Tickets; findings fixed and what the user approved for Review; the links for Publish. When moving back or stopping, give the reason there instead. Waiting for an answer doesn't end a stage. Show no summary for a skipped stage or for Summary 6/6, whose report already covers it.
+- **Stage names and numbers** are fixed: Discovery 1/6, Definition 2/6, Tickets 3/6, Review 4/6, Publish 5/6, Summary 6/6. Setup comes before the first stage and has no line. Discovery starts only when you use `explore`; the duplicate and clarity checks before it need no line. Rewriting during Review, whether for a finding or for the user, stays in Review.
 - **Approval gates.** There are two: the definition at the end of Definition, and the tickets with their destination at the end of Review. Never skip either one or treat the first as covering the second. The second covers publishing, so don't ask again.
 - **Skipping a stage**, never renumber the others. Only Discovery can be skipped.
 - **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it.
@@ -84,7 +84,9 @@ When the request came from someone else and the answer is "not yet" or "no", als
 
 If needed, agree on the initiative folder now using "Choose the folder" in `ticket-tracker`. If this reveals existing work the user wants to continue, apply the resume instructions in Setup before confirming the definition. Pass the folder and intended destination to `plan` as delivery terms. Use its workflow handoff to settle the problem, users, goal, scope, exclusions and success measures. Reuse earlier decisions and resolve discrepancies with existing drafts.
 
-Check the user journey for gaps that would change the requirements, including permissions, failure cases, existing behavior, accessibility, data handling and rollout where relevant. Ask only about consequential gaps. Record technical unknowns for the team. Mark any that could change scope as blocking publication. They can stay open through drafting.
+For a task, agree on the operational result and who needs it. For a bug, establish the observed failure and expected behavior even if reproduction steps are unknown. For a spike, define the question, boundaries and evidence or decision needed. Its unanswered question is the work itself. Apply product metrics and journey checks only where relevant.
+
+Check the user journey for gaps that would change the requirements, including permissions, failure cases, existing behavior, accessibility, data handling and rollout where relevant. Ask only about consequential gaps. Record technical unknowns for the team. Mark any that could change the scope of the ticket itself as blocking publication. They can stay open through drafting.
 
 Distinguish how to verify the feature works from how to tell whether it helped users. For each product outcome, agree on an observable signal. Capture the baseline, target, source, timing and owner where known. If evidence is missing, propose how to collect it and keep unconfirmed suggestions separate.
 
@@ -92,9 +94,9 @@ Distinguish how to verify the feature works from how to tell whether it helped u
 
 On revisions, preserve the user's edits and update only the affected decisions after confirmation. Never overwrite an unrelated file. If the file changed since you read it, reconcile differences before saving. Keep the approved scope intact when recording answers that don't change it.
 
-### 3. Stories: split the goal and write the drafts
+### 3. Tickets: split the goal and write the drafts
 
-When resuming, reuse matching drafts and use `changes=` for revisions. Follow `write-stories` with the approved definition, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
+When resuming, reuse matching drafts and use `changes=` for revisions. Follow `write-stories` with the approved definition, any requested ticket types, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
 
 Give the ticket list it returns as the stage summary, not separately.
 
@@ -103,8 +105,8 @@ Give the ticket list it returns as the stage summary, not separately.
 1. Give a fresh subagent the ticket paths, the approved definition and the team's own format, if the user confirmed one. Have it read `review-stories` and run it read-only. If delegation is unavailable, do the same review yourself and disclose the fallback.
 2. Check findings against the definition and tickets. Fix confirmed issues through `write-stories` with `changes=`, record reasons for dismissals and review affected tickets again with `only=`. Allow two fix rounds. Carry minor findings as notes.
 3. Resolve blockers before Gate 2. If any remain, explain what they prevent and pause with drafts intact. Group questions for the team into one ready-to-send message identifying who can answer them. When answers arrive, return to Definition for any changed scope or outcome. Otherwise record the answers in the definition, update affected drafts through `write-stories` and repeat their review.
-4. Follow "Prepare the destination" in `publish-tickets`, reusing the connection where possible. If unavailable, keep the drafts and offer to retry later or use Markdown as the destination. Prepare the chosen destination before continuing. Follow "Sort the tickets" and settle any questions it raises. If the set, wording, parents or dependencies change, revisit affected decisions and repeat review and sorting. Skip repeat review for bookkeeping alone.
-5. **Gate 2.** Show which tickets cover each agreed outcome, briefly for a single story or as a compact table for a larger set. Resolve gaps or extra scope before approval. Follow `approve-tickets` with every new and unfinished ticket, its action, target and exact repairs from sorting, the prepared destination and any notes.
+4. Follow "Prepare the destination" in `publish-tickets`, reusing the connection where possible. If unavailable, keep the drafts and offer to retry later or use Markdown as the destination. Prepare the chosen destination before continuing. Follow "Sort the tickets" and settle any questions it raises. If the set, types, wording, parents or dependencies change, revisit affected decisions and repeat review, destination preparation and sorting for affected tickets before Gate 2. Skip repeat review for bookkeeping alone.
+5. **Gate 2.** Show which tickets cover each agreed outcome, briefly for a single ticket or as a compact table for a larger set. Resolve gaps or extra scope before approval. Follow `approve-tickets` with every new and unfinished ticket, its action, target and exact repairs from sorting, the prepared destination and any notes.
 6. Apply requested changes and drops through `write-stories`. Return to Definition if the agreed scope changes. Otherwise repeat steps 1–5 for affected work, checking coverage across the whole set and passing the prior approval record. Continue until every ticket is approved or dropped. A changed destination requires fresh approval for the whole set.
 
 ### 5. Publish: create the approved tickets
@@ -115,8 +117,8 @@ If publishing fails partway, say what was and wasn't published and how to resume
 
 ### 6. Summary: report the result
 
-Give the link to the epic or the single story, then the stories in order. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
+Give the link to each ticket in work order, starting with the epic if present. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
 
 Include a brief engineering handover with the intended result, constraints and outstanding questions alongside the ticket links. For an external request, draft a stakeholder update explaining the agreed scope, any difference from the request and actual publication status. Promise no unconfirmed dates. Summarize how and when to check the product outcome, noting missing evidence. Draft only. Send nothing and schedule nothing.
 
-If the user then wants to change a published ticket or add more stories to this initiative, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Leave the published set alone.
+If the user then wants to change a published ticket or add more tickets to this initiative, suggest `/update-stories` (Claude Code) or `$update-stories` (Codex). Leave the published set alone.

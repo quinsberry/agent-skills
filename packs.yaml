@@ -9,5 +9,5 @@ packs:
     skills: [team-dev, commit-changes, review-pr, address-pr-comments]
   - id: product
     name: Product Owner
-    description: Turn ideas and stakeholder requests into epics and stories, and keep them up to date.
+    description: Turn ideas and stakeholder requests into epics, stories, tasks, bugs and spikes, and keep them up to date.
     skills: [start-initiative, update-stories]

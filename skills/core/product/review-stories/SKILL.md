@@ -1,6 +1,6 @@
 ---
 name: review-stories
-description: Check whether epics and stories are ready for a team to start on, and list what's unclear, missing or untestable. Changes nothing. Start only by name (/review-stories or $review-stories).
+description: Check whether epics, stories, tasks, bugs and spikes are ready for a team to start on, and list what's unclear, missing or untestable. Changes nothing. Start only by name (/review-stories or $review-stories).
 disable-model-invocation: true
 ---
 
@@ -24,15 +24,20 @@ Reuse these internal guidelines if already in context. Otherwise read each direc
 
 ## Checks
 
-Read every ticket in full, then check:
+Read every ticket in full. Use its recorded type or the type supplied with pasted text. Ask if unclear, especially for stories and tasks. Then check:
 
 1. **Format.** Every section is there, in order, with nothing added and no placeholder left. The title follows the rules. With `format=`, check against that instead.
 2. **Clarity.** Each ticket makes sense by itself. Look for undefined terms, two readings of the same sentence and references to conversations.
-3. **Acceptance criteria.** Each one can be answered yes or no. Together they show that the story's "so that" was achieved, including the failures a user would notice.
-4. **Size and value.** Each story gives a user one main result they can notice. It isn't a technical task or a bundle of several stories.
+3. **Completion.** Use the declared type and the corresponding guidance in `ticket-format`. Each check must have a clear pass or fail result.
+   - Story — Can a real user achieve one meaningful result, including relevant failure cases?
+   - Task — Can the named role or team verify one operational or technical result?
+   - Bug — Are impact, expected and observed behavior clear, with a way to verify the fix? Unknown reproduction steps alone are fine.
+   - Spike — Are the question, boundaries, evidence to gather and expected decision or deliverable clear? Neither an answer nor a timebox is required.
+   - Epic — Do the goal, scope and success measures agree with any listed children?
+4. **Type.** Flag missing or ambiguous types and mismatches with the agreed result. Never reject a task for lacking a user-facing feature.
 5. **Fit with the goal.** Every agreed outcome is covered, and nothing goes beyond the scope. Where the definition and a ticket disagree, name both.
-6. **The set as a whole.** Stories don't overlap or contradict each other. Every link works. No story depends on a later one or on itself through others.
-7. **Unsupported claims.** Numbers, quotes and technical statements come from the definition or another named source. Unknowns appear as questions, and any that could change the scope are marked as blocking.
+6. **The set as a whole.** Child tickets don't overlap or contradict each other. Every link works. No ticket depends on a later one or on itself through others.
+7. **Unsupported claims.** Numbers, quotes and technical statements come from the definition or another named source. Mark missing facts as unknown. Only questions that could change the agreed scope of this work block publication.
 
 ## Findings
 

@@ -38,8 +38,8 @@ stages:
     note: Agree on goal and scope
     approval: Definition
     skills: [plan]
-  - id: stories
-    label: Stories
+  - id: tickets
+    label: Tickets
     note: Split the goal and draft tickets
     skills: [write-stories]
   - id: ticket-review
@@ -84,8 +84,8 @@ workflows:
     outcome: PR open and ready for review
   - skill: start-initiative
     summary: From an idea or a request to approved tickets
-    stages: [discovery, definition, stories, ticket-review, publish, summary]
-    outcome: Epic and stories ready for the team
+    stages: [discovery, definition, tickets, ticket-review, publish, summary]
+    outcome: Tickets ready for the team
   - skill: update-stories
     summary: Change tickets the team already has
     stages: [impact, rewrite, text-review, apply, summary]

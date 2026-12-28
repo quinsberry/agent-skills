@@ -1,6 +1,6 @@
 # Publish to Jira
 
-How to create tickets in Jira and complete them. These steps come from documentation and **haven't been tested on a live Jira**. The first time a project is used, suggest trying it with a separate small story that has no epic. Never publish part of a set as a trial.
+How to create tickets in Jira and complete them. These steps come from documentation and **haven't been tested on a live Jira**. The first time a project is used, suggest trying it with a separate small ticket that has no epic. Never publish part of a set as a trial.
 
 The steps say what must be true in Jira afterwards. Find out how to do it from the tools and pages in front of you, and never assume that a field, ticket type or link type exists.
 
@@ -9,11 +9,11 @@ The steps say what must be true in Jira afterwards. Find out how to do it from t
 Look up what this project needs. Create nothing.
 
 - **What the connection can do.** Check whether it can create tickets, set their epic and link them. If it can create but not the rest, say so now. Being able to read doesn't prove that the user may create tickets. Say so if you can't tell.
-- **Ticket types.** Look up what the project calls an epic and a story. If either is missing, ask what to use.
+- **Ticket types.** Look up what the project calls each type in this set. For any missing or ambiguous type, ask the user which available type to use. Check that each mapped type supports its intended parent. Show the mappings for approval and keep the original types in the files.
 - **Required fields.** Look up what the project requires when creating each type. In a browser, open the create form, read it and close it without submitting.
   - Older self-hosted versions may require an **Epic Name**. Use the epic's title.
   - Ask the user about any other required field. Never invent a value.
-- **How stories join an epic.** Cloud usually uses the **Parent** field. Self-hosted versions often use an **Epic Link** field. Look up a field by its name, and ask if two have the same one.
+- **How tickets join an epic.** Cloud usually uses the **Parent** field. Self-hosted versions often use an **Epic Link** field. Look up a field by its name, and ask if two have the same one.
 - **How to show that one ticket blocks another.** Look up the link types. Usually it's **Blocks**, which reads "blocks" on one ticket and "is blocked by" on the other.
 
 Don't set an assignee, sprint, priority, label or estimate unless the project requires it or the user asks.
@@ -23,18 +23,18 @@ Return the site, project, ticket types, connection (tools or browser) and every 
 - the title goes in **Summary** and isn't repeated in the description;
 - the fields at the top of the file are left out;
 - links to other files become links to their Jira tickets;
-- the epic's **Stories** section is left out, because Jira lists an epic's stories itself and the text would go out of date;
+- the epic's child list (**Tickets** or legacy **Stories**) is left out, because Jira lists an epic's tickets itself and the text would go out of date;
 - "Depends on" also becomes a link between the tickets.
 
 ## Finished tickets
 
-A file with a `key` and `status: published` is finished. Compare its text with the ticket in Jira, allowing for the differences listed under [Prepare](#prepare).
+A file with a `key` and `status: published` is finished. Compare its mapped type and text with the ticket in Jira, allowing for the differences listed under [Prepare](#prepare).
 
 If Jira can't be reached, return the saved links, say that you couldn't check them and publish nothing.
 
 ## Check for existing copies and parents before approval
 
-Search the project for each new title. Show exact and near matches and ask which, if any, is the same ticket. Read a confirmed match, save its key and URL, and compare the text, status, parent and dependencies with the draft.
+Search the project for each new title. Show exact and near matches and ask which, if any, is the same ticket. Read a confirmed match, save its key and URL, and compare the mapped type, text, status, parent and dependencies with the draft.
 
 - By default record the match as `published` and leave Jira alone. Show any differences. Confirming identity grants no permission to change the ticket.
 - Only if the user identifies an interrupted creation may you mark the match `draft` with its key. Never infer this from matching text alone.
@@ -43,7 +43,7 @@ Search the project for each new title. Show exact and near matches and ask which
 For every unfinished ticket, compare the live ticket with the intended result, allowing for the conversions above.
 
 - If everything matches, verify it and mark the file published without writing to Jira, even if work has started.
-- If work has started, wording differs or a relationship conflicts, show the differences. Offer to accept the live version as published and mark the file accordingly, or stop. Only after acceptance suggest the update workflow for any further changes.
+- If the mapped type differs, work has started, wording differs or a relationship conflicts, show the differences. Offer to accept the live version as published and mark the file accordingly, or stop. Only after acceptance suggest the update workflow for any further changes.
 - Otherwise show each missing parent, dependency or file link replacement for approval. Preserve existing relationships.
 
 ## Preflight
@@ -52,7 +52,7 @@ Repeat the search for new tickets and reread unfinished tickets. Stop for any un
 
 ## Write
 
-Create the epic first, then stories in order. For each new ticket:
+Create the epic first if present, then the remaining tickets in dependency order. For each new ticket:
 
 1. Convert the text to what this connection accepts, keeping headings, lists and checkboxes. If checkboxes aren't supported, use a plain list. Never change the wording.
 2. Create it with the approved title, description, type and values. Set the epic now if you can.
@@ -72,7 +72,7 @@ Once every ticket exists, do this for each new or unfinished one. First check wh
 4. Read it back and confirm all of these:
    - the summary and description say what was approved. If they don't, show the difference and ask whether Jira's version stands. If it does, carry on. If not, give the user the text to paste in and check again;
    - the formatting is readable, with no raw markup;
-   - the epic is right;
+   - the type matches the approved mapping and the epic is right;
    - this ticket says "is blocked by" the one it depends on, not the other way round. If the direction is wrong, replace the link you just made.
 5. Set `status: published` in the file.
 

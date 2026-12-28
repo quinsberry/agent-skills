@@ -18,15 +18,15 @@ Works on a feature branch and opens a PR that's ready for review.
 
 ## `start-initiative`
 
-For product owners. Turns your own idea or a stakeholder's request into an epic with stories, or a single story, saved as Markdown files or published to Jira. It can also end in a clear "no". You don't need the code.
+For product owners. Turns your own idea or a stakeholder's request into a standalone ticket or an epic with stories, tasks, bugs and spikes, saved as Markdown files or published to Jira. It can also end in a clear "no". You don't need the code.
 
-![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Stories: write-stories. 4, Review: review-stories and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: publish-tickets. 6, Summary: epic and stories ready for the team.](assets/workflows/start-initiative.svg)
+![start-initiative in six stages. 1, Discovery: the internal skill ticket-tracker looks for existing tickets, and explore runs only if needed. 2, Definition: plan. You approve the definition. 3, Tickets: write-stories. 4, Review: review-stories and the internal skill approve-tickets. You approve the tickets before anything is published. 5, Publish: publish-tickets. 6, Summary: tickets ready for the team.](assets/workflows/start-initiative.svg)
 
 ## `update-stories`
 
-For product owners. Changes tickets the team already has, or adds a story to an existing epic. Tickets in progress get a comment instead of an edit, and finished ones are never touched.
+For product owners. Changes tickets the team already has, or adds a ticket to an existing epic. Tickets in progress get a comment instead of an edit, and finished ones are never touched.
 
-![update-stories in five stages. 1, Impact: the internal skill ticket-tracker reads the tickets and finds others the change affects. You approve what changes. 2, Rewrite: write-stories. 3, Review: review-stories and the internal skill approve-tickets. You approve the new text before anything is applied. 4, Publish: publish-tickets, only if there are new stories. 5, Summary: tickets updated and the team informed.](assets/workflows/update-stories.svg)
+![update-stories in five stages. 1, Impact: the internal skill ticket-tracker reads the tickets and finds others the change affects. You approve what changes. 2, Rewrite: write-stories. 3, Review: review-stories and the internal skill approve-tickets. You approve the new text before anything is applied. 4, Publish: publish-tickets, only if there are new tickets. 5, Summary: tickets updated and the team informed.](assets/workflows/update-stories.svg)
 
 ## Start a workflow
 
@@ -45,7 +45,7 @@ npx @quinsberry/agent-skills              # Install or manage packs
 npx @quinsberry/agent-skills add          # Pick one or more packs
 npx @quinsberry/agent-skills add solo     # Local development and commits
 npx @quinsberry/agent-skills add team     # Branches, pull requests and reviews
-npx @quinsberry/agent-skills add product  # Product Owner: epics and stories
+npx @quinsberry/agent-skills add product  # Product Owner: epics, stories, tasks, bugs and spikes
 npx @quinsberry/agent-skills add all      # All packs currently offered
 npx @quinsberry/agent-skills list
 npx @quinsberry/agent-skills update
@@ -106,9 +106,9 @@ Combine core skills into a bigger job.
 | [`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
 | [`commit-changes`](skills/workflows/commit-changes/SKILL.md) | Commit staged changes or stage only the current task's files first. Write the message from the staged diff |
 | [`solo-dev`](skills/workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
-| [`start-initiative`](skills/workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into stories, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
+| [`start-initiative`](skills/workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
 | [`team-dev`](skills/workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
-| [`update-stories`](skills/workflows/update-stories/SKILL.md) | Change published tickets, or add a story to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Edits tickets that are to do, comments on ones in progress and never touches finished ones |
+| [`update-stories`](skills/workflows/update-stories/SKILL.md) | Change published tickets, or add a ticket to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Edits tickets that are to do, comments on ones in progress and never touches finished ones |
 
 Ask for these workflows by name: `solo-dev`, `start-initiative`, `team-dev` and `update-stories`. For example, “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. The two development workflows accept an idea, issue or plan.
 
@@ -133,14 +133,14 @@ Each does one job you may want to start on its own. Within this repository, they
 | [`generate-commit-text`](skills/core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](skills/core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |
 | [`plan`](skills/core/shared/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
-| [`publish-tickets`](skills/core/product/publish-tickets/SKILL.md) | Publish Markdown epics and stories to Jira once you approve them. Safe to run again: it finishes an interrupted run and leaves published tickets alone. Not tested on a live Jira yet |
+| [`publish-tickets`](skills/core/product/publish-tickets/SKILL.md) | Publish Markdown tickets to Jira once you approve them. Safe to run again: it finishes an interrupted run and leaves published tickets alone. Not tested on a live Jira yet |
 | [`refine`](skills/core/engineering/refine/SKILL.md) | Break requirements into ordered tasks with scope, dependencies and acceptance criteria in chat. Creates no tickets |
 | [`review-candidate`](skills/core/interview/review-candidate/SKILL.md) | Turn a technical interview transcript (`.docx` or `.md`) into a hire/no-hire recommendation |
 | [`review-changes`](skills/core/engineering/review-changes/SKILL.md) | Review a diff, branch, commit or uncommitted changes for bugs, risks, scale, missing tests and dead weight, reading the connected code (parallel sub-agents on big changes). Lists findings, changes nothing |
 | [`review-pr`](skills/core/engineering/review-pr/SKILL.md) | Review a PR: `fetch-pr` gets it, `review-diff` reviews it, `draft-pr-comments` turns the findings into comments on diff lines, `fetch-pr-comments` and `mark-duplicate-pr-comments` skip problems others already raised, `approve-pr-comments` gets your approval, and `post-pr-comments` posts. Has a drafts-only mode so another agent or model can run the review while the caller keeps the approval step |
-| [`review-stories`](skills/core/product/review-stories/SKILL.md) | Check whether epics and stories are ready for a team to start on. Lists what's unclear, missing or untestable, changes nothing |
+| [`review-stories`](skills/core/product/review-stories/SKILL.md) | Check whether tickets are ready for a team to start on. Lists what's unclear, missing or untestable, changes nothing |
 | [`work-history`](skills/core/career/work-history/SKILL.md) | Export and sanitize your work history into an inventory and a seniority analysis |
-| [`write-stories`](skills/core/product/write-stories/SKILL.md) | Split an agreed goal into ordered user stories and write each one as a draft Markdown ticket, with an epic when there's more than one. Publishes nothing |
+| [`write-stories`](skills/core/product/write-stories/SKILL.md) | Draft Markdown tickets in work order, with an epic when there's more than one. Publishes nothing |
 
 ### Internal
 
@@ -163,7 +163,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`select-relevant-skills`](skills/internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance. Only other skills read it |
 | [`stage-boundaries`](skills/internal/stage-boundaries/SKILL.md) | Keep a conversation on its current stage: save ideas that belong later, reopen earlier decisions only for a reason and hand over when it's time to move. Only other skills read it |
 | [`think-first`](skills/internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify. Only other skills read it |
-| [`ticket-format`](skills/internal/ticket-format/SKILL.md) | The fixed templates for epics and stories, with rules for titles and wording. Only other skills read it |
+| [`ticket-format`](skills/internal/ticket-format/SKILL.md) | The templates for epics, stories, tasks, bugs and spikes, with rules for titles and wording. Only other skills read it |
 | [`ticket-tracker`](skills/internal/ticket-tracker/SKILL.md) | Agree where ticket files go, then connect to a tracker, find tickets and read them. Supports Markdown files and Jira, with each tracker's steps in `references/`. Only other skills read it |
 
 ## Dependencies

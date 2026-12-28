@@ -23,7 +23,7 @@ The approval gate before tickets reach a team. What the user approves is exactly
 
 Start with the destination and what approval will do. Show each action, its target (site and key or file path), related ticket identities and exact repairs. A change to any of these invalidates that item's approval, even with identical text.
 
-**First round.** List the whole set. Give each item a unique label. Use its tracker key when available, otherwise use `E` for a single epic and file numbers for stories. Qualify repeated keys by site and assign unused numbers for missing or repeated labels. Keep labels stable across rounds, never reuse a dropped label and ask if a reply is ambiguous. For each ticket show its title as a link to the file, a one-line summary, what it depends on and any open questions. If the set has three tickets or fewer, also show each one in full. Otherwise say that the user can read the files or ask to see any ticket here.
+**First round.** List the whole set. Give each item a unique label. Use its tracker key when available, otherwise use `E` for a single epic and file numbers for tickets. Qualify repeated keys by site and assign unused numbers for missing or repeated labels. Keep labels stable across rounds, never reuse a dropped label and ask if a reply is ambiguous. For each ticket show its type, title as a link to the file, a one-line summary, what it depends on and any open questions. If the set has three tickets or fewer, also show each one in full. Otherwise say that the user can read the files or ask to see any ticket here.
 
 For a ticket with `before=`, always show what changes, with the text before and after, instead of the full text. Include changes of epic and dependencies, even when the wording stays the same. For a proposed comment, show the comment in full and which ticket it goes on.
 
@@ -61,13 +61,13 @@ An approval lasts until the ticket's own text changes or a change elsewhere alte
 
 If the destination changes, every approval is lost. Show the new destination and ask again. The unchanged tickets don't need to be shown in full.
 
-For new unpublished drafts without keys only, never for proposed changes, updating the epic's **Stories** list, or a link to a renamed ticket, to match what the user just decided needs no new approval. Tell the user you did it and update the checksum.
+For new unpublished drafts without keys only, never for proposed changes, updating the epic's child ticket list, or a link to a renamed ticket, to match what the user just decided needs no new approval. Tell the user you did it and update the checksum.
 
 ### 4. Return
 
 Return a record with:
 
-- **approved**: the destination, then each label, path, checksum, action, target, related ticket identities and exact repairs;
+- **approved**: the destination, then each label, type, path, checksum, action, target, related ticket identities and exact repairs;
 - **changes**: each path and what the user asked for or edited;
 - **affected**: each path that lost its approval, and why;
 - **dropped**: each path.
