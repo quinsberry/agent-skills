@@ -63,8 +63,16 @@ For each agreed outcome, record what you ran, what you expected and what you obs
 
 1. Inspect the index before staging. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
 2. Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Stop on an empty diff or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
-3. Give a fresh subagent the file, repo path, approved goal and acceptance criteria. Pass along relevant user and project skill names, locations and invocation limits from implementation. Have it read `review-changes` and run it read-only with `diff=<file> dir=<repo> intent=<goal and criteria>`. If delegation is unavailable, do the same review yourself and disclose the fallback.
-4. Check findings against the code. Record reasons for dismissals. For each confirmed issue, look for the same root cause elsewhere in the change and fix every instance together. Stay within the approved requirements and execution plan. If a finding shows either is wrong, move back as described in [Stages](#stages). Repeat affected verification, restage the fixes and repeat steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
+3. For the first review, start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria>`.
+   - **Context:** pass the names, locations and invocation limits of relevant user and project skills. Include the paths of `review-changes` and the skills it needs, to read in one step.
+   - **Model and reasoning:** keep the session's model. Go one reasoning level higher if the change is:
+     - **risky:** security, stored data, concurrency, public interfaces or code with many callers
+     - **large:** over about 400 changed lines, excluding generated files and lockfiles
+   - **Fallbacks:** if you can't raise the level, keep the session's. If you can't start a subagent, follow `review-changes` yourself. Report either one.
+4. Check findings against the code and record reasons for dismissals.
+   - **Fix:** for each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, move back as described in [Stages](#stages).
+   - **Re-review:** after fixes, or when a later stage repeats the review, repeat affected verification, restage the fixes and repeat steps 1–2. Send the same reviewer the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect. Use a fresh reviewer only if that one is unavailable or the requirements or approach changed.
+   - **Limit:** allow two fix rounds after the initial review. If confirmed issues remain, pause with the findings and a recommendation. Never publish an unreviewed fix.
 
 ### 5. Commit: record the reviewed change
 

@@ -59,8 +59,16 @@ For each agreed outcome, record what you ran, what you expected and what you obs
 
 1. Compare the working tree with its starting state. For initially clean tracked paths use `git diff --binary HEAD -- <paths>`. Include new files with `git diff --binary --no-index -- /dev/null <path>` (exit 1 means different). Include deletions. For pre-existing edits compare against the captured contents with repo-relative paths. Stop if task edits cannot be separated safely.
 2. Save the complete task diff outside the repo. Stop on an empty diff. Keep HEAD and the diff for comparison after review. Never stage files for review.
-3. Give a fresh subagent the file, repo path, approved goal and acceptance criteria. Pass along relevant user and project skill names, locations and invocation limits from implementation. Have it read `review-changes` and run it read-only with `diff=<file> dir=<repo> intent=<goal and criteria>`. If delegation is unavailable, do the same review yourself and disclose the fallback.
-4. Check findings against the code. Record reasons for dismissals. For each confirmed issue, look for the same root cause elsewhere in the change and fix every instance together. Stay within the approved requirements and execution plan. If a finding shows either is wrong, move back as described in [Stages](#stages). Repeat affected verification, then steps 1–3. Allow two fix rounds after the initial review. If confirmed issues remain after the second re-review, pause with the outstanding findings and a recommendation. Never publish an unreviewed fix.
+3. For the first review, start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria>`.
+   - **Context:** pass the names, locations and invocation limits of relevant user and project skills. Include the paths of `review-changes` and the skills it needs, to read in one step.
+   - **Model and reasoning:** keep the session's model. Go one reasoning level higher if the change is:
+     - **risky:** security, stored data, concurrency, public interfaces or code with many callers
+     - **large:** over about 400 changed lines, excluding generated files and lockfiles
+   - **Fallbacks:** if you can't raise the level, keep the session's. If you can't start a subagent, follow `review-changes` yourself. Report either one.
+4. Check findings against the code and record reasons for dismissals.
+   - **Fix:** for each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, move back as described in [Stages](#stages).
+   - **Re-review:** after fixes, or when a later stage repeats the review, repeat affected verification and steps 1–2. Send the same reviewer the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect. Use a fresh reviewer only if that one is unavailable or the requirements or approach changed.
+   - **Limit:** allow two fix rounds after the initial review. If confirmed issues remain, pause with the findings and a recommendation. Never publish an unreviewed fix.
 
 ### 5. Summary: hand over and report the change
 
@@ -81,4 +89,4 @@ If the user asks to commit or push after this report, stay in Summary. The reque
 
 Report the new Git state.
 
-If the user asks for more changes to this work, their request approves that edit. Re-enter Implementation without asking for either approval again. There are two exceptions. If the request materially changes the approved requirements, scope or success criteria, return to Planning and get both approvals. If only the approach changes materially, get a revised execution plan approved. Verify each edit. Before calling the work done again, committing or pushing it, repeat stage 4 for everything changed since the last review. Several follow-ups can share one review.
+If the user asks for more changes to this work, their request approves that edit. Re-enter Implementation without asking for either approval again. There are two exceptions. If the request materially changes the approved requirements, scope or success criteria, return to Planning and get both approvals. If only the approach changes materially, get a revised execution plan approved. Verify each edit. Before calling the work done again, committing or pushing it, repeat stage 4 with a fresh reviewer for everything changed since the last review. Several follow-ups can share one review.
