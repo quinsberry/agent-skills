@@ -8,13 +8,16 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const root = path.resolve(import.meta.dir, '../../../skills');
+const output = path.resolve(root, '../skill-graph.svg');
 const colors = { workflows: '#cce4ff', core: '#c6f2de', internal: '#ffe5ba' };
 const usage = `Usage: packages/utils/src/skill-graph.ts [--dot] [SKILL]
+       packages/utils/src/skill-graph.ts --check
 
 Draw direct skill dependencies from the Needs sections of SKILL.md files.
 
   SKILL       include only this skill and its recursive dependencies
   --dot       print Graphviz source instead of SVG
+  --check     fail if skill-graph.svg is out of date, without writing files or using Graphviz
   -h, --help  show this help`;
 
 type Skill = { layer: string; needs: string[] };
@@ -118,14 +121,55 @@ function labelColumns(svg: string, skills: Skills) {
   ].join('\n');
 }
 
+// Compare skills, layers and arrows, since the layout can differ between Graphviz versions.
+function check(skills: Skills) {
+  const svg = fs.readFileSync(output, 'utf8').replaceAll('&#45;', '-').replaceAll('&gt;', '>');
+  const drawn = new Set([
+    ...Array.from(
+      svg.matchAll(/class="node">\s*<title>([^<]+)<\/title>\s*<path fill="([^"]+)"/g),
+      ([, name, fill]) =>
+        `${name} (${Object.entries(colors).find(([, color]) => color === fill)?.[0] ?? fill})`,
+    ),
+    ...Array.from(svg.matchAll(/class="edge">\s*<title>([^<]+)<\/title>/g), (match) => match[1]!),
+  ]);
+  const expected = new Set(
+    Array.from(skills).flatMap(([name, { layer, needs }]) => [
+      `${name} (${layer})`,
+      ...needs.map((need) => `${name}->${need}`),
+    ]),
+  );
+  const differences = [
+    ...Array.from(expected)
+      .filter((item) => !drawn.has(item))
+      .map((item) => `  missing ${item}`),
+    ...Array.from(drawn)
+      .filter((item) => !expected.has(item))
+      .map((item) => `  outdated ${item}`),
+  ];
+  if (differences.length) {
+    throw Error(
+      [
+        'skill-graph.svg is out of date:',
+        ...differences,
+        'From the repo root, run packages/utils/src/skill-graph.ts > skill-graph.svg',
+      ].join('\n'),
+    );
+  }
+}
+
 function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { dot: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } },
+    options: {
+      check: { type: 'boolean' },
+      dot: { type: 'boolean' },
+      help: { type: 'boolean', short: 'h' },
+    },
   });
   if (values.help) return console.log(usage);
-  if (positionals.length > 1) throw Error(usage);
+  if (positionals.length > 1 || (values.check && (values.dot || positionals.length))) throw Error(usage);
   const skills = discover();
+  if (values.check) return check(skills);
   const [start] = positionals;
   if (start !== undefined && !skills.has(start)) {
     throw Error(`Unknown skill: ${start}. Choose from ${Array.from(skills.keys()).sort().join(', ')}`);

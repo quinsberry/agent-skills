@@ -14,8 +14,11 @@ Regenerate [`skill-graph.svg`](../../skill-graph.svg), or focus on one skill and
 
 ```bash
 packages/utils/src/skill-graph.ts > skill-graph.svg
+packages/utils/src/skill-graph.ts --check
 packages/utils/src/skill-graph.ts address-pr-comments > /tmp/address-pr-comments.svg
 ```
+
+`--check` fails if the skills, layers or arrows in the committed graph differ from the `SKILL.md` files. It writes nothing and doesn't need Graphviz.
 
 Use `--dot` to print the graph source without Graphviz. The script treats each backticked name like `fetch-pr` under `## Needs` in a skill's `SKILL.md` as a direct dependency. List each dependency by name there, even when you also give its path.
 
@@ -36,4 +39,4 @@ The check runs locally without writing files. It flags stages that differ from t
 
 ## Checks
 
-After changing a script or a skill, run `bun run check` in `packages/utils`. It checks types, lint and formatting, runs the tests, then validates skill metadata and links under `skills/`.
+After changing a script or a skill, run `bun run check` in `packages/utils`. It checks types, lint and formatting, runs the tests, validates skill metadata and links under `skills/`, then checks that the skill graph and workflow diagrams are up to date.
