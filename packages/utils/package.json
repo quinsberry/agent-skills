@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "check": "bun run --check verify",
-    "verify": "bun lint --max-warnings=0 src && bun fmt --check --single-quote --print-width=105 src"
+    "verify": "bun lint --max-warnings=0 src && bun fmt --check --single-quote --print-width=105 src && bun test && bun src/validate-skills.ts"
   },
   "devDependencies": {
     "@types/bun": "^1",

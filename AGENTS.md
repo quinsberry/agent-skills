@@ -2,6 +2,14 @@
 
 The agent skills in `skills/` must work in both Claude Code and Codex.
 
+## Agent Skills specification
+
+Follow the [Agent Skills specification](https://agentskills.io/specification.md) when creating or updating skills. Consult it as needed. Preserve the Claude Code and Codex extensions described below.
+
+After any skill edit, run `bun run check` in `packages/utils`. Check `agents/openai.yaml` for duplicate keys manually.
+
+When reviewing upstream changes, compare the [last reviewed revision](https://github.com/agentskills/agentskills/blob/217be548739f21d6008915c29aefe320ea1a90af/docs/specification.mdx) with the [current source](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx). Update affected rules and tests, then refresh the revision link.
+
 ## Skill layout
 
 ```
