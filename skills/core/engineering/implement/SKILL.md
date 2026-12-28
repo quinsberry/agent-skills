@@ -15,7 +15,7 @@ The task can be anything: code, docs, config, research, a file to write. This sk
 All optional. A person usually passes none; a calling skill can pass these.
 
 - `plan=<text or file>`: supply agreed decisions (goal, requirements, constraints and success criteria), execution steps (files and checks), or both. Without it, use the conversation. Step 4 still requires approval to make changes.
-- `allow-dirty`: skip step 3. For a caller that runs this skill several times in a row on the same tree, where the earlier runs' changes are expected.
+- `allow-dirty`: skip step 3. For a caller that runs this skill several times in a row on the same tree, where the earlier runs' changes are expected, or one that already recorded existing changes and keeps them separate.
 
 ## Needs
 

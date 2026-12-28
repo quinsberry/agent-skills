@@ -29,20 +29,10 @@ When a step needs a skill, read it directly at `../<skill>/SKILL.md` when instal
 The skill for each stage keeps the conversation there. This workflow decides when to move.
 
 - **Entering a stage**, show its line before doing any of its work, in bold on its own line and exactly in this format: `start-initiative - <stage name> <number>/6`. For example, **start-initiative - Definition 2/6**. Show it once per entry, including when you move back, followed by the reason for going back.
-- **Leaving a stage**, show a short summary before the next stage's line, one line per field and exactly in this format:
-
-  ```
-  **<stage name> <number>/6 - <done | moved back | stopped>**
-  - **Did:** <the main work in this stage>
-  - **Result:** <what the stage settled or produced>
-  - **Open:** <saved ideas, limitations or unresolved questions, or "none">
-  ```
-
-  Render it as Markdown, not in a code block. Under **Result**, give the conclusion and the user's choice for Discovery; the approved goal, scope and success measures for Definition; the number of tickets and their order for Tickets; findings fixed and what the user approved for Review; the links for Publish. When moving back or stopping, give the reason there instead. Waiting for an answer doesn't end a stage. Show no summary for a skipped stage or for Summary 6/6, whose report already covers it.
 - **Stage names and numbers** are fixed: Discovery 1/6, Definition 2/6, Tickets 3/6, Review 4/6, Publish 5/6, Summary 6/6. Setup comes before the first stage and has no line. Discovery starts only when you use `explore`; the duplicate and clarity checks before it need no line. Rewriting during Review, whether for a finding or for the user, stays in Review.
 - **Approval gates.** There are two: the definition at the end of Definition, and the tickets with their destination at the end of Review. Never skip either one or treat the first as covering the second. The second covers publishing, so don't ask again.
 - **Skipping a stage**, never renumber the others. Only Discovery can be skipped.
-- **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it.
+- **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it. If the work stops early at any stage, list the saved ideas.
 - **Moving back**, go to the earliest stage whose decision no longer holds. Say why. Revisit only the affected decisions and keep finished work that remains valid. If the goal, users, scope or a success measure changed, return to Definition, show what changed and get it approved. Then update only the affected tickets and review them again.
 
 ## Process
@@ -90,7 +80,7 @@ Check the user journey for gaps that would change the requirements, including pe
 
 Distinguish how to verify the feature works from how to tell whether it helped users. For each product outcome, agree on an observable signal. Capture the baseline, target, source, timing and owner where known. If evidence is missing, propose how to collect it and keep unconfirmed suggestions separate.
 
-**Gate 1.** Wait for the confirmation in `plan` even for a small request. It approves the definition only. After confirmation, save its record as `definition.md` in the agreed folder, creating the folder for this first draft document if needed. Include the supporting evidence, rationale, open questions and ideas for later. Keep it separate from tickets, without ticket fields. Link it in the stage summary.
+**Gate 1.** Wait for the confirmation in `plan` even for a small request. It approves the definition only. After confirmation, save its record as `definition.md` in the agreed folder, creating the folder for this first draft document if needed. Include the supporting evidence, rationale, open questions and ideas for later. Keep it separate from tickets, without ticket fields. Give the user a link to it.
 
 On revisions, preserve the user's edits and update only the affected decisions after confirmation. Never overwrite an unrelated file. If the file changed since you read it, reconcile differences before saving. Keep the approved scope intact when recording answers that don't change it.
 
@@ -98,7 +88,7 @@ On revisions, preserve the user's edits and update only the affected decisions a
 
 When resuming, reuse matching drafts and use `changes=` for revisions. Follow `write-tickets` with the approved definition, any requested ticket types, the agreed folder and the team's own format, if the user confirmed one. If the split shows that the definition is wrong or incomplete, move back.
 
-Give the ticket list it returns as the stage summary, not separately.
+Show the ticket list it returns.
 
 ### 4. Review: check the tickets and get them approved
 
@@ -117,7 +107,7 @@ If publishing fails partway, say what was and wasn't published and how to resume
 
 ### 6. Summary: report the result
 
-Give the link to each ticket in work order, starting with the epic if present. Add open questions for the team, ideas saved for later, how the tickets were reviewed and anything that remains unfinished.
+Give the link to each ticket in work order, starting with the epic if present. Add open questions for the team, ideas saved for later, how the tickets were reviewed, findings fixed, findings dismissed and why, and anything that remains unfinished.
 
 Include a brief engineering handover with the intended result, constraints and outstanding questions alongside the ticket links. For an external request, draft a stakeholder update explaining the agreed scope, any difference from the request and actual publication status. Promise no unconfirmed dates. Summarize how and when to check the product outcome, noting missing evidence. Draft only. Send nothing and schedule nothing.
 

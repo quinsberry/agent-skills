@@ -14,7 +14,7 @@ Combine core skills into a bigger job.
 
 | Skill | What it does |
 |---|---|
-| [`solo-dev`](workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
+| [`solo-dev`](workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit, or a commit and push to `main` |
 | [`start-initiative`](workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
 | [`team-dev`](workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
 | [`update-tickets`](workflows/update-tickets/SKILL.md) | Change published tickets, or add a ticket to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Checks what the team has already started and preserves completed work |

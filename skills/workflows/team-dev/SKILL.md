@@ -21,19 +21,9 @@ When a step needs a skill, read it directly at `../<skill>/SKILL.md` when instal
 Exploration, planning, refinement and implementation each settle one thing. The skill for each stage keeps the conversation there. This workflow decides when to move.
 
 - **Entering a stage**, show its line before doing any of its work, in bold on its own line and exactly in this format: `team-dev - <stage name> <number>/7`. For example, **team-dev - Planning 2/7**. Show it once per entry, including when you move back, followed by the reason for going back.
-- **Leaving a stage**, show a short summary before the next stage's line, one line per field and exactly in this format:
-
-  ```
-  **<stage name> <number>/7 - <done | moved back | stopped>**
-  - **Did:** <the main work in this stage>
-  - **Result:** <what the stage settled or produced>
-  - **Open:** <saved ideas, limitations or unresolved questions, or "none">
-  ```
-
-  Render it as Markdown, not in a code block. Under **Result**, give the conclusion and chosen direction for Exploration; the approved goal, scope and delivery for Planning; what changed and each check's outcome for Implementation; findings fixed and dismissed, fix rounds and the verdict for Review; the commit hash and message for Commit; the PR link and whether it was created or updated for Pull request. When moving back or stopping, give the reason there instead. Planning is done only when the user approves the requirements and, if the work was split, selects a task. Waiting for an answer doesn't end a stage. Show no summary for a skipped stage or for Summary 7/7, whose report already covers it.
-- **Stage names and numbers** are fixed: Exploration 1/7, Planning 2/7, Implementation 3/7, Review 4/7, Commit 5/7, Pull request 6/7, Summary 7/7. Exploration starts only when you use `explore`; the quick check before it needs no line. Planning covers the requirements, their approval and any task breakdown. Implementation starts with the execution plan and its approval, and includes verification. Fixes made during review, and their checks, stay in Review. Repeating verification and review from a later stage re-enters Review.
+- **Stage names and numbers** are fixed: Exploration 1/7, Planning 2/7, Implementation 3/7, Review 4/7, Commit 5/7, Pull request 6/7, Summary 7/7. Exploration starts only when you use `explore`; the quick check before it needs no line. Planning covers the requirements, their approval and any task breakdown. It ends only when the user approves the requirements and, if the work was split, selects a task. Implementation starts with the execution plan and its approval, and includes verification. Fixes made during review, and their checks, stay in Review. Repeating verification and review from a later stage re-enters Review.
 - **Skipping a stage**, never renumber the others. Skip stages whose decisions are already settled and say why in a short note after the next stage's line. Never skip Planning or Implementation, since each needs its own approval.
-- **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it.
+- **Moving forward**, carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it. If the work stops early at any stage, list the saved ideas.
 - **Moving back**, go to the earliest stage whose decision no longer holds, whichever step found the problem. Say why. Revisit only the affected decisions and keep finished work that remains valid. If a requirement, the scope or a success criterion changed, return to Planning, show the revised requirements and what changed, and get them approved. Refine again only if task boundaries changed. If only the approach changed, the approved requirements stand. In both cases, re-enter Implementation, resume `implement` at step 4 with the revised execution steps and wait for approval. Repeat verification and review for whatever the change affects.
 
 If going back shows the change is no longer worth making, stop. Report the edits already made and ask what to do with them. Never discard them yourself.
@@ -63,7 +53,7 @@ Use existing project docs. Create specs or tickets only when requested or requir
 
 Pass the approved requirements and any supplied execution steps to `implement` and follow it through step 4. Include verification and review fixes in the execution plan. Show it and wait for approval, even if the user just approved the requirements. Create no branch and edit nothing before then.
 
-Once it's approved, prepare the branch as described in [GitHub](references/github.md). Check that the execution plan still applies on that branch. Continue the same `implement` run through steps 5–8. Give its step 8 report as the stage summary, not separately, and reuse it in the final report.
+Once it's approved, prepare the branch as described in [GitHub](references/github.md). Check that the execution plan still applies on that branch. Continue the same `implement` run through steps 5–8. Save its step 8 report for the final report instead of showing it separately.
 
 If the approach changes materially, stay in this stage, explain why and get the revised execution plan approved. If a requirement, the scope or a success criterion changes, move back as described in [Stages](#stages).
 
@@ -88,4 +78,4 @@ Push the branch and open the PR by following `create-pr` with the approved repos
 
 ### 7. Summary: report the result
 
-Return the PR link, a short summary, evidence per outcome, project check results, review method and any remaining limitations. Distinguish skipped or blocked checks from passes. End after this report. Don't monitor CI, handle external reviews or merge.
+Return the PR link, a short summary, evidence per outcome, project check results, review method, findings fixed, findings dismissed and why, any remaining limitations and ideas saved for later. If the work was split, list the remaining tasks and name the next ready one. Distinguish skipped or blocked checks from passes. End after this report. Don't monitor CI, handle external reviews or merge.
