@@ -42,15 +42,13 @@ Install for the current project (`-p`) or globally (`-g`). Use the same command 
   <details>
   <summary>See how team-dev runs</summary>
 
-  ![team-dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Commit: generate-commit-text and the internal skill git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/team-dev.svg)
+  ![team-dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Commit: the internal skills generate-commit-text and git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/team-dev.svg)
 
   </details>
 
 - **[`commit-changes`](skills/workflows/commit-changes/SKILL.md)**: commit what you have with a Conventional Commits message.
 
-- **[`address-pr-comments`](skills/workflows/address-pr-comments/SKILL.md)**: answer review comments on a PR. Commits the changes and posts the replies you approve.
-
-To review someone else's PR, call the [`review-pr`](skills/core/engineering/review-pr/SKILL.md) skill by name. The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in, and support only GitHub for now.
+Two PR skills start only by name: [`review-pr`](skills/core/engineering/review-pr/SKILL.md) reviews someone else's PR, and [`address-pr-comments`](skills/core/engineering/address-pr-comments/SKILL.md) works through the review comments on yours, then commits the changes and posts the replies you approve. The PR skills need the [`gh`](https://cli.github.com/) CLI, signed in, and support only GitHub for now.
 
 ### Product owners
 

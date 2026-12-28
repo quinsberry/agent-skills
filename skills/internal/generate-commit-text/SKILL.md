@@ -3,9 +3,9 @@ name: generate-commit-text
 description: >
     Write a Conventional Commits message for the staged changes, or for the
     unstaged changes when nothing is staged, matching the repo's conventions
-    from the diff and recent git log. Never commits. Use for
-    /generate-commit-text or when a workflow needs a commit message.
+    from the diff and recent git log. Never commits. Read by other skills.
 disable-model-invocation: true
+user-invocable: false
 ---
 
 Write commit messages terse and exact. Conventional Commits format. No fluff. Why over what.
@@ -16,7 +16,7 @@ Write commit messages terse and exact. Conventional Commits format. No fluff. Wh
 2. Run `git log --oneline -20` to pick up the repo's conventions: scope naming, capitalization after the colon, emoji use. Follow them over the defaults below.
 3. If the changes are unrelated (e.g. a bug fix plus an unrelated refactor), say so and suggest splitting them before writing a single message.
 4. Take the _why_ from the conversation context. The diff shows what changed, not why — if the reason isn't known, omit the body rather than invent one.
-5. Output a paste-ready code block labeled staged or unstaged. Return just the message to a workflow.
+5. Return just the message to the caller.
 
 ## Rules
 

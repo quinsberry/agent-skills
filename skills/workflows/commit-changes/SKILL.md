@@ -5,7 +5,7 @@ description: Commit staged changes or, if none, the current task's files with a 
 
 ## Needs
 
-Read `generate-commit-text` and `git-commit` directly at `../<skill>/SKILL.md` or from the repo's `skills/` folder at `core/engineering/generate-commit-text/SKILL.md` and `internal/git-commit/SKILL.md`. If missing, stop and name the skill to install.
+Read `generate-commit-text` and `git-commit` directly at `../<skill>/SKILL.md` or from the repo's `skills/` folder at `internal/<skill>/SKILL.md`. If missing, stop and name the skill to install.
 
 ## Process
 

@@ -14,7 +14,6 @@ Combine core skills into a bigger job.
 
 | Skill | What it does |
 |---|---|
-| [`address-pr-comments`](workflows/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, `implement` makes the approved changes, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
 | [`commit-changes`](workflows/commit-changes/SKILL.md) | Commit staged changes or stage only the current task's files first. Write the message from the staged diff |
 | [`solo-dev`](workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit and push to `main` |
 | [`start-initiative`](workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
@@ -49,9 +48,9 @@ Each does one job you may want to start on its own. Call them by name, such as `
 
 | Skill | What it does |
 |---|---|
+| [`address-pr-comments`](core/engineering/address-pr-comments/SKILL.md) | Work through a PR's open review comments one at a time: `fetch-pr` and `fetch-pr-comments` get them, `assess-comment` weighs each one, the skill makes and verifies the changes you approve, `generate-commit-text` and `git-commit` commit them, `approve-pr-comments` gets your approval on the replies, and `post-pr-comments` posts them |
 | [`create-pr`](core/engineering/create-pr/SKILL.md) | Push the current branch's existing commits and open a ready-for-review GitHub PR. Asks before updating an existing PR and returns the verified link |
 | [`explore`](core/shared/explore/SKILL.md) | Clarify a vague problem, challenge an idea, find the problem behind someone else's request or decide whether it's worth pursuing. Can end with a simpler alternative or a question worth testing. Creates no files |
-| [`generate-commit-text`](core/engineering/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`implement`](core/engineering/implement/SKILL.md) | Work from the conversation or pass agreed decisions or execution steps with `plan=`. Asks only about blockers, gets approval for the steps, does the work and verifies it. Doesn't review its own code. Never commits |
 | [`plan`](core/shared/plan/SKILL.md) | Work through open choices with `grill`, then get a structured plan with decisions, reasons and success criteria. Stop early for a draft with open questions. Saves a file only with `out=<path>` |
 | [`publish-tickets`](core/product/publish-tickets/SKILL.md) | Publish Markdown tickets to Jira once you approve them. Safe to run again: it finishes an interrupted run and leaves published tickets alone. Not tested on a live Jira yet |
@@ -75,6 +74,7 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`draft-pr-comments`](internal/draft-pr-comments/SKILL.md) | Turn review findings into PR comment drafts, each placed on a line inside the diff, or made a review-body summary when it can't be |
 | [`fetch-pr`](internal/fetch-pr/SKILL.md) | Pin a PR at its head commit and get its code, to read (no checkout, temp clone if needed) or to edit (head branch checked out). Returns metadata, a diff file and the intent |
 | [`fetch-pr-comments`](internal/fetch-pr-comments/SKILL.md) | Fetch every review thread, review summary and conversation comment on a PR, all pages, as one host-neutral JSON file |
+| [`generate-commit-text`](internal/generate-commit-text/SKILL.md) | Write a Conventional Commits message for the staged changes, or the unstaged ones when nothing is staged. Never commits |
 | [`git-commit`](internal/git-commit/SKILL.md) | Commit the staged changes with a supplied message. Stop if HEAD or the staged tree changed. Push only if asked |
 | [`grill`](internal/grill/SKILL.md) | Uncover blind spots and present independent choices in order of impact. Explain recommendations and alternatives, or ask directly when the answer depends on your preferences. Look up facts directly by default and ask in rounds using native options or Markdown |
 | [`mark-duplicate-pr-comments`](internal/mark-duplicate-pr-comments/SKILL.md) | Mark each draft that raises a problem someone already commented on, with a link to that comment. Keeps the drafts so you can bring one back |
@@ -91,7 +91,7 @@ Guidelines and building blocks that only other skills read. You never start them
 
 Read the skill dependencies from left to right. Workflows can use both core and internal skills. Core skills can only use internal skills. Each arrow points to a direct dependency and matches the outline of the skill that reads it.
 
-`explore`, `plan`, `implement`, `review-changes` and `review-pr` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
+`explore`, `plan`, `implement`, `review-changes`, `review-pr` and `address-pr-comments` also look for relevant user and project skills available to the agent. They reuse guidance within a task and check for additional expertise only when needed. These optional skills are outside the graph.
 
 ![Skill dependency graph](../assets/skill-dependencies.svg)
 

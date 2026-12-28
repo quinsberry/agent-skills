@@ -1,6 +1,7 @@
 ---
 name: address-pr-comments
-description: Address GitHub PR review comments one by one with an approval workflow. All work happens locally; replies are posted only after the user approves them. Use when the user asks to address, review, or handle PR comments or feedback, e.g. `/address-pr-comments <pr_url>`.
+description: Address GitHub PR review comments one by one with an approval workflow. All work happens locally; replies are posted only after the user approves them. Start only by name (/address-pr-comments <pr> or $address-pr-comments <pr>).
+disable-model-invocation: true
 ---
 
 # Address PR Comments
@@ -11,10 +12,7 @@ Work through every open review comment on a PR locally, one at a time, with the 
 
 ## Needs
 
-This skill only puts other skills from this same repo in order. It reads:
-
-- core: `implement`, `generate-commit-text`, at `core/engineering/<skill>/SKILL.md`;
-- internal: `fetch-pr`, `fetch-pr-comments`, `assess-comment`, `git-commit`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`, at `internal/<skill>/SKILL.md`.
+This skill reads these internal skills from this same repo, at `internal/<skill>/SKILL.md`: `fetch-pr`, `fetch-pr-comments`, `select-relevant-skills`, `assess-comment`, `think-first`, `generate-commit-text`, `git-commit`, `approve-pr-comments`, `post-pr-comments`, `pr-comment-style`.
 
 Read each at `../<skill>/SKILL.md` (installed next to this skill), or else go up to this repo's `skills/` folder and read it at the path above. None of them can be started by the model, so read their files directly; don't start them through a skill tool. If a file is missing, stop and say which skill to install.
 
@@ -34,16 +32,16 @@ Show a short numbered list of what will be addressed: author, location (mark out
 
 ### 3. Address each comment, in order
 
-Don't post, commit or push in this step, and don't skip ahead.
+Don't post, commit or push in this step, and don't skip ahead. Follow `think-first` throughout, and `select-relevant-skills` before the first item and whenever an item needs expertise the current selection doesn't cover.
 
 For each item:
 
 1. Show the comment and its thread.
 2. Follow `assess-comment` with `comment=<the item> dir=<dir> intent=<intent> notes=<decisions so far>`. Show its output.
-3. If the action is `change`, follow `implement` with `plan=<its plan> allow-dirty`. Its gate is the user's approval for this comment.
-   If the action is `reply-only`, ask the user to approve the reply-only answer.
-   If the user disagrees with the verdict, talk it through and switch the action as they say.
-4. Note what was done and the files changed, for the commit and the reply.
+3. For a `change`, also show the assumptions that matter and anything the plan adds (a dependency, config file, stored state or hand-maintained file), with what you checked instead and why it's needed. Then ask the user to approve the plan (`change`) or the answer (`reply-only`), and **wait**. Edit nothing before then, even for a one-line change. If they disagree with the verdict or want changes, talk it through, switch the action as they say, show the revised plan or answer and ask again.
+4. For an approved `change`, make only that change. If the plan has to change in a real way (a new step, a different approach, a file outside it, another addition of those kinds), stop, say why and get approval first.
+5. Run every `verify` check in the plan, plus the project's typecheck and tests if it has them. Fix what fails and rerun until they pass. If a check can't run or a failure isn't from this change, tell the user and ask how to proceed.
+6. Note what was done and the files changed, for the commit and the reply.
 
 ### 4. Commit and push
 
