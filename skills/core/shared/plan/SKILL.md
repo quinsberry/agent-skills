@@ -38,9 +38,8 @@ Follow the full [process](#process), with these differences:
 
 - **Summary:** add the success criteria, constraints and any delivery terms the caller supplies. Mark any success criteria you inferred as proposed.
 - **Questions:** if no open choice could change the outcome, skip them and go straight to the summary.
-- **Confirmation:** still required, but don't ask again about anything the user already confirmed. If only the delivery terms are new, confirm just those.
-- **Record:** return it to the caller with any ideas saved for later. Don't show it in chat.
-- **Cancellation or a request for a draft:** stop, and have the caller stop too.
+- **Confirmation:** still required, but don't ask again about anything the user already confirmed. Distinguish informational defaults from delivery terms that need agreement, as specified by the caller. If only those terms need confirmation, ask just about them. Informational defaults never trigger a new confirmation.
+- **Result:** return **Confirmed** with the approved record, **Draft** with the unfinished record and blockers, or **Cancelled** without creating a record. Include saved suggestions separately. Return the result to the caller without also printing it. Only explicit confirmation of the applicable summary counts as approval.
 
 When a caller returns here because a decision no longer holds, reopen only that decision and the ones that depend on it. Confirm the revised plan with the user, then return it with what changed, why and what it affects.
 

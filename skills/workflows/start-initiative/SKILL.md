@@ -72,7 +72,7 @@ When the request came from someone else and the answer is "not yet" or "no", als
 
 ### 2. Definition: agree on the goal and scope
 
-If needed, agree on the initiative folder now using "Choose the folder" in `ticket-tracker`. If this reveals existing work the user wants to continue, apply the resume instructions in Setup before confirming the definition. Pass the folder and intended destination to `plan` as delivery terms. Use its caller handoff to settle the problem, users, goal, scope, exclusions and success measures. Reuse earlier decisions and resolve discrepancies with existing drafts.
+If needed, agree on the initiative folder now using "Choose the folder" in `ticket-tracker`. If this reveals existing work the user wants to continue, apply the resume instructions in Setup before confirming the definition. Pass the folder and intended destination to `plan` as delivery terms, flagging any that still need confirmation. Use its caller handoff to settle the problem, users, goal, scope, exclusions and success measures. Reuse earlier decisions and resolve discrepancies with existing drafts.
 
 For a task, agree on the operational result and who needs it. For a bug, establish the observed failure and expected behavior even if reproduction steps are unknown. For a spike, define the question, boundaries and evidence or decision needed. Its unanswered question is the work itself. Apply product metrics and journey checks only where relevant.
 
@@ -80,7 +80,7 @@ Check the user journey for gaps that would change the requirements, including pe
 
 Distinguish how to verify the feature works from how to tell whether it helped users. For each product outcome, agree on an observable signal. Capture the baseline, target, source, timing and owner where known. If evidence is missing, propose how to collect it and keep unconfirmed suggestions separate.
 
-**Gate 1.** Wait for the confirmation in `plan` even for a small request. It approves the definition only. After confirmation, save its record as `definition.md` in the agreed folder, creating the folder for this first draft document if needed. Include the supporting evidence, rationale, open questions and ideas for later. Keep it separate from tickets, without ticket fields. Give the user a link to it.
+**Gate 1.** Use the result from `plan`. On **Draft**, show the draft and stop. On **Cancelled**, stop. Only **Confirmed** approves the definition, even for a small request. Then save its record as `definition.md` in the agreed folder, creating the folder for this first draft document if needed. Include the supporting evidence, rationale, open questions and ideas for later. Keep it separate from tickets, without ticket fields. Give the user a link to it.
 
 On revisions, preserve the user's edits and update only the affected decisions after confirmation. Never overwrite an unrelated file. If the file changed since you read it, reconcile differences before saving. Keep the approved scope intact when recording answers that don't change it.
 

@@ -11,7 +11,7 @@ Follow the caller’s scope and completion rules. Find the facts yourself and le
 
 ## Work in rounds
 
-Map the problem as a **design tree**. Each decision branches into the choices that depend on it. Mark what the user has already settled. Keep exploring until you and the user share an understanding of every relevant branch.
+Map the problem as a **design tree**. Each decision branches into the choices that depend on it. Mark what the user has already settled. Explore only branches that matter to the caller’s decision.
 
 The **frontier** is every open decision whose prerequisites are settled. If a question depends on another answer in the same round, save it for a later round.
 
@@ -20,7 +20,7 @@ The **frontier** is every open decision whose prerequisites are settled. If a qu
 3. Update the tree after each round. Clarify ambiguous replies and leave unanswered questions open. If an answer changes, revisit only the choices it affects and drop branches that no longer apply.
 4. Recompute the frontier. Start each subsequent round with one line summarizing what’s settled and what remains open. Include unanswered questions that still apply alongside newly unblocked ones.
 
-Finish when the frontier is empty, every relevant branch has been explored, the facts have been checked and no decision rests on a silent assumption. Follow the caller’s confirmation rules before acting.
+Stop when the caller’s completion condition is met, including an early stop. Otherwise finish when the frontier is empty, the relevant facts have been checked and no decision rests on a silent assumption. Follow the caller’s confirmation rules before acting.
 
 ## Present each choice
 

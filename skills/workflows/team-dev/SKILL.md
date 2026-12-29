@@ -44,9 +44,9 @@ Go to the earliest stage whose decision no longer holds, whichever step found th
 | A requirement, the scope or a success criterion | Planning | The revised requirements, showing what changed. Then the revised execution plan. |
 | Only the approach | Implementation, or stay there | The revised execution plan. The approved requirements stand. |
 
-- During Implementation, **Do the work** in `implement` defines which changes to the approach need approval.
+- Apply the revision rules in the `implement` caller handoff to all edits, including review fixes.
 - Revisit only the affected decisions and keep finished work that remains valid. Refine again only if task boundaries changed.
-- To get the execution plan approved, resume `implement` at **Plan and wait for approval** with the revised execution steps.
+- Pass affected decisions and revised steps back to `implement` for approval. Preserve existing preparation and repeat only what the revision affects.
 - Repeat verification and review for whatever the change affects.
 
 If going back shows the change is no longer worth making, stop. Report the edits already made and ask what to do with them. Never discard them yourself.
@@ -66,7 +66,7 @@ Use the caller handoff in `explore` if the problem is unclear, the user doubts t
 
 Follow the [GitHub delivery preflight](references/github.md#delivery-preflight-read-only). Record the starting branch, staged and unstaged changes and untracked files. Preserve unrelated work throughout, including commits already on a branch.
 
-Use the caller handoff in `plan` to settle the goal, scope and success criteria. Pass it the target branch, base and publication as its delivery terms. Reuse settled requirements and carry any supplied execution steps to Implementation. Wait for the user to approve the requirements, even for a small, clear request, unless they already confirmed them. If only the delivery terms are new, confirm just those.
+Use the caller handoff in `plan` to settle the goal, scope and success criteria. Pass it the target branch, base and publication as its delivery terms. Reuse settled requirements and carry any supplied execution steps to Implementation. Flag unconfirmed delivery terms for agreement. Continue only on **Confirmed**, even for a small request. On **Draft**, show the draft and stop. On **Cancelled**, stop.
 
 If the approved work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Selecting a task approves that narrower scope. Carry only that task and its applicable constraints forward.
 
@@ -74,12 +74,11 @@ Use existing project docs. Create specs or tickets only when requested or requir
 
 ### 3. Implementation: make the change and prove the result
 
-1. Follow `implement` through **Plan and wait for approval**. Pass the approved requirements and any supplied execution steps. Include verification and review fixes in the execution plan. Create no branch and edit nothing until the user approves this plan, even if they just approved the requirements or selected a task.
-2. Prepare the branch as described in [GitHub](references/github.md). Check that the execution plan still applies on that branch.
-3. Continue the same `implement` run from **Do the work** through **Report**. Save its report for the final report instead of showing it separately.
-4. For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks.
+1. Use `implement` with the approved requirements, any supplied steps and `pause-before-edits`. Include verification and review fixes in the execution plan. Prepare only after **Ready**. Apply the stop rules below to any interruption, including before approval. Requirements approval or task selection alone never authorizes edits.
+2. Prepare the branch as described in [GitHub](references/github.md).
+3. Resume the approved work through the `implement` caller handoff. Keep its report for the final summary. Continue only on **Verified** with evidence for every agreed outcome. Stop on cancellation. For a blocker, follow [Going back](#going-back) if a decision changed. Otherwise pause and explain what's missing and how to unblock it.
 
-If required proof or checks remain blocked, pause before publication. Explain what's missing and how to unblock it.
+For repeat verification, use `implement` with `verify-only`, the agreed plan, previous evidence and affected changes. Require the same evidence before proceeding.
 
 ### 4. Review: check the whole proposed PR
 

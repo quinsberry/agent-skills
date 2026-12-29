@@ -42,10 +42,10 @@ Go to the earliest stage whose decision no longer holds, whichever step found th
 | A requirement, the scope or a success criterion | Planning | The revised requirements, showing what changed. Then the revised execution plan. |
 | Only the approach | Implementation, or stay there | The revised execution plan. The approved requirements stand. |
 
-- During Implementation, **Do the work** in `implement` defines which changes to the approach need approval.
+- Apply the revision rules in the `implement` caller handoff to all edits, including review fixes.
 - For edits requested after the final report, follow [More edits](#more-edits) instead.
 - Revisit only the affected decisions and keep finished work that remains valid. Refine again only if task boundaries changed.
-- To get the execution plan approved, resume `implement` at **Plan and wait for approval** with the revised execution steps.
+- Pass affected decisions and revised steps back to `implement` for approval. Preserve existing preparation and repeat only what the revision affects.
 - Repeat verification and review for whatever the change affects.
 
 If going back shows the change is no longer worth making, stop. Report the edits already made and ask what to do with them. Never discard them yourself.
@@ -64,18 +64,17 @@ Use the caller handoff in `explore` if the problem is unclear, the user doubts t
 ### 2. Planning: agree on the requirements
 
 1. Record HEAD, branch, staged and unstaged changes and untracked files. Preserve the index and unrelated work. If the user asked for a commit or push, follow [Check before delivery](references/delivery.md#check-before-delivery).
-2. Use the caller handoff in `plan` to settle the goal, scope and success criteria. Reuse settled requirements and carry any supplied execution steps to Implementation. Pass the delivery terms: unstaged locally, a requested commit on the current branch, or a requested commit and push to the agreed remote's `main`. Leaving edits unstaged is the default and needs no confirmation of its own.
-3. Wait for the user to approve the requirements, even for a small, clear request, unless they already confirmed them.
+2. Use the caller handoff in `plan` to settle the goal, scope and success criteria. Reuse settled requirements and carry any supplied execution steps to Implementation. Pass the delivery terms: unstaged locally, a requested commit on the current branch, or a requested commit and push to the agreed remote's `main`. Mark the unstaged default as informational. Flag any unconfirmed delivery terms for agreement.
+3. Continue only on **Confirmed**, even for a small request. On **Draft**, show the draft and stop. On **Cancelled**, stop.
 4. If the approved work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Selecting a task approves that narrower scope. Carry only that task and its applicable constraints forward.
 
 ### 3. Implementation: make the change and prove the result
 
-1. Follow `implement` through **Plan and wait for approval**. Pass the approved requirements, any supplied execution steps and `allow-dirty`, since Planning already recorded existing changes. Include verification and review fixes in the execution plan. Edit nothing until the user approves this plan, even if they just approved the requirements or selected a task.
+1. Use `implement` with the approved requirements, any supplied steps, `allow-dirty` (existing work was recorded) and `pause-before-edits`. Include verification and review fixes in the execution plan. Prepare only after **Ready**. Apply the stop rules below to any interruption, including before approval. Requirements approval or task selection alone never authorizes edits.
 2. Before editing, capture the starting contents of any already modified task files so you can distinguish your edits.
-3. Continue the same `implement` run from **Do the work** through **Report**. Save its report for the final report instead of showing it separately.
-4. For each agreed outcome, record what you ran, what you expected and what you observed. Use evidence that exercises the behavior, such as a regression test that fails before the fix and passes after, or a walkthrough of the changed UI. Run the project's required checks too. Fix failures and rerun affected checks.
+3. Resume the approved work through the `implement` caller handoff. Keep its report for the final summary. Continue only on **Verified** with evidence for every agreed outcome. Stop on cancellation. For a blocker, follow [Going back](#going-back) if a decision changed. Otherwise pause and explain what's missing and how to unblock it.
 
-If required proof or checks remain blocked, stop before claiming success. Explain what's missing and how to unblock it.
+For repeat verification, use `implement` with `verify-only`, the agreed plan, previous evidence and affected changes. Require the same evidence before proceeding.
 
 ### 4. Review: check the local change
 
@@ -108,9 +107,9 @@ Stay in Summary. The request approves that delivery, so don't return to Planning
 
 #### More edits
 
-The user's request approves the edit. Re-enter Implementation without asking for either approval again, with two exceptions:
+Re-enter Implementation with the completed result and the exact user request. Use the `implement` follow-up handoff for edits within the approved scope and approach. Preserve the reviewed baseline and capture any intervening edits before changing files. Apply these exceptions:
 
 - **It materially changes the approved requirements, scope or success criteria:** return to Planning and get both approvals.
 - **Only the approach changes materially:** get a revised execution plan approved.
 
-Verify each edit. Before calling the work done again, committing it or pushing it, repeat [Review](#4-review-check-the-local-change) with a fresh reviewer for everything changed since the last review. Several follow-ups can share one review.
+Require a **Verified** result for each edit. Before calling the work done again, committing it or pushing it, repeat [Review](#4-review-check-the-local-change) with a fresh reviewer for everything changed since the last review. Several follow-ups can share one review.
