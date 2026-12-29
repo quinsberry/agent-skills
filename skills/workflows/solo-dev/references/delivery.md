@@ -7,11 +7,11 @@ Read this only when the user explicitly asks for a commit or push.
 - **Commit:** check for unrelated staged changes.
 - **Push:** also confirm the current branch is `main`, identify the intended remote and check for outgoing commits.
 
-Resolve conflicts before proceeding. If only the push is blocked, explain why and ask whether to commit without it.
+Resolve conflicts before proceeding. If both actions were requested and only the push is blocked, explain why and ask whether to commit without it.
 
 ## Commit
 
-1. Require that nothing outside the reviewed change is staged. Stage only reviewed paths or hunks.
+1. Require an explicit commit request and a complete review. Check that nothing outside the reviewed change is staged. Stage only reviewed paths or hunks.
 2. Compare the staged change with the review path by path, including file modes and contents. Stop on any mismatch. Record `git write-tree`. If other edits could affect the checks, verify the staged tree in isolation.
 3. Follow `generate-commit-text` and pass its message, reviewed HEAD and tree ID to `git-commit` without `push`. Stop on hook failure or a committed tree different from the reviewed tree.
 
@@ -22,20 +22,22 @@ Resolve conflicts before proceeding. If only the push is blocked, explain why an
 
 ## Delivery after the final report
 
-**If the reviewed change isn't committed yet:**
+**Push only:** never stage or commit. If the requested change has no commit to push, stop and explain that it remains local. If only part is committed and the intended version is unclear, ask which version to deliver.
+
+**If a commit was requested for outstanding edits:**
 
 1. Run [Check before delivery](#check-before-delivery) for what the user asked.
-2. Confirm the branch, HEAD, original index and reviewed change still match the review. Reviewed edits they have since staged are expected. If the change moved, repeat affected verification and review. Require evidence for every outcome and no unresolved findings.
+2. Confirm the branch, HEAD, original index and reviewed change still match the review. Reviewed edits they have since staged are expected. If the change moved, repeat affected verification and review. Require complete review coverage, evidence for every outcome and no unresolved findings.
 3. Follow [Commit](#commit), then [Push](#push) if requested.
 
-**If it's already committed, by you or the user, and they ask for a push:**
+**If pushing existing commits, whether made by you or the user:**
 
 1. Run only the push checks from [Check before delivery](#check-before-delivery).
 2. Compare the outgoing commits with the reviewed changes:
    - **Exactly the reviewed changes:** continue.
-   - **Other edits to this change:** repeat affected verification and Review on the outgoing commits' diff. Continue only with evidence for every outcome and no unresolved findings.
+   - **Other edits to this change:** verify and review the outgoing diff against the committed tip in isolation. Leave the working tree alone. Stop if fixes are needed or coverage or evidence is incomplete.
    - **Anything unrelated:** stop.
-3. Leave later uncommitted work alone, unless it's a follow-up edit to this change. In that case, review it as described under **More edits** in `SKILL.md`, then follow [Commit](#commit).
+3. Leave staged and unstaged work untouched. Report any follow-up edits excluded from the push.
 4. Follow [Push](#push).
 
 Report the new Git state.

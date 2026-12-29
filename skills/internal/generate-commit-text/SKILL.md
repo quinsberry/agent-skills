@@ -15,7 +15,7 @@ Write commit messages terse and exact. Conventional Commits format. No fluff. Wh
 1. Describe only `git diff --cached`. If empty, read `git diff` and `git status --short -uall`, including untracked file contents. Stop if nothing changed.
 2. Run `git log --oneline -20` to pick up the repo's conventions: scope naming, capitalization after the colon, emoji use. Follow them over the defaults below.
 3. If the changes are unrelated (e.g. a bug fix plus an unrelated refactor), say so and suggest splitting them before writing a single message.
-4. Take the _why_ from the conversation context. The diff shows what changed, not why — if the reason isn't known, omit the body rather than invent one.
+4. Take the _why_ from the conversation context. The diff shows what changed, not why — never invent a reason. When a body is required, use verified impact or migration details if the reason is unknown.
 5. Return just the message to the caller.
 
 ## Rules
@@ -29,10 +29,10 @@ Write commit messages terse and exact. Conventional Commits format. No fluff. Wh
 - No trailing period
 - Match project convention for capitalization after the colon
 
-**Body (only if needed):**
+**Body:**
 
-- Skip entirely when subject is self-explanatory
-- Add body only for: non-obvious _why_, breaking changes, migration notes, linked issues
+- Always include a body for breaking changes, security fixes, data migrations and reverts.
+- Otherwise include one only for a non-obvious reason, migration notes or linked issues.
 - Wrap at 72 chars
 - Bullets `-` not `*`
 - Reference issues/PRs at end: `Closes #42`, `Refs #17`
@@ -70,10 +70,6 @@ Diff: breaking API change
     BREAKING CHANGE: clients on /v1/orders must migrate to /v1/checkout
     before 2026-06-01. Old route returns 410 after that date.
     ```
-
-## Auto-Clarity
-
-Always include body for: breaking changes, security fixes, data migrations, anything reverting a prior commit. Never compress these into subject-only — future debuggers need the context.
 
 ## Boundaries
 

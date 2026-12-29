@@ -18,6 +18,8 @@ Speed matters: run independent commands in parallel, read each thing once, and h
 - `at=<ref>`: the commit whose code to read. Default: the working tree.
 - `intent=<text>`: what the change is meant to do. Otherwise, take it from the task the caller is on or infer it from the diff.
 - `guidance=<text>`: applicable advice and limits supplied by the caller, or `none`. Optional.
+- `gaps=<text>`: paths or parts of the change missing from the diff and why.
+- `evidence=<text>`: verification results for the reviewed version, if available.
 - `out=<path>`: also write the result as [JSON](#json-result) there.
 
 **Reading code.** At a ref, read with `git -C <dir> show <ref>:<path>` and `git -C <dir> grep -n -e <pattern> <ref> -- <pathspec>`. Never check anything out. In the working tree, read and grep the files directly.
@@ -26,7 +28,7 @@ Speed matters: run independent commands in parallel, read each thing once, and h
 
 ### 1. Scope
 
-Read the diff. If it's empty, stop and say so.
+Read the diff and inventory all changed paths. Carry supplied gaps forward. For an empty or unreadable diff, report an incomplete review through [Output](#4-output) and stop.
 
 Then write down three things every reviewer needs:
 - **Intent:** what the change is meant to do, in one or two sentences.
@@ -37,7 +39,9 @@ Apply supplied advice within its limits. Never search for or load skills. Treat 
 
 ### 2. Review
 
-Skip files nobody should hand-review: lockfiles, generated code, vendored code, snapshots, and binaries.
+Account for every path. Read source changes with their callers, callees and tests. For artifacts, check the change against its purpose. Compare lockfile changes with the intended dependency updates, inspect changed snapshot expectations and verify generated or vendored output against its source. Inspect binaries with suitable read-only tools or check reliable evidence tied to the exact artifact. A passing build alone doesn't establish that an artifact is correct.
+
+Record what supports each artifact assessment. If you cannot assess a path, explain the gap. Apply the same standard when the entire change consists of artifacts.
 
 **Small change** (about 400 changed lines or fewer in the reviewable files): review it yourself. A sub-agent's cold start costs more than it saves here.
 
@@ -48,11 +52,11 @@ Skip files nobody should hand-review: lockfiles, generated code, vendored code, 
 - its diff file and the list of its files (other files are context, not targets);
 - what the other groups cover, so nothing falls between them. The group that changes a shared function or component also owns every caller the change didn't touch;
 - the [review guide](#review-guide) and the [finding record](#finding-record), copied in full, since sub-agents can't see this file;
-- the rule: read only, change nothing, and return only finding records.
+- the coverage rules above and relevant evidence. Require read-only review and a report of paths checked, supporting evidence and gaps alongside any finding records.
 
 If you can't spawn sub-agents (for example, you are one), review the groups yourself, one after another.
 
-**Completion criterion:** every reviewable file has been read with its connected code: callers, callees, and tests.
+**Completion criterion:** reconcile all reports against the inventory. Check missing or failed assignments yourself. Any remaining gap, including missing connected code needed to assess the change, makes the review incomplete.
 
 ### 3. Merge
 
@@ -70,13 +74,17 @@ What this change does: <two sentences>
    Case: login with an unknown email → .find() returns undefined → crash on .email.
 2. ...
 
-Verdict: fix 1 and 3 first.        (or: Verdict: Ship.)
-Not checked: <one line, only if something mattered and you couldn't check it>
+Verdict: fix 1 and 3 first.
+Checked: <coverage and supporting evidence>
 ```
 
 The `reviewed by` line is always the first line, with your own provider and model, and your effort if you know it (drop the brackets if you don't).
 
-With no findings: the `reviewed by` line and `What this change does:`, then `Looks good. Ship.` and one line on what you checked.
+Coverage takes precedence over findings. Keep chat and JSON consistent.
+
+- **Incomplete:** keep verified findings, use `Verdict: Incomplete` and JSON `verdict` of `Incomplete`. List gaps, reasons and what would close them under `Not checked` and in `not_checked`. Never recommend shipping.
+- **Complete:** set `not_checked` to null. Prioritize findings if present. Only with no findings use `Looks good. Ship.` and a JSON verdict of `Ship`.
+- Include what was checked in both formats, even with no findings.
 
 If `out` was given, also write the [JSON result](#json-result) there and print its path.
 
@@ -119,7 +127,7 @@ One per finding:
 
 `line` points at the root cause, even when that's outside the diff (for example, a caller the change broke). A finding about the change as a whole has `path` and `line` set to null.
 
-If there's nothing to report, return `No findings.` and one line on what you checked.
+A group with no findings still reports coverage and gaps. Only the combined review issues a verdict.
 
 ## JSON result
 
@@ -128,6 +136,7 @@ If there's nothing to report, return `No findings.` and one line on what you che
   "reviewer": "<provider>/<model> (<effort>)",
   "what_this_change_does": "Two sentences.",
   "verdict": "fix 1 first",
+  "checked": "Paths assessed and supporting evidence.",
   "not_checked": null,
   "findings": [
     {"id": 1, "path": "src/auth.ts", "line": 42, "side": "RIGHT", "severity": "bug",

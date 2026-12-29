@@ -82,23 +82,24 @@ For repeat verification, use `implement` with `verify-only`, the agreed plan, pr
 
 ### 4. Review: check the whole proposed PR
 
-1. **Stage the change.** Inspect the index first. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
-2. **Save the diff.** Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Stop on an empty diff or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
-3. **Run the first review.** Start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria>`.
+1. **Stage the change.** Inspect the index first. If it contains unrelated changes or a file mixes work you can't separate safely, pause for a decision. Never discard or unstage someone else's work. Stage only task paths or selected task hunks, including new files and deletions. Record the intended paths, including both sides of renames. Ensure all intended changes are staged. If unrelated edits could affect the evidence, repeat verification on an isolated copy of the staged tree.
+2. **Save the diff.** Find the merge base with `git merge-base <base-ref> HEAD`. Save the output of `git diff --cached --binary <merge-base>` to a temporary file outside the repo. This includes earlier branch commits. Require successful merge-base lookup and diff generation. Reconcile the saved paths with the intended changes, including earlier branch commits. Stop on errors, an empty diff, omissions or unrelated changes. Record `git write-tree` and HEAD so you can detect later changes.
+3. **Run the first review.** Start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria> evidence=<verification results for this version>`.
    - **Context:** pass the names, locations and invocation limits of relevant user and project skills. Include the paths of `review-changes` and the skills it needs, to read in one step.
    - **Model and reasoning:** keep the session's model. Go one reasoning level higher if the change is:
      - **risky:** security, stored data, concurrency, public interfaces or code with many callers
      - **large:** over about 400 changed lines, excluding generated files and lockfiles
    - **Fallbacks:** if you can't raise the level, keep the session's. If you can't start a subagent, follow `review-changes` yourself. Report either one.
-4. **Handle findings.** Check them against the code and record reasons for dismissals. For each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, follow [Going back](#going-back).
-5. **Re-review** after fixes, or when a later stage repeats the review. Repeat affected verification, then **Stage the change** with the fixes and **Save the diff**.
-   - **Same reviewer by default:** send the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect.
+4. **Check coverage on every review.** Require the reviewer to account for the whole change, including artifacts. Reuse prior coverage only for unaffected work. If the verdict is incomplete, missing or unsupported, pause delivery, report the gaps and repeat review with the missing evidence.
+5. **Handle findings.** Check them against the code and record reasons for dismissals. For each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, follow [Going back](#going-back).
+6. **Re-review** after fixes, or when a later stage repeats the review. Repeat affected verification, then **Stage the change** with the fixes and **Save the diff**.
+   - **Same reviewer by default:** send current verification evidence, the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect.
    - **Fresh reviewer** only if the previous one is unavailable, or the requirements or approach changed.
    - **Limit:** allow two fix rounds after the initial review. If confirmed issues remain, pause with the findings and a recommendation. Never publish an unreviewed fix.
 
 ### 5. Commit: record the reviewed change
 
-Proceed only when the reviewed change has all required evidence and no unresolved findings. Confirm HEAD and the staged tree still match the review. If the change moved, repeat affected checks and review before proceeding.
+Proceed only when the reviewed change has complete review coverage, all required evidence and no unresolved findings. Confirm HEAD and the staged tree still match the review. If the change moved, repeat affected checks and review before proceeding.
 
 For staged changes, follow `generate-commit-text` and pass its message, reviewed HEAD and tree ID to `git-commit` without `push`. If the branch already contains the complete reviewed change, skip the empty commit. Verify `git rev-parse 'HEAD^{tree}'` matches the reviewed tree before pushing. Stop on hook failure or unexpected changes.
 

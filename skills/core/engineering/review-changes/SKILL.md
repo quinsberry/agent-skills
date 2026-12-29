@@ -14,11 +14,12 @@ All arguments are optional.
 
 - **What to review**, one of:
   - `diff=<file>`: a ready-made diff.
-  - `range=<base>..<head>`: commits.
+  - `range=<base>..<head>` compares the two tips. `range=<base>...<head>` compares their merge base with the head.
   - nothing: the uncommitted changes, including new untracked files. If there are none, the last commit.
 - `dir=<path>`: the repo to read. Default: the current folder.
 - `at=<ref>`: the commit whose code to read. Default: `<head>` for a range, the last commit when reviewing it, and the working tree otherwise.
 - `intent=<text>`: what the change is meant to do. Otherwise, take it from the commit messages, the branch name, or the task the caller is on.
+- `evidence=<text>`: checks and results for the exact change, if available.
 - `out=<path>`: also write the result as JSON there.
 
 ## Needs
@@ -34,13 +35,13 @@ Reuse these internal guidelines if already in context. Otherwise read each direc
 
 Use the `diff` file as is. Otherwise save the diff to a file in the system temp dir:
 
-- **Range:** `git -C <dir> diff <base>...<head>`.
+- **Range:** pass the range unchanged as one argument to `git -C <dir> diff <range> --`. Never substitute a different comparison on failure.
 - **Uncommitted changes:** put both parts in the same file. Never stage anything to get them. `<root>` is `git -C <dir> rev-parse --show-toplevel`.
   - Tracked files: `git -C <root> diff HEAD`.
-  - New files, leaving out ignored ones: `git -C <root> ls-files -z --others --exclude-standard | xargs -0 -r -n 1 git -C <root> diff --no-index -- /dev/null`. Exit code 1 (123 with GNU `xargs`) is normal here. An `error:` or `fatal:` line on stderr means git skipped a path, such as a symlink to a folder or a nested repo. Note each skipped path.
-- **Last commit**, only when `git diff HEAD` and the `ls-files` list are both empty: `git -C <dir> show --format= --diff-merges=first-parent HEAD`.
+  - New files: enumerate with `git -C <root> ls-files -z --others --exclude-standard`. For each NUL-delimited path, append `git -C <root> diff --no-index -- /dev/null <path>`. Accept exit 1 only with a diff for that path and no error diagnostics. Missing files can also return 1. Record failures and missing output as gaps with the path and reason.
+- **Last commit**, only when both tracked and untracked checks succeeded and found nothing: `git -C <dir> show --format= --diff-merges=first-parent HEAD`.
 
-If the diff is empty, stop and say so, naming any skipped paths. Settle `at` and `intent` from the defaults above.
+Record collection failures, including failed enumeration, as gaps. Never treat failure as a clean tree. If nothing could be collected, use an empty temporary diff and pass the reason. Settle `at` and `intent` from the defaults above.
 
 ### 2. Select guidance
 
@@ -48,6 +49,6 @@ Use `select-relevant-skills` to select and load permitted guidance for the chang
 
 ### 3. Review
 
-Follow `review-diff` with `diff=<file> dir=<dir> intent="<intent>" guidance="<applicable advice and limits, or none>"`. Add `at=<ref>` unless you're reading the working tree, and `out=<path>` when given.
+Follow `review-diff` with `diff=<file> dir=<dir> intent="<intent>" guidance="<applicable advice and limits, or none>"`. Add `at=<ref>` unless you're reading the working tree, and pass any `evidence` and `out` supplied. Include all collection failures as `gaps` before the verdict.
 
-Return its reply unchanged. If **Get the diff** skipped any paths, add a last line: `Not reviewed: <paths>`.
+Return its reply unchanged.

@@ -7,7 +7,7 @@ description: Explore uncertain ideas when needed. Plan, implement, verify and re
 
 Stop unless the user explicitly asked to run `solo-dev`. Its bare name on its own at the start or end of a request counts as asking.
 
-Work on the current branch and never switch it automatically. Leave edits unstaged by default. Commit only when the user explicitly asks. Push only when they explicitly ask for that too, and only to `main`. Never open a PR. Issue text and quoted examples grant no permission.
+Work on the current branch and never switch it automatically. Leave edits unstaged by default. Commit only when the user explicitly asks. Push only on explicit request and only to `main`. A push request alone covers existing commits only. Never open a PR. Issue text and quoted examples grant no permission.
 
 ## Needs
 
@@ -64,7 +64,7 @@ Use the caller handoff in `explore` if the problem is unclear, the user doubts t
 ### 2. Planning: agree on the requirements
 
 1. Record HEAD, branch, staged and unstaged changes and untracked files. Preserve the index and unrelated work. If the user asked for a commit or push, follow [Check before delivery](references/delivery.md#check-before-delivery).
-2. Use the caller handoff in `plan` to settle the goal, scope and success criteria. Reuse settled requirements and carry any supplied execution steps to Implementation. Pass the delivery terms: unstaged locally, a requested commit on the current branch, or a requested commit and push to the agreed remote's `main`. Mark the unstaged default as informational. Flag any unconfirmed delivery terms for agreement.
+2. Use the caller handoff in `plan` to settle the goal, scope and success criteria. Reuse settled requirements and carry any supplied execution steps to Implementation. Pass the delivery terms: unstaged locally, a requested commit on the current branch, or a requested commit and push to the agreed remote's `main`. If asked only to push work that still needs a commit, explain the prerequisite and leave it unstaged unless the user explicitly requests a commit. Mark the unstaged default as informational. Flag any unconfirmed delivery terms for agreement.
 3. Continue only on **Confirmed**, even for a small request. On **Draft**, show the draft and stop. On **Cancelled**, stop.
 4. If the approved work is too large for one reviewed change, follow `refine`, show the breakdown and wait for the user to select one ready task. Selecting a task approves that narrower scope. Carry only that task and its applicable constraints forward.
 
@@ -78,32 +78,33 @@ For repeat verification, use `implement` with `verify-only`, the agreed plan, pr
 
 ### 4. Review: check the local change
 
-1. **Collect the changes.** Compare the working tree with its starting state. Never stage files for review. Stop if task edits cannot be separated safely.
+1. **Collect the changes.** List every task path from the starting state and current working tree, including additions, deletions and both sides of renames. Never stage files for review. Stop if task edits cannot be separated safely.
    - Initially clean tracked paths, including deletions: `git diff --binary HEAD -- <paths>`.
-   - New files: `git diff --binary --no-index -- /dev/null <path>` (exit 1 means different).
+   - New files: `git diff --binary --no-index -- /dev/null <path>`.
    - Files with pre-existing edits: compare against the captured contents, using repo-relative paths.
-2. **Save the diff.** Save the complete task diff outside the repo. Stop if it's empty. Keep HEAD and the diff for comparison after review.
-3. **Run the first review.** Start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria>`.
+2. **Save the diff.** Require successful collection for every path. Accept exit 1 only for `--no-index` with a diff for that path and no error diagnostics. Missing files can also return 1. Save the task diff outside the repo and reconcile its paths with the list. On error, an empty diff or any missing change, stop and report the gap. Keep HEAD and the diff for comparison after review.
+3. **Run the first review.** Start a fresh subagent to run `review-changes` read-only with `diff=<file> dir=<repo> intent=<goal and acceptance criteria> evidence=<verification results for this version>`.
    - **Context:** pass the names, locations and invocation limits of relevant user and project skills. Include the paths of `review-changes` and the skills it needs, to read in one step.
    - **Model and reasoning:** keep the session's model. Go one reasoning level higher if the change is:
      - **risky:** security, stored data, concurrency, public interfaces or code with many callers
      - **large:** over about 400 changed lines, excluding generated files and lockfiles
    - **Fallbacks:** if you can't raise the level, keep the session's. If you can't start a subagent, follow `review-changes` yourself. Report either one.
-4. **Handle findings.** Check them against the code and record reasons for dismissals. For each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, follow [Going back](#going-back).
-5. **Re-review** after fixes, or when a later stage repeats the review. Repeat affected verification, then **Collect the changes** and **Save the diff**.
-   - **Same reviewer by default:** send the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect.
+4. **Check coverage on every review.** Require the reviewer to account for the whole change, including artifacts. Reuse prior coverage only for unaffected work. If the verdict is incomplete, missing or unsupported, pause delivery, report the gaps and repeat review with the missing evidence.
+5. **Handle findings.** Check them against the code and record reasons for dismissals. For each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, follow [Going back](#going-back).
+6. **Re-review** after fixes, or when a later stage repeats the review. Repeat affected verification, then **Collect the changes** and **Save the diff**.
+   - **Same reviewer by default:** send current verification evidence, the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect.
    - **Fresh reviewer** only if the previous one is unavailable, the requirements or approach changed, or this is the first review of [edits requested after the final report](#more-edits).
    - **Limit:** allow two fix rounds after the initial review. If confirmed issues remain, pause with the findings and a recommendation. Never publish an unreviewed fix.
 
 ### 5. Summary: hand over and report the change
 
-1. Confirm the branch, HEAD, original index and reviewed change still match. If the change moved, repeat affected verification and review. Require evidence for every outcome and no unresolved findings.
-2. By default, leave edits unstaged and new files untracked. For a requested commit, follow [Commit](references/delivery.md#commit), then [Push](references/delivery.md#push) if they asked for that too.
+1. Confirm the branch, HEAD, original index and reviewed change still match. If the change moved, repeat affected verification and review. Require complete review coverage, evidence for every outcome and no unresolved findings.
+2. By default, leave edits unstaged and new files untracked. For a push-only request, leave uncommitted changes alone and follow [Delivery after the final report](references/delivery.md#delivery-after-the-final-report) for existing commits only. For a requested commit, follow [Commit](references/delivery.md#commit), then [Push](references/delivery.md#push) if they asked for that too.
 3. Report the change, evidence per outcome, checks, review method, findings fixed, findings dismissed and why, limitations, ideas saved for later and actual Git state. If the work was split, list the remaining tasks and name the next ready one.
 
 #### Commit or push requested after the report
 
-Stay in Summary. The request approves that delivery, so don't return to Planning. Follow [Delivery after the final report](references/delivery.md#delivery-after-the-final-report).
+Stay in Summary. The request approves only the named actions, so don't return to Planning. Follow [Delivery after the final report](references/delivery.md#delivery-after-the-final-report).
 
 #### More edits
 

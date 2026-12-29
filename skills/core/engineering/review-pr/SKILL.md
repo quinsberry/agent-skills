@@ -50,19 +50,21 @@ Follow `fetch-pr-comments` with `pr=<pr> skip-author`: the PR author's own comme
 
 Then follow `mark-duplicate-pr-comments` with `drafts=<drafts file> comments=<that file>`.
 
-In drafts-only mode, stop here.
+In drafts-only mode, include the verdict and any coverage gaps with the drafts path, then stop. Never treat missing coverage information as a complete review.
 
 ### 5. Gate
 
 Follow `approve-pr-comments` with `drafts=<drafts file>` and, from `findings.json`:
 
 - `header`: `reviewed by <reviewer>`, then `What this change does: <what_this_change_does>`;
-- `footer`: `Not checked: <not_checked>`, only when it's set;
-- `empty`: `Looks good.` and the review's line on what it checked.
+- `footer`: show the verdict and `checked`. For incomplete reviews include `Not checked: <not_checked>`.
+- `empty`: use `Looks good.` only for a complete `Ship` verdict. Otherwise say `No comment drafts.`
 
 If the user approves nothing, stop and post nothing.
 
 ### 6. Post
+
+In either posting mode, never submit an approval for incomplete coverage. Before approving, require a complete verdict, a nonempty `checked` summary and an explicit null `not_checked` in the drafts. Otherwise stop and explain what is missing. Keep the verdict and gaps visible in the report.
 
 Follow `post-pr-comments` with `drafts=<drafts file>`. It submits the review as a comment; pass `event=approve` or `event=request-changes` only if the user says so.
 
