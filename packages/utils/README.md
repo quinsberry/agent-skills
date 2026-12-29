@@ -39,4 +39,8 @@ The check runs locally without writing files. It flags stages that differ from t
 
 ## Checks
 
-After changing a script or a skill, run `bun run check` in `packages/utils`. It checks types, lint and formatting, runs the tests, validates skill metadata and links under `skills/`, then checks that the skill graph and workflow diagrams are up to date.
+After changing a script or a skill, run `bun run check` in `packages/utils`. It checks types, lint and formatting, runs the tests, validates skill metadata, dependencies and links under `skills/`, then checks that the skill graph and workflow diagrams are up to date.
+
+The validator rejects unknown dependencies and directions forbidden by the [layer table](../../AGENTS.md#layers-and-invocation). It reads direct dependencies from `## Needs` using the same parser as both diagram generators.
+
+An inline code span naming another repo skill (for example `plan`, `/plan` or `$plan`) in a skill or its Markdown references triggers a warning if the dependency is undeclared. Check whether the skill actually reads that dependency. A recommendation for the user can stay undeclared. Review prose and decision ownership manually.

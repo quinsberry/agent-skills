@@ -1,5 +1,6 @@
 #!/usr/bin/env -S bun --no-install
 
+import { skillNeeds } from './skill-needs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { YAML } from 'bun';
@@ -76,10 +77,7 @@ function validate() {
     if (announced !== drawn) throw Error(`Stages of ${skill} differ from its SKILL.md: ${drawn}`);
 
     // Every skill the workflow reads directly appears in a stage or is omitted on purpose, and nothing else does.
-    const section = source.split(/^## Needs[ \t]*$/m)[1]?.split(/^##? /m)[0] ?? '';
-    const needs = Array.from(
-      new Set(Array.from(section.matchAll(/`([a-z0-9-]+)`/g), (match) => match[1]!)),
-    );
+    const needs = skillNeeds(source);
     const drawnSkills = ids.flatMap((id) => skillsIn(stageById.get(id)!));
     const both = omitted.filter((name) => drawnSkills.includes(name));
     if (both.length) throw Error(`Skills of ${skill} both omitted and in a stage: ${both.join(', ')}`);

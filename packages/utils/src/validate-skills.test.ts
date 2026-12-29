@@ -9,8 +9,8 @@ afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 const base = 'name: example\ndescription: Check examples';
 const ui =
   'interface:\n  display_name: Example\n  short_description: Check examples\n  default_prompt: Check this';
-function fixture(header = base, config = ui, body = '# Example', layer = 'workflows') {
-  const dir = path.join(root, layer, 'example');
+function fixture(header = base, config = ui, body = '# Example', layer = 'workflows', name = 'example') {
+  const dir = path.join(root, layer, name);
   fs.mkdirSync(path.join(dir, 'agents'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'SKILL.md'), '---\n' + header + '\n---\n' + body);
   if (config) fs.writeFileSync(path.join(dir, 'agents/openai.yaml'), config);
@@ -91,4 +91,59 @@ test('warns at 500 lines without failing', () => {
   const result = validate(root);
   expect(result.warnings).toHaveLength(1);
   expect(result.errors).toEqual([]);
+});
+
+function skill(layer: string, name: string, body = '') {
+  let header = base.replace('example', name);
+  let config = ui;
+  if (layer !== 'workflows') {
+    header += '\ndisable-model-invocation: true';
+    config += '\npolicy: {allow_implicit_invocation: false}';
+  }
+  if (layer === 'internal') {
+    header += '\nuser-invocable: false';
+    config = config.replace(
+      'Check examples\n  default_prompt: Check this',
+      '"Read by other skills. Don\'t start it by hand"',
+    );
+  }
+  return fixture(header, config, body, layer, name);
+}
+
+test('allows only direct dependencies permitted by the layer table', () => {
+  const layers = ['internal', 'core/shared', 'workflows'];
+  for (const [i, layer] of layers.entries()) {
+    skill(layer, 'source-' + i, '## Needs\r\n`leaf` `job` `flow`\r\n## End\r\n`unrelated`');
+    skill(layer, ['leaf', 'job', 'flow'][i]!);
+  }
+  expect(validate(root).errors.sort()).toEqual([
+    'core/shared/source-1/SKILL.md: core cannot depend on flow (workflows)',
+    'core/shared/source-1/SKILL.md: core cannot depend on job (core)',
+    'internal/source-0/SKILL.md: internal cannot depend on flow (workflows)',
+    'internal/source-0/SKILL.md: internal cannot depend on job (core)',
+    'internal/source-0/SKILL.md: internal cannot depend on leaf (internal)',
+    'workflows/source-2/SKILL.md: workflows cannot depend on flow (workflows)',
+  ]);
+});
+
+test('rejects unknown dependencies once and ignores paths and placeholders', () => {
+  fixture(base, ui, '## Needs\n`missing` `missing` `../foo` `<name>`');
+  expect(validate(root).errors).toEqual(['workflows/example/SKILL.md: Unknown dependency missing']);
+});
+
+test('warns once per undeclared skill per document, ignoring self and fenced examples', () => {
+  const dir = fixture(base, ui, '## Needs\n`helper`\n## Use\n`example` `job`\n\n~~~\n`other`\n~~~');
+  skill('internal', 'helper');
+  skill('core/shared', 'job');
+  skill('core/shared', 'other');
+  fs.mkdirSync(path.join(dir, 'references'));
+  fs.writeFileSync(path.join(dir, 'references/help.md'), '`helper` `/job` `$job`');
+  expect(validate(root)).toEqual({
+    count: 4,
+    errors: [],
+    warnings: [
+      'workflows/example/SKILL.md: Undeclared skill reference job',
+      'workflows/example/references/help.md: Undeclared skill reference job',
+    ],
+  });
 });

@@ -12,7 +12,19 @@ For upstream reviews, compare the [last reviewed revision](https://github.com/ag
 | `core` | One job a user might reasonably start independently | `internal` | By name only |
 | `workflows` | Combine core skills into a larger job | `core`, `internal` | By name or plain text unless restricted |
 
-Examples of internal skills include writing guidelines, asking questions, fetching a PR and making a commit. Choose `internal` even for commands if only another skill consumes the result (JSON, a fetched checkout) or a workflow always serves users better. Internal files must never name another repo skill, including callers. Core files must never name a workflow or assume one is running them. Refer to "the caller" instead.
+### Responsibility boundaries
+
+Give each decision one owner. Choose the layer by asking who needs the result and who decides what happens next.
+
+- **Internal** provides a reusable rule or operation, such as asking questions, fetching a PR or committing a supplied tree. Choose this layer even for commands when only another skill consumes the result or a workflow always serves users better. Work from supplied inputs and constraints. Return the result or blocker. Never name another repo skill, including a caller, or assume a surrounding sequence.
+- **Core** owns one standalone job. Define its inputs, scope, permitted side effects, required confirmations and result. Describe prerequisites as facts or decisions the job needs. If one fails, explain what changed and what it affects. Keep suggestions separate from settled decisions. Never name a workflow, assume earlier or later stages, or tell the caller what to do next.
+- **Workflows** own stage names and order, transitions, approval gates between jobs, recovery, delivery and the final report. Route suggestions and blockers to the right job. Use declared inputs and results. If a job needs to pause or resume, make that part of its public contract. Never rely on private headings or step numbers, repeat a skill's process or bypass its safeguards.
+
+For example, a planning skill can leave a library suggestion open when it has no bearing on the outcome. Only a workflow knows whether to revisit it during implementation. If the library choice is itself the requested decision, planning can settle it.
+
+Check a change against two cases. Would the core skill still work with only its declared dependencies installed? Could a caller reorder or omit other jobs without changing this skill? If either answer is no, move the assumption to its owner or make the missing input explicit.
+
+### Invocation
 
 Keep invocation limits consistent in `SKILL.md` and `agents/openai.yaml`.
 
@@ -30,7 +42,7 @@ Use `skills/<layer>/<name>/`. Match frontmatter `name` to the kebab-case folder.
 
 Read repo dependencies directly, never through a skill tool. Workflows can read core skills this way regardless of direct invocation restrictions. Try `../<skill>/SKILL.md` for side-by-side installs. Otherwise ascend to the repo's `skills/` folder and use the layer path, e.g. `internal/<skill>/SKILL.md`. Never hardcode the ascent depth. This works without registration.
 
-List every skill used under `## Needs`. Reserve backticks there for skill names, paths and placeholders. The installer treats every backtick-quoted token matching `[a-z0-9-]+` as a dependency, even `main`.
+List each direct repo dependency under `## Needs`. Reserve backticks there for skill names, paths and placeholders. The installer treats every backtick-quoted token matching `[a-z0-9-]+` as a dependency, even `main`. A suggestion that the user invoke a skill separately creates no dependency. Check warnings about undeclared references against the layer rules before changing the list. Never add a forbidden dependency to silence a warning.
 
 Core skills and workflows may consult optional external user and project skills under their invocation rules. Internal skills may describe selection but never load them.
 

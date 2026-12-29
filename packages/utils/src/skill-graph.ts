@@ -2,6 +2,7 @@
 
 // Draw direct skill dependencies from the Needs sections of SKILL.md files.
 
+import { skillNeeds } from './skill-needs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,9 +32,8 @@ function discover() {
     const name = path.basename(path.dirname(file));
     if (skills.has(name)) throw Error(`Duplicate skill name: ${name}`);
     const source = fs.readFileSync(path.join(root, file), 'utf8');
-    const section = source.split(/^## Needs[ \t]*$/m)[1]?.split(/^##? /m)[0] ?? '';
-    const needs = new Set(Array.from(section.matchAll(/`([a-z0-9-]+)`/g), (match) => match[1]!));
-    skills.set(name, { layer: file.split(path.sep)[0]!, needs: Array.from(needs).sort() });
+    const needs = skillNeeds(source);
+    skills.set(name, { layer: file.split(path.sep)[0]!, needs: needs.sort() });
   }
 
   for (const [name, { needs }] of Array.from(skills)) {

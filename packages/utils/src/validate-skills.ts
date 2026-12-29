@@ -1,3 +1,4 @@
+import { skillNeeds } from './skill-needs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -91,6 +92,8 @@ export function validate(root: string) {
     errors.push(path.relative(root, file) + ': ' + message);
   const headings = new Map<string, Set<string>>();
   const links: { file: string; href: string }[] = [];
+  const skills = new Map<string, { file: string; layer: string; needs: string[] }>();
+  const mentions = new Map<string, Set<string>>();
   let count = 0;
   for (const relative of fs.readdirSync(root, { recursive: true, encoding: 'utf8' }).sort()) {
     if (!/\.md$/i.test(relative)) continue;
@@ -98,6 +101,9 @@ export function validate(root: string) {
     let source = fs.readFileSync(file, 'utf8');
     if (path.basename(file) === 'SKILL.md') {
       count++;
+      const name = path.basename(path.dirname(file));
+      if (skills.has(name)) report(file, 'Duplicate skill name ' + name);
+      skills.set(name, { file, layer: relative.split(path.sep)[0]!, needs: skillNeeds(source) });
       if (source.replace(/\n$/, '').split('\n').length >= 500)
         warnings.push(relative + ': 500 lines or more, consider moving details into references');
       const header = /^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*\r?$/m.exec(source);
@@ -114,6 +120,12 @@ export function validate(root: string) {
     const ids = new Set<string>();
     headings.set(file, ids);
     Bun.markdown.render(source, {
+      codespan(text) {
+        const name = text.replace(/^[/$]/, '');
+        if (!mentions.has(file)) mentions.set(file, new Set());
+        mentions.get(file)!.add(name);
+        return text;
+      },
       heading(text) {
         const slug = text
           .trim()
@@ -134,6 +146,33 @@ export function validate(root: string) {
         return text;
       },
     });
+  }
+  const allowed: Record<string, string[]> = {
+    internal: [],
+    core: ['internal'],
+    workflows: ['internal', 'core'],
+  };
+  for (const { file, layer, needs } of skills.values()) {
+    for (const name of needs) {
+      const target = skills.get(name);
+      if (!target) report(file, 'Unknown dependency ' + name);
+      else if (!allowed[layer]?.includes(target.layer))
+        report(file, `${layer} cannot depend on ${name} (${target.layer})`);
+    }
+  }
+  for (const [file, names] of mentions) {
+    let dir = path.dirname(file);
+    while (dir !== root && dir !== path.dirname(dir)) {
+      const owner = skills.get(path.basename(dir));
+      if (owner && path.dirname(owner.file) === dir) {
+        for (const name of names) {
+          if (skills.has(name) && skills.get(name) !== owner && !owner.needs.includes(name))
+            warnings.push(path.relative(root, file) + ': Undeclared skill reference ' + name);
+        }
+        break;
+      }
+      dir = path.dirname(dir);
+    }
   }
   for (const { file, href } of links) {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) continue;
