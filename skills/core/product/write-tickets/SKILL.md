@@ -23,17 +23,17 @@ All optional.
 - `ticket-format`: the templates and writing rules.
 - `ticket-tracker`: where drafts go and how files are named and linked.
 - `grill`: how to ask questions.
-- `stage-boundaries`: how to stay on this stage's purpose.
+- `scope-boundaries`: how to keep the discussion within scope.
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Boundaries
 
-Follow `stage-boundaries` throughout.
+Follow `scope-boundaries` throughout.
 
-- **This stage settles** how the goal splits into tickets, their order and what each ticket says.
-- **Later stages settle** technical design, estimates and how developers divide the work.
-- **Settled earlier**: the problem, users, goal, scope and success measures. If one is missing or contradictory in a way that needs more than a question or two, hand over. On its own, suggest `/plan` (Claude Code) or `$plan` (Codex).
+Decide how to split the agreed goal into tickets, their order and what each says. Leave technical design, estimates and developer assignments open.
+
+Use the agreed problem, users, goal, scope and success measures. If a gap or contradiction needs more than a question or two to resolve, stop and report what blocks drafting.
 
 ## Process
 
@@ -75,4 +75,4 @@ Preserve an existing parent on every split or merge, including when only one new
 
 Return each file you changed, what changed and why.
 
-If a change adds or removes something from the agreed scope, stop and hand over before editing.
+If a change adds or removes something from the agreed scope, stop before editing and report the proposed scope change and which drafts it affects.

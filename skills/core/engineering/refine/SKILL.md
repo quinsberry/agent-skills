@@ -11,17 +11,15 @@ Use the conversation, issue or supplied plan. Return a breakdown in chat. Don't 
 ## Needs
 
 - `grill` for questions that affect the breakdown.
-- `stage-boundaries` for staying on this stage's purpose.
+- `scope-boundaries` for keeping the discussion within scope.
 
 Reuse these guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If one is missing, stop and name the skill to install.
 
 ## Boundaries
 
-Follow `stage-boundaries` throughout.
+Follow `scope-boundaries` throughout.
 
-- **This stage settles** how the work splits into tasks, their order and how to check each one.
-- **Later stages settle** how each task is built (implementation).
-- **Settled earlier**: the goal, requirements, scope and success criteria (planning). If one is missing or contradictory in a way that needs more than a question or two, hand over instead of planning here.
+Use the agreed goal, requirements, scope and success criteria to decide how to split, order and check the tasks. Leave how to build each task open. If a missing or contradictory prerequisite needs more than a question or two to resolve, stop and report what blocks the breakdown.
 
 ## Process
 

@@ -20,17 +20,16 @@ All optional. A person usually passes none; a calling skill can pass these.
 - `think-first`: how to work (think first, keep it simple, change only what's needed, verify).
 - `grill`: how to ask questions.
 - `select-relevant-skills`: how to select and reuse relevant user and project skills.
-- `stage-boundaries`: how to stay on this stage's purpose.
+- `scope-boundaries`: how to keep the discussion within scope.
 - `chat-style`: how to write replies that are quick to read.
 
 Reuse these internal guidelines if already in context. Otherwise read each directly at `../<skill>/SKILL.md` when installed side by side, or go up to this repo's `skills/` folder and read `internal/<skill>/SKILL.md` there. Don't invoke them through a skill tool. If a required file is missing, stop and name the skill to install.
 
 ## Boundaries
 
-Follow `stage-boundaries` throughout, and `chat-style` for every reply.
+Follow `scope-boundaries` throughout, and `chat-style` for every reply.
 
-- **This stage settles** the technical approach, execution steps and checks.
-- **Settled earlier**: the goal, requirements, scope and success criteria (planning) and task boundaries (refinement).
+Choose the technical approach, execution steps and checks for the requested work. Respect the agreed goal, requirements, scope, success criteria and any task boundaries. Don't change them to fit an approach.
 
 ## Process
 
@@ -40,9 +39,9 @@ Load the guidelines in [Needs](#needs). Follow `think-first` in every step below
 
 ### 2. Resolve execution blockers
 
-Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Consider ideas saved from earlier stages as suggestions. Say which ones the execution plan uses. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. For routine details, open the closest existing example in the project and follow its language, layout and tooling. Check what the installed tool versions already provide instead of relying on memory.
+Read the request, conversation and any supplied plan. Preserve agreed decisions, constraints and scope. Treat saved ideas as suggestions. Say which ones the execution plan uses. Follow `select-relevant-skills` from execution planning through verification. Check relevant facts yourself in the code, docs or other available sources. For routine details, open the closest existing example in the project and follow its language, layout and tooling. Check what the installed tool versions already provide instead of relying on memory.
 
-Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, hand over as `stage-boundaries` describes. On its own, suggest `/plan` (Claude Code) or `$plan` (Codex) and wait for direction.
+Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, stop and explain what must be settled before you can propose execution steps.
 
 ### 3. Check the starting point
 
@@ -80,7 +79,7 @@ Follow the approved plan and `think-first`. Stop, say why and get approval if th
 
 Small details inside a step don't need approval.
 
-If an agreed requirement, the scope, a success criterion or a task boundary no longer holds, a new execution step can't fix that. Stop editing and hand over as `stage-boundaries` describes. Say which finished work stays valid. When the revised decisions come back, return to **Plan and wait for approval**. Keep that work, revise only the affected steps and get approval before resuming.
+If an agreed requirement, the scope, a success criterion or a task boundary no longer holds, a new execution step can't fix that. Stop editing and report the blocker as `scope-boundaries` describes. When the revised decisions come back, return to **Plan and wait for approval**. Keep finished work that remains valid, revise only the affected steps and get approval before resuming.
 
 ### 6. Verify
 

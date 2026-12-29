@@ -82,8 +82,8 @@ Guidelines and building blocks that only other skills read. You never start them
 | [`post-pr-comments`](internal/post-pr-comments/SKILL.md) | Post the approved drafts from a drafts file to a PR: inline comments as one review, thread replies, conversation comments. Never resolves threads |
 | [`pr-comment-style`](internal/pr-comment-style/SKILL.md) | How PR comments and replies read: one terse line per finding with a severity prefix, and replies that say what was done |
 | [`review-diff`](internal/review-diff/SKILL.md) | Review a ready-made diff against the connected code (parallel sub-agents on big changes) and return verified findings, optionally as JSON. Uses the guidance its caller selected |
+| [`scope-boundaries`](internal/scope-boundaries/SKILL.md) | Keep the discussion within scope, preserve suggestions and flag decisions that no longer hold |
 | [`select-relevant-skills`](internal/select-relevant-skills/SKILL.md) | How to select, reuse and pass along relevant user and project guidance |
-| [`stage-boundaries`](internal/stage-boundaries/SKILL.md) | Keep a conversation on its current stage: save ideas that belong later, reopen earlier decisions only for a reason and hand over when it's time to move |
 | [`think-first`](internal/think-first/SKILL.md) | Guidelines against common LLM mistakes: think before acting, keep it simple, make surgical changes, verify |
 | [`ticket-format`](internal/ticket-format/SKILL.md) | The templates for epics, stories, tasks, bugs and spikes, with rules for titles and wording |
 | [`ticket-tracker`](internal/ticket-tracker/SKILL.md) | Agree where ticket files go, then connect to a tracker, find tickets and read them. Supports Markdown files and Jira, with each tracker's steps in `references/` |
