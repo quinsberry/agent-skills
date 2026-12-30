@@ -7,14 +7,13 @@ Install and manage packs from [quinsberry/agent-skills](https://github.com/quins
 ```bash
 npx @quinsberry/agent-skills              # Install or manage packs
 npx @quinsberry/agent-skills add          # Pick one or more packs
-npx @quinsberry/agent-skills add solo     # Local development and commits
-npx @quinsberry/agent-skills add team     # Branches, pull requests and reviews
-npx @quinsberry/agent-skills add product  # Product Owner: epics, stories, tasks, bugs and spikes
-npx @quinsberry/agent-skills add all      # All packs currently offered
+npx @quinsberry/agent-skills add development  # Branches, pull requests and reviews
+npx @quinsberry/agent-skills add product      # Product Owner: epics, stories, tasks, bugs and spikes
+npx @quinsberry/agent-skills add all          # All packs currently offered
 npx @quinsberry/agent-skills list
 npx @quinsberry/agent-skills update
 npx @quinsberry/agent-skills remove       # Pick packs or individual skills
-npx @quinsberry/agent-skills remove solo
+npx @quinsberry/agent-skills remove development
 npx @quinsberry/agent-skills remove all   # Every tracked installation from this repo
 ```
 
@@ -33,6 +32,16 @@ Updates refresh installed skills and ask before adding missing skills. Choosing 
 Review the names before confirming removal. Removing a pack preserves skills shared with remaining packs but can include skills you installed separately. Removing individual skills can break workflows.
 
 **`remove all` removes every tracked skill from this repository in the selected scope**, including standalone skills outside the packs. Untracked files and other sources are excluded.
+
+### Upgrade the solo and team packs
+
+The `development` pack and its `dev` workflow replace the `solo` and `team` packs. In each scope where you installed them:
+
+1. Run `npx @quinsberry/agent-skills remove`, choose **Individual skills** and select `solo-dev` and `team-dev`.
+2. Run `npx @quinsberry/agent-skills update` to refresh the skills they shared.
+3. Run `npx @quinsberry/agent-skills add development`.
+
+Update saved prompts to use `dev`. There are no aliases. Unlike `solo-dev`, `dev` always works on a new branch and opens a PR.
 
 ### Upgrade the product pack
 
@@ -60,10 +69,10 @@ Edit [packs.yaml](https://github.com/quinsberry/agent-skills/blob/main/packs.yam
 
 ```yaml
 packs:
-  - id: solo
-    name: Solo development
-    description: Develop locally and commit changes.
-    skills: [solo-dev, commit-changes]
+  - id: development
+    name: Development
+    description: Develop on a branch, open pull requests and handle reviews.
+    skills: [dev, commit-changes, review-pr, address-pr-comments]
 ```
 
 Put the primary workflow first. The installer detects a pack by looking for that workflow in the official CLI’s inventory. It reads that inventory each time and keeps no separate installation history. List additional skills directly when they should accompany the workflow. The installer follows backtick-quoted skill names in each `## Needs` section recursively and deduplicates shared dependencies.

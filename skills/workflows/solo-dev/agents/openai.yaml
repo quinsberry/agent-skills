@@ -1,6 +1,0 @@
-interface:
-  display_name: "Solo Dev"
-  short_description: "Only on explicit requests naming solo-dev. Local by default"
-  default_prompt: "Use $solo-dev. Explore the idea if needed. If we decide to proceed, plan, implement, verify and review the change on the current branch."
-policy:
-  allow_implicit_invocation: true

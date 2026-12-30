@@ -28,7 +28,7 @@ The [skills README](../../skills/README.md#dependencies) shows the graph and exp
 
 Each workflow in [`workflows.yaml`](src/workflows.yaml) gets its own diagram, `assets/workflows/<workflow>.svg`. Edit that file to change stages, notes, skills, approvals or outcomes. A stage's `approval` text appears above a marker on the line to the next stage. Diagrams show the default run. If a workflow uses a skill only on request, list it under `omitted`.
 
-To add a workflow, add an entry there with its stages in order. All diagrams share the same styling, and each skill's color comes from its layer folder. The workflow's `SKILL.md` must list its stages in the same `**Stage names and numbers** are fixed:` line that `solo-dev` uses.
+To add a workflow, add an entry there with its stages in order. All diagrams share the same styling, and each skill's color comes from its layer folder. The workflow's `SKILL.md` must list its stages in the same `**Stage names and numbers** are fixed:` line that `dev` uses.
 
 ```bash
 packages/utils/src/generate-workflow-diagrams.ts

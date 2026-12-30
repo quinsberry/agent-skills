@@ -18,8 +18,7 @@ Pick one or more packs from the menu, or name one with `npx @quinsberry/agent-sk
 
 | Pack | For |
 |---|---|
-| `solo` | Local development and commits |
-| `team` | Branches, pull requests and reviews |
+| `development` | Branches, pull requests and reviews |
 | `product` | Product Owner: epics, stories, tasks, bugs and spikes |
 
 Install for the current project (`-p`) or globally (`-g`). Use the same command to [update or remove packs](packages/installer/README.md#usage). You can also [install without packs](skills/README.md#install-without-packs), using the official skills CLI or symlinks.
@@ -28,21 +27,12 @@ Install for the current project (`-p`) or globally (`-g`). Use the same command 
 
 ### Development
 
-- **[`solo-dev`](skills/workflows/solo-dev/SKILL.md)**: make a change on your current branch. Leaves the reviewed edits unstaged for you to check.
+- **[`dev`](skills/workflows/dev/SKILL.md)**: build a feature, fix a bug or make any other change on a new branch. Opens a PR that's ready for review.
 
   <details>
-  <summary>See how solo-dev runs</summary>
+  <summary>See how dev runs</summary>
 
-  ![solo-dev in five stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Summary: edits left unstaged for you to check.](assets/workflows/solo-dev.svg)
-
-  </details>
-
-- **[`team-dev`](skills/workflows/team-dev/SKILL.md)**: make a change on a feature branch. Opens a PR that's ready for review.
-
-  <details>
-  <summary>See how team-dev runs</summary>
-
-  ![team-dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Commit: the internal skills generate-commit-text and git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/team-dev.svg)
+  ![dev in seven stages. 1, Exploration: explore, only if needed. 2, Planning: plan, then refine only if needed. You approve the scope plan. 3, Implementation: implement. You approve the implementation plan before any edits. 4, Review: review-changes. 5, Commit: the internal skills generate-commit-text and git-commit. 6, Pull request: create-pr. 7, Summary: PR open and ready for review.](assets/workflows/dev.svg)
 
   </details>
 
@@ -76,13 +66,13 @@ Start a workflow in plain text or by name:
 
 | Where | Example |
 |---|---|
-| Plain text | Use solo-dev to add dark mode |
-| Claude Code | `/solo-dev add dark mode` |
-| Codex | `$solo-dev add dark mode` |
+| Plain text | Use dev to add dark mode |
+| Claude Code | `/dev add dark mode` |
+| Codex | `$dev add dark mode` |
 
 It runs the skills it needs for you. To run one of those yourself, such as `plan` or `implement`, call it by name: plain text won't start it.
 
-`solo-dev` and `team-dev` ask for your approval twice before any edits: first for what to build, then for how to build it. The product workflows ask before they publish or change a ticket. See [how each workflow behaves](skills/README.md#workflows).
+`dev` asks for your approval twice before any edits: first for what to build, then for how to build it. The product workflows ask before they publish or change a ticket. See [how each workflow behaves](skills/README.md#workflows).
 
 ## Learn more
 

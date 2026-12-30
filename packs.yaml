@@ -1,12 +1,8 @@
 packs:
-  - id: solo
-    name: Solo development
-    description: Develop locally and commit changes.
-    skills: [solo-dev, commit-changes]
-  - id: team
-    name: Team development
+  - id: development
+    name: Development
     description: Develop on a branch, open pull requests and handle reviews.
-    skills: [team-dev, commit-changes, review-pr, address-pr-comments]
+    skills: [dev, commit-changes, review-pr, address-pr-comments]
   - id: product
     name: Product Owner
     description: Turn ideas and stakeholder requests into epics, stories, tasks, bugs and spikes, and keep them up to date.

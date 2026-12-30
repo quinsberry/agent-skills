@@ -78,4 +78,4 @@ Run every applicable check. Run `bun install` in each affected package first if 
 
 ## Commits
 
-Commit straight to `main` using Conventional Commits matching `git log` (`feat(<skill>): ...`, `docs: ...`).
+Create a new branch for each task and open a PR from it. Use Conventional Commits matching `git log` (`feat(<skill>): ...`, `docs: ...`).

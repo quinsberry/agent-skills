@@ -14,21 +14,21 @@ Combine core skills into a bigger job.
 
 | Skill | What it does |
 |---|---|
-| [`solo-dev`](workflows/solo-dev/SKILL.md) | Plan, implement, verify and review one change on the current branch. Leave edits unstaged unless you explicitly request a commit, or a commit and push to `main` |
+| [`dev`](workflows/dev/SKILL.md) | Plan, implement, verify and review one feature, bug fix or other change on a new branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
 | [`start-initiative`](workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
-| [`team-dev`](workflows/team-dev/SKILL.md) | Plan, implement, verify and review one change on a fresh feature branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
 | [`update-tickets`](workflows/update-tickets/SKILL.md) | Change published tickets, or add a ticket to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Checks what the team has already started and preserves completed work |
 
 ### How to start them
 
-Ask for these workflows by name: `solo-dev`, `start-initiative`, `team-dev` and `update-tickets`. For example, “Use solo-dev to add dark mode” or “Use team-dev to fix issue #342”. The two development workflows accept an idea, issue or plan.
+Ask for these workflows by name: `dev`, `start-initiative` and `update-tickets`. For example, “Use dev to add dark mode” or “Use dev to fix issue #342”. `dev` accepts an idea, issue or plan. The bare word “dev” doesn't start it.
 
-### Development workflows
+### Development workflow
 
-- **“Use solo-dev. Do we need caching here?”** starts with `explore`. Both development workflows use it when the problem is unclear, you question the need for a change or you want to challenge an idea. They can stop before branch or publication checks if no change is needed, you only wanted an assessment or essential evidence is missing.
-- **“Use team-dev to add CSV export”** skips exploration.
+- **“Use dev. Do we need caching here?”** starts with `explore`. `dev` uses it when the problem is unclear, you question the need for a change or you want to challenge an idea. It can stop before branch or publication checks if no change is needed, you only wanted an assessment or essential evidence is missing.
+- **“Use dev to add CSV export”** skips exploration.
+- **“Use dev to fix the crash on empty carts”** reproduces the bug and finds its cause before proposing a fix. If it can't reproduce the bug, it asks before continuing.
 
-Once you choose a direction, both reuse settled answers, use `plan` to agree on the requirements and `refine` when you need to choose one task from a larger change. You approve twice before any edits: first the scope plan for what to build, then the implementation plan for how to build it.
+Once you choose a direction, `dev` reuses settled answers, uses `plan` to agree on the requirements and `refine` when you need to choose one task from a larger change. You approve twice before any edits: first the scope plan for what to build, then the implementation plan for how to build it.
 
 ### Product workflows
 
