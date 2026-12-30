@@ -27,11 +27,55 @@ Adding a pack skips skills already present in that scope. To install existing sk
 
 Updates refresh installed skills and ask before adding missing skills. Choosing All never subscribes you to future packs.
 
+Skills deleted from this repository stay installed and are listed at the end. Add `--prune` to [remove them](#prune-deleted-skills).
+
 ### Remove
 
 Review the names before confirming removal. Removing a pack preserves skills shared with remaining packs but can include skills you installed separately. Removing individual skills can break workflows.
 
 **`remove all` removes every tracked skill from this repository in the selected scope**, including standalone skills outside the packs. Untracked files and other sources are excluded.
+
+### Run without prompts
+
+Use `--yes` in shell scripts, CI/CD pipelines and other automation. No terminal is needed. The first `--yes` lets `npx` download the installer without asking.
+
+```bash
+npx --yes @quinsberry/agent-skills add development -g --yes --agent codex claude-code
+npx --yes @quinsberry/agent-skills update -g --yes --agent codex claude-code --prune
+npx --yes @quinsberry/agent-skills remove development -g --yes
+```
+
+| Flag | Works with | Effect |
+| --- | --- | --- |
+| `-y`, `--yes` | `add`, `update`, `remove` | Confirms every change, including missing dependencies. Requires `-g` or `-p`, plus pack names or `all` for `add` and `remove`. |
+| `-a`, `--agent <names...>` | `add`, `update` | Chooses the agents for newly installed skills and dependencies. Existing skills keep their agents. |
+| `--prune` | `update` | Removes unmodified skills deleted from this repository. |
+| `--bypass-audit` | `add`, `update` | Installs without checking security audits. |
+
+`--agent` takes every name up to the next flag, so put pack names before it. It accepts the [official CLI’s agent names](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents), or `'*'` for all. Pass it in CI. Without it, the official CLI targets the agents it detects, or every supported agent if it finds none. The official CLI also picks the installation method, which is a symlink by default.
+
+Failures exit with a non-zero code. Run the same command again to finish an interrupted run. If a skill fails for only some agents, the error shows only its first failure. The next run treats that skill as installed, so check every agent you asked for and add the skill where it’s missing with the [official CLI](https://github.com/quinsberry/agent-skills/blob/main/skills/README.md#install-without-packs).
+
+### Security audits
+
+The official CLI checks skills against [skills.sh](https://skills.sh) audits and asks before installing a skill with findings. Its own `--yes` accepts those findings, even critical ones.
+
+This installer’s `--yes` doesn’t. Before changing anything, it installs the skills it would add or update into a temporary folder and reads their audit results. If any skill has a finding, the run stops and nothing changes. Installed skills that aren’t changing don’t block a run.
+
+**`--bypass-audit` turns the check off for the whole run.** Skills can direct agents to run commands with your permissions, so review the findings on skills.sh before using it. Avoid leaving it in unattended jobs, where it would also hide new findings.
+
+### Prune deleted skills
+
+`update --prune` updates installed skills and adds missing dependencies first. It removes deleted skills only if both succeed. Without `--yes`, it asks before removing anything.
+
+It keeps a deleted skill and explains why if the skill has local changes, was renamed locally, came from a specific branch or tag, or can’t be verified. Kept skills don’t cause a failure. Untracked skills and other sources are never touched.
+
+### Limits
+
+- **Renamed main workflows aren’t replaced.** The installer recognizes a pack by its first skill. If that skill is renamed in this repository, `--prune` removes the old one without installing its replacement. Run `add <pack> --yes` with the same scope before `update --prune`.
+- **Missing audits don’t block installation.** The official CLI reports no findings if skills.sh is unreachable, has no audit for a skill or auditing is turned off. `DO_NOT_TRACK` and `DISABLE_TELEMETRY` turn it off, as does the official CLI’s configuration.
+- **Updates can overwrite local changes.** Only `--prune` checks for them. If an edited skill changes in this repository, `update` replaces your version.
+- **Some unmodified skills can’t be verified.** Projects need the original commit recorded in `skills-lock.json`. Global installations need the Git tree hash in the official CLI’s lock file. Extra files such as `.DS_Store` count as local changes.
 
 ### Upgrade the product pack
 

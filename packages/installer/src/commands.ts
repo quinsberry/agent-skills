@@ -1,18 +1,9 @@
 import * as p from '@clack/prompts';
+import { help, parseOptions } from './options';
 import { detected, fetchCatalog, removable, type Pack } from './packs';
 import { skills, type Action } from './skills';
 
-const help = `agent-skills [add|remove [<pack> ...|all] | update | list] [-g|--global|-p|--project]
-Run without arguments for the menu. Use remove for individual skills.
-All refers to today's packs on add and every skill from this source on remove.`;
-
 type RemovalMode = 'packs' | 'skills' | 'all';
-
-function parseAction(raw: string | undefined): Action | undefined {
-  if (raw === undefined || raw === 'list' || raw === 'add' || raw === 'remove' || raw === 'update')
-    return raw;
-  throw Error(help);
-}
 
 async function ask<T extends string | boolean | string[]>(prompt: Promise<T | symbol>): Promise<T> {
   const answer = await prompt;
@@ -32,12 +23,10 @@ export async function main(
   confirm = confirmChange,
 ) {
   if (args.includes('--help') || args.includes('-h')) return console.log(help);
-  const global = args.includes('-g') || args.includes('--global');
-  const project = args.includes('-p') || args.includes('--project');
-  const positionals = args.filter((a) => !['-g', '--global', '-p', '--project'].includes(a));
-  let action = parseAction(positionals[0]);
-  let ids = positionals.slice(1);
-  if ((global && project) || (ids.length && action !== 'add' && action !== 'remove')) throw Error(help);
+  const options = parseOptions(args);
+  const { global, project, yes, agents, bypassAudit } = options;
+  let { action, ids } = options;
+  const approve = yes ? async () => true : confirm;
 
   const isGlobal =
     global ||
@@ -60,7 +49,10 @@ export async function main(
   const scope = isGlobal ? 'global' : 'project';
 
   async function apply(operation: 'add' | 'remove', items: string[]) {
-    if (!items.length) return p.log.info('No changes needed.');
+    if (!items.length) {
+      p.log.info('No changes needed.');
+      return true;
+    }
     p.note(items.join(', '), operation + ' · ' + scope + ' · ' + items.length + ' skills');
     const aliases = [...originals].filter(
       ([alias, original]) => alias !== original && items.includes(original),
@@ -73,7 +65,9 @@ export async function main(
             aliases.map(([alias]) => alias).join(', ') +
             '?'
           : 'Add these skills?';
-    if (await confirm(question)) api.change(operation, items);
+    const approved = await approve(question);
+    if (approved) api.change(operation, items, { yes, agents, bypassAudit });
+    return approved;
   }
 
   if (action === 'remove' && ids.length === 1 && ids[0] === 'all') return apply('remove', names);
@@ -111,13 +105,42 @@ export async function main(
         );
   if (action === 'list') return console.log(names.join('\n'));
   if (action === 'update') {
-    api.change('update', names);
     const roots = [
       ...[...installed].filter((name) => db.edges.has(name)),
       ...current.flatMap((pack) => pack.skills),
     ];
+    if (yes && !bypassAudit) await api.audit(names, missingSkills(roots));
+    if (options.prune) {
+      // The CLI's own deletion prompt ignores local changes, so leave deleted skills to prune.
+      const pinned = await api.pinned();
+      if (pinned.deleted.length)
+        p.log.warn('Not updating, deleted from their branch or tag: ' + pinned.deleted.join(', '));
+      const live = names.filter(
+        (name) =>
+          !pinned.deleted.includes(name) &&
+          (pinned.live.includes(name) || db.edges.has(originals.get(name)!)),
+      );
+      if (live.length) api.change('update', live, { yes, bypassAudit, ownSource: true });
+    } else api.change('update', names, { yes, bypassAudit });
     const additions = missingSkills(roots);
-    if (additions.length) await apply('add', additions);
+    if (additions.length && !(await apply('add', additions))) return;
+    // Runs last so replacements are in place before anything is removed.
+    const present = api.list().originals;
+    const deleted = names.filter((name) => present.has(name) && !db.edges.has(present.get(name)!));
+    if (!deleted.length) return;
+    if (!options.prune)
+      return p.log.info(
+        'No longer in the repository: ' +
+          deleted.join(', ') +
+          '. Run update --prune to remove unmodified ones.',
+      );
+    const { remove, keep } = await api.prunable(deleted);
+    for (const [name, reason] of keep) p.log.warn('Keeping ' + name + ': ' + reason);
+    if (!remove.length) return;
+    p.note(remove.join(', '), 'prune · ' + scope + ' · ' + remove.length + ' skills');
+    if (!(await approve('Remove these skills deleted from the repository?'))) return;
+    const kept = api.prune(remove);
+    if (kept.length) p.log.warn('Kept by the skills CLI, see above: ' + kept.join(', '));
     return;
   }
   if (action === 'remove' && !ids.length) {
@@ -144,6 +167,14 @@ export async function main(
   }
   const adding = action === 'add';
   const available = adding ? db.packs : current;
+  if (yes && !adding) {
+    const absent = ids.filter((id) =>
+      db.packs.some((pack) => pack.id === id && !current.includes(pack)),
+    );
+    if (absent.length) p.log.info('Not installed: ' + absent.join(', '));
+    ids = ids.filter((id) => !absent.includes(id));
+    if (!ids.length) return;
+  }
   if (!ids.length) {
     const options = available.map((pack) => ({
       value: pack.id,
@@ -164,7 +195,11 @@ export async function main(
   )
     throw Error('Unknown or unavailable pack. Run without arguments for options.');
   const selected = available.filter((pack) => ids.includes('all') || ids.includes(pack.id));
-  if (adding) return apply('add', missing(selected));
+  if (adding) {
+    const additions = missing(selected);
+    if (yes && !bypassAudit) await api.audit([], additions);
+    return apply('add', additions);
+  }
   const items = removable(db, installed, selected);
   const retained = db
     .resolve(selected.flatMap((pack) => pack.skills))
