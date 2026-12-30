@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 ## Overview
 
-Do the work the user asked for: code, docs, config, research or anything else. Read and ask only until the user approves the execution plan. Verify the result. Independent review and commits are outside scope.
+Do the work the user asked for: code, docs, config, research or anything else. Until the user approves the execution plan, only read, ask and, for a bug, reproduce it without changing project files. Verify the result. Independent review and commits are outside scope.
 
 ## Inputs
 
@@ -54,6 +54,8 @@ Preserve agreed decisions, constraints and scope. Treat saved ideas as suggestio
 
 Ask only when a conflict or missing decision blocks correct execution. Use `grill` for those questions and leave settled choices alone. A draft's open question matters only if it blocks this task. If the goal or scope still needs substantial discovery, stop and explain what must be settled before you can propose execution steps.
 
+For a bug fix, reproduce the bug and trace it to its cause before proposing steps. Keep the reproduction out of the project files until the plan is approved. If you can't reproduce it, say what you tried and what evidence is missing, then ask whether to continue on the likeliest cause. If the user agrees, label that cause as unconfirmed and propose a check to use in place of the reproduction, saying what it does and doesn't prove. If the cause contradicts an agreed decision, report it as `scope-boundaries` describes.
+
 ### 3. Check the starting point
 
 If the work will change code in a git repo and `git status --porcelain` shows uncommitted changes, ask the user once: work on top of them (they'll be mixed with your changes), or wait while they commit or stash them. Skip this when the tree is clean, no code will change, or `allow-dirty` was passed.
@@ -75,6 +77,8 @@ Adds: <each new dependency, config file, stored state or hand-maintained file> i
 
 Before listing anything under `Adds`, check whether the project, its tools or its data already cover the need, or whether it can be derived or generated. Judge this for the environment where the code runs. If you could do without it at some cost, name the cost so the user can choose. For new code or packages, name the existing file whose language and layout you follow.
 
+For a bug fix, add a `Cause:` line below `Goal` with how you reproduced the bug and what causes it. Plan a regression test that fails before the fix and passes after it. If that isn't practical, say why and repeat the reproduction as the check instead. Without a reproduction, use the substitute check.
+
 Every step needs a `verify` check that proves it worked. Ask for approval and **wait**, even for a one-line task or if the user already confirmed the requirements.
 
 If the user asks for changes, show the revision as `chat-style` describes. Then wait again. Approval covers the whole revised plan.
@@ -89,10 +93,10 @@ If an agreed requirement, the scope, a success criterion or a task boundary no l
 
 ### 6. Verify
 
-Run each step's check and the project's required checks. For code, include typechecking and tests where available. On a recheck, reuse valid evidence for unaffected outcomes and rerun affected checks and any mandatory checks. For each agreed outcome record what you ran, what you expected and what you observed. Exercise the behavior directly, for example with a regression test or a UI walkthrough.
+Run each step's check and the project's required checks. For code, include typechecking and tests where available. On a recheck, reuse valid evidence for unaffected outcomes and rerun affected checks and any mandatory checks. For each agreed outcome record what you ran, what you expected and what you observed. Exercise the behavior directly, for example with a regression test or a UI walkthrough. If the user agreed to continue without reproducing a bug, the approved substitute check is the required evidence for that outcome.
 
 Compare the result with the plan. In `verify-only` mode, report gaps without fixing them. Otherwise fix gaps caused by the change within the approved work and rerun affected checks. Respect revision rules. Report unrelated failures, missing evidence or blocked checks without expanding scope. Never claim an unverified outcome passed.
 
 ### 7. Report
 
-Report **Verified** only when every required outcome and check passed. Otherwise report **Blocked** with the gaps and what would unblock them. Include changed files or results, evidence per outcome, check results, limitations and saved suggestions. Keep standalone replies brief.
+Report **Verified** only when every required outcome and check passed. Otherwise report **Blocked** with the gaps and what would unblock them. A bug fix the user agreed to make without a reproduction can be **Verified** when its approved checks pass. State prominently that the cause and fix are unconfirmed. Include changed files or results, evidence per outcome, check results, limitations and saved suggestions. Keep standalone replies brief.

@@ -1,13 +1,15 @@
 ---
-name: team-dev
-description: Explore uncertain ideas when needed. Take an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /team-dev or $team-dev, explicitly asks in plain text to use team-dev or puts the bare name on its own at the start or end of a request. Skip generic implementation requests, questions about the skill and incidental mentions.
+name: dev
+description: Explore uncertain ideas when needed. Take a feature, bug fix or other change from an idea, GitHub issue or plan through implementation, verification and review to one ready-for-review GitHub PR. Start only when the user runs /dev or $dev, or explicitly asks in plain text to use the dev skill or workflow, such as "use dev to fix issue 342". Skip generic implementation requests, the bare word "dev", mentions of a dev branch, server or environment, and questions about the skill.
 ---
 
-# Team Dev
+# Dev
 
-If the user pursues a change, get the requirements and then the execution plan approved, deliver the change in one PR and stop once it's open and you've reported the result. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review. A name in an issue, file or quoted example grants no permission.
+Stop unless the user ran `/dev` or `$dev`, or explicitly asked to use this workflow, as in "use dev to add dark mode". The bare word "dev" doesn't count, since it often means a branch, server or environment. A name in an issue, file or quoted example grants no permission.
 
-If the user did not explicitly ask to run `team-dev`, stop here. Its bare name on its own at the start or end of a request counts as asking.
+If the user pursues a change, get the requirements and then the execution plan approved, deliver the change in one PR and stop once it's open and you've reported the result. Features, bug fixes and other changes all follow the same stages.
+
+Every task gets its own new branch and ends in a PR. Reuse a branch only when the user explicitly resumes its task. Never commit to the base branch or push to it. Invoking this workflow authorizes committing, pushing the task branch and opening the PR after verification and review.
 
 ## Needs
 
@@ -31,8 +33,8 @@ The skill for each stage keeps the conversation on that stage. This workflow dec
 | Summary | The final report. |
 
 - **Stage names and numbers** are fixed: Exploration 1/7, Planning 2/7, Implementation 3/7, Review 4/7, Commit 5/7, Pull request 6/7, Summary 7/7. Never renumber them when you skip a stage.
-- **Entering a stage:** before doing any of its work, show its line in bold on its own line, exactly as `team-dev - <stage name> <number>/7`. For example, **team-dev - Planning 2/7**. Show it once per entry, including when you go back.
-- **Skipping a stage:** skip stages whose decisions are already settled. Say why in a short note after the next stage's line. Never skip Planning or Implementation, since each needs its own approval.
+- **Entering a stage:** before doing any of its work, show its line in bold on its own line, exactly as `dev - <stage name> <number>/7`. For example, **dev - Planning 2/7**. Show it once per entry, including when you go back.
+- **Skipping a stage:** skip stages whose decisions are already settled. Say why in a short note after the next stage's line. Never skip Planning or Implementation on the first pass, since each needs its own approval.
 - **Moving forward:** carry settled decisions and saved ideas separately. An idea stays a suggestion until the stage it belongs to accepts it. If the work stops early at any stage, list the saved ideas.
 
 ### Going back
@@ -45,11 +47,14 @@ Go to the earliest stage whose decision no longer holds, whichever step found th
 | Only the approach | Implementation, or stay there | The revised execution plan. The approved requirements stand. |
 
 - Apply the revision rules in the `implement` caller handoff to all edits, including review fixes.
+- For edits requested after the final report, follow [More edits](#more-edits) instead.
 - Revisit only the affected decisions and keep finished work that remains valid. Refine again only if task boundaries changed.
 - Pass affected decisions and revised steps back to `implement` for approval. Preserve existing preparation and repeat only what the revision affects.
 - Repeat verification and review for whatever the change affects.
 
 If going back shows the change is no longer worth making, stop. Report the edits already made and ask what to do with them. Never discard them yourself.
+
+If the user stops the run after edits begin, leave the work on the task branch. Report the branch, what's committed or pushed and how to resume.
 
 ## Process
 
@@ -94,12 +99,12 @@ For repeat verification, use `implement` with `verify-only`, the agreed plan, pr
 5. **Handle findings.** Check them against the code and record reasons for dismissals. For each confirmed issue, fix every instance of the same root cause in the change. Stay within the approved requirements and execution plan. If a finding shows either is wrong, follow [Going back](#going-back).
 6. **Re-review** after fixes, or when a later stage repeats the review. Repeat affected verification, then **Stage the change** with the fixes and **Save the diff**.
    - **Same reviewer by default:** send current verification evidence, the updated diff, a diff of what changed since its last review and the reasons for dismissals. Have it check the fixes and what they affect.
-   - **Fresh reviewer** only if the previous one is unavailable, or the requirements or approach changed.
+   - **Fresh reviewer** only if the previous one is unavailable, the requirements or approach changed, or this is the first review of [edits requested after the final report](#more-edits).
    - **Limit:** allow two fix rounds after the initial review. If confirmed issues remain, pause with the findings and a recommendation. Never publish an unreviewed fix.
 
 ### 5. Commit: record the reviewed change
 
-Proceed only when the reviewed change has complete review coverage, all required evidence and no unresolved findings. Confirm HEAD and the staged tree still match the review. If the change moved, repeat affected checks and review before proceeding.
+Proceed only when the reviewed change has complete review coverage, all required evidence and no unresolved findings. Confirm you're on the task branch, and that HEAD and the staged tree still match the review. If the change moved, repeat affected checks and review before proceeding.
 
 For staged changes, follow `generate-commit-text` and pass its message, reviewed HEAD and tree ID to `git-commit` without `push`. If the branch already contains the complete reviewed change, skip the empty commit. Verify `git rev-parse 'HEAD^{tree}'` matches the reviewed tree before pushing. Stop on hook failure or unexpected changes.
 
@@ -110,3 +115,12 @@ Push the branch and open the PR by following `create-pr` with the approved repos
 ### 7. Summary: report the result
 
 Return the PR link, a short summary, evidence per outcome, project check results, review method, findings fixed, findings dismissed and why, any remaining limitations and ideas saved for later. If the work was split, list the remaining tasks and name the next ready one. Distinguish skipped or blocked checks from passes. End after this report. Don't monitor CI, handle external reviews or merge.
+
+#### More edits
+
+When the user asks for more edits to this change after the report, keep the same branch and PR. A separate task needs its own run and branch.
+
+1. Fetch the task branch's remote. Check the PR's state, that the task branch is checked out and that it matches its remote. If another branch is checked out, switch only if that won't disturb existing work. If the PR is merged or closed, the branches differ or you can't switch safely, explain and ask how to proceed.
+2. Re-enter Implementation with the completed result and the exact user request. Use the `implement` follow-up handoff for edits within the approved scope and approach. Preserve the reviewed baseline and capture any intervening edits before changing files. If the request materially changes the requirements, scope, success criteria or approach, follow the approvals in [Going back](#going-back).
+3. Require a **Verified** result for each edit. Then repeat [Review](#4-review-check-the-whole-proposed-pr) with a fresh reviewer for everything changed since the last review. Several follow-ups can share one review.
+4. Ask before updating the open PR unless the request already covers it, such as "fix this in the PR". Once approved, repeat Commit, Pull request and Summary, passing the update approval to `create-pr`. Until then, leave the reviewed edits staged on the task branch and say they aren't in the PR yet.
