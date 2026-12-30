@@ -22,6 +22,7 @@
   "scripts": {
     "build": "bun scripts/build.ts",
     "prepack": "bun run build",
+    "release": "bun scripts/release.ts",
     "check": "bun run --check verify",
     "verify": "bun lint --max-warnings=0 scripts src tests && bun fmt --check --single-quote --print-width=105 scripts src tests && bun test"
   },

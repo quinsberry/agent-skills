@@ -121,12 +121,19 @@ Changes to skills or pack definitions reach users through GitHub’s `main` bran
 
 Bun builds a minified Node.js executable in `dist/cli.mjs`. It bundles the prompts, YAML parser and ZIP reader. The official `skills` CLI remains a separate runtime dependency. Each build generates `dist/THIRD-PARTY-NOTICES.txt` from the packages that contribute code to the bundle. If a package lacks a license file, the build stops and identifies the package.
 
-From `packages/installer`, set the release version in `package.json`, then run the checks and inspect the package contents.
+To release, commit your changes on `main` and sign in with `npm login` to an account authorized for the `@quinsberry` scope. Then run from `packages/installer`:
 
 ```bash
-bun install --frozen-lockfile
-bun run check
-npm pack --dry-run
+bun run release --dry-run  # Test everything without publishing
+bun run release            # Pick patch, minor or major
+bun run release minor      # Or name it, or pass a version such as 1.0.0
 ```
 
-The `prepack` script builds the executable. Verify the archive includes the executable, this README and the third-party notices. Once the catalog is available on `main` and the release is ready, run `npm publish` with an account authorized for the `@quinsberry` scope. The package is configured for public access.
+The script:
+
+1. Stops if you’re not on `main`, have uncommitted changes, are behind `origin/main` or the version already exists.
+2. Runs the checks, builds the package, then installs and runs it from a temporary folder.
+3. Shows any unpushed commits and asks before publishing. npm versions are permanent.
+4. Publishes to npm. It then commits the new version, tags it `installer-v<version>` and pushes both, along with your unpushed commits.
+
+If anything fails before npm accepts the package, the script restores `package.json` and you can run it again. If a git step fails after that, finish the commit, tag and push by hand.
