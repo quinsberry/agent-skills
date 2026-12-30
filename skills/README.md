@@ -14,7 +14,7 @@ Combine core skills into a bigger job.
 
 | Skill | What it does |
 |---|---|
-| [`dev`](workflows/dev/SKILL.md) | Plan, implement, verify and review one feature, bug fix or other change on a new branch. Commit and use `create-pr` to open a ready-for-review PR. Reuse a matching branch only when explicitly resuming work |
+| [`dev`](workflows/dev/SKILL.md) | Plan, implement, verify and review one feature, bug fix or other change on a new branch, then open a PR that's ready for review. Resumes an earlier branch only if you ask |
 | [`start-initiative`](workflows/start-initiative/SKILL.md) | Take an idea or a stakeholder's request to approved, published tickets: find the problem, agree on the goal, split it into tickets, review them and publish what you approve. Can end in "not yet" or "no" with a draft reply |
 | [`update-tickets`](workflows/update-tickets/SKILL.md) | Change published tickets, or add a ticket to an existing epic: check what the change affects, rewrite the text, review it and apply what you approve. Checks what the team has already started and preserves completed work |
 

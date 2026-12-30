@@ -33,16 +33,6 @@ Review the names before confirming removal. Removing a pack preserves skills sha
 
 **`remove all` removes every tracked skill from this repository in the selected scope**, including standalone skills outside the packs. Untracked files and other sources are excluded.
 
-### Upgrade the solo and team packs
-
-The `development` pack and its `dev` workflow replace the `solo` and `team` packs. In each scope where you installed them:
-
-1. Run `npx @quinsberry/agent-skills remove`, choose **Individual skills** and select `solo-dev` and `team-dev`.
-2. Run `npx @quinsberry/agent-skills update` to refresh the skills they shared.
-3. Run `npx @quinsberry/agent-skills add development`.
-
-Update saved prompts to use `dev`. There are no aliases. Unlike `solo-dev`, `dev` always works on a new branch and opens a PR.
-
 ### Upgrade the product pack
 
 Run `npx @quinsberry/agent-skills update` and accept the missing skills. Verify that `update-tickets`, `write-tickets` and `review-tickets` are installed before removing the old `update-stories`, `write-stories` and `review-stories` copies individually in the same scope. Update saved prompts to use the new names. There are no aliases.
