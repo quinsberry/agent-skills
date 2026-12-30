@@ -26,7 +26,7 @@
     "verify": "bun lint --max-warnings=0 scripts src tests && bun fmt --check --single-quote --print-width=105 scripts src tests && bun test"
   },
   "dependencies": {
-    "skills": "1.12.2"
+    "skills": "1.13.1"
   },
   "devDependencies": {
     "@clack/prompts": "^1.0.0",
